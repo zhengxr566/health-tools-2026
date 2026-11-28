@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 836" width="760" height="836" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC','Noto Sans CJK SC',sans-serif" role="img">
+<title>1 元钱能买到多少营养</title>
+<desc>1 元钱能买到多少营养</desc>
+<rect width="760" height="836" fill="#ffffff"/>
+<text x="24.0" y="40.0" font-size="21" fill="#1f2937" text-anchor="start" font-weight="bold">1 元钱能买到多少营养</text>
+<text x="24.0" y="64.0" font-size="12.5" fill="#6b7280" text-anchor="start" font-weight="normal">1 元钱的食物能满足一天所需 9 种营养素的平均百分比（每种最多计 100%）</text>
+<rect x="24" y="80" width="12" height="12" rx="2" fill="#198754"/>
+<text x="41.0" y="91.0" font-size="12" fill="#6b7280" text-anchor="start" font-weight="normal">豆奶蛋</text>
+<rect x="93" y="80" width="12" height="12" rx="2" fill="#4f7fe0"/>
+<text x="110.0" y="91.0" font-size="12" fill="#6b7280" text-anchor="start" font-weight="normal">蔬菜</text>
+<rect x="149" y="80" width="12" height="12" rx="2" fill="#e8b23a"/>
+<text x="166.0" y="91.0" font-size="12" fill="#6b7280" text-anchor="start" font-weight="normal">主食</text>
+<rect x="205" y="80" width="12" height="12" rx="2" fill="#e8833a"/>
+<text x="222.0" y="91.0" font-size="12" fill="#6b7280" text-anchor="start" font-weight="normal">水果</text>
+<rect x="261" y="80" width="12" height="12" rx="2" fill="#d1495b"/>
+<text x="278.0" y="91.0" font-size="12" fill="#6b7280" text-anchor="start" font-weight="normal">肉鱼</text>
+<line x1="150.0" y1="106" x2="150.0" y2="762" stroke="#e5e7eb"/>
+<text x="150.0" y="780.0" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="normal">0%</text>
+<line x1="240.0" y1="106" x2="240.0" y2="762" stroke="#e5e7eb"/>
+<text x="240.0" y="780.0" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="normal">10%</text>
+<line x1="330.0" y1="106" x2="330.0" y2="762" stroke="#e5e7eb"/>
+<text x="330.0" y="780.0" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="normal">20%</text>
+<line x1="420.0" y1="106" x2="420.0" y2="762" stroke="#e5e7eb"/>
+<text x="420.0" y="780.0" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="normal">30%</text>
+<line x1="510.0" y1="106" x2="510.0" y2="762" stroke="#e5e7eb"/>
+<text x="510.0" y="780.0" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="normal">40%</text>
+<line x1="600.0" y1="106" x2="600.0" y2="762" stroke="#e5e7eb"/>
+<text x="600.0" y="780.0" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="normal">50%</text>
+<line x1="690.0" y1="106" x2="690.0" y2="762" stroke="#e5e7eb"/>
+<text x="690.0" y="780.0" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="normal">60%</text>
+<text x="140.0" y="129.0" font-size="13" fill="#1f2937" text-anchor="end" font-weight="normal">黄豆（干）</text>
+<rect x="150" y="117" width="524.6" height="16" rx="3" fill="#198754"/>
+<text x="680.6" y="129.0" font-size="12" fill="#1f2937" text-anchor="start" font-weight="normal">58%</text>
+<text x="140.0" y="155.0" font-size="13" fill="#1f2937" text-anchor="end" font-weight="normal">胡萝卜</text>
+<rect x="150" y="143" width="194.8" height="16" rx="3" fill="#4f7fe0"/>
+<text x="350.8" y="155.0" font-size="12" fill="#1f2937" text-anchor="start" font-weight="normal">22%</text>
+<text x="140.0" y="181.0" font-size="13" fill="#1f2937" text-anchor="end" font-weight="normal">花生米</text>
+<rect x="150" y="169" width="172.2" height="16" rx="3" fill="#198754"/>
+<text x="328.2" y="181.0" font-size="12" fill="#1f2937" text-anchor="start" font-weight="normal">19%</text>
+<text x="140.0" y="207.0" font-size="13" fill="#1f2937" text-anchor="end" font-weight="normal">菠菜</text>
+<rect x="150" y="195" width="153.4" height="16" rx="3" fill="#4f7fe0"/>
+<text x="309.4" y="207.0" font-size="12" fill="#1f2937" text-anchor="start" font-weight="normal">17%</text>
+<text x="140.0" y="233.0" font-size="13" fill="#1f2937" text-anchor="end" font-weight="normal">圆白菜</text>
+<rect x="150" y="221" width="147.2" height="16" rx="3" fill="#4f7fe0"/>
+<text x="303.2" y="233.0" font-size="12" fill="#1f2937" text-anchor="start" font-weight="normal">16%</text>
+<text x="140.0" y="259.0" font-size="13" fill="#1f2937" text-anchor="end" font-weight="normal">大白菜</text>
+<rect x="150" y="247" width="145.5" height="16" rx="3" fill="#4f7fe0"/>
+<text x="301.5" y="259.0" font-size="12" fill="#1f2937" text-anchor="start" font-weight="normal">16%</text>
+<text x="140.0" y="285.0" font-size="13" fill="#1f2937" text-anchor="end" font-weight="normal">土豆</text>
+<rect x="150" y="273" width="145.4" height="16" rx="3" fill="#e8b23a"/>
+<text x="301.4" y="285.0" font-size="12" fill="#1f2937" text-anchor="start" font-weight="normal">16%</text>
+<text x="140.0" y="311.0" font-size="13" fill="#1f2937" text-anchor="end" font-weight="normal">老豆腐</text>
+<rect x="150" y="299" width="144.7" height="16" rx="3" fill="#198754"/>
+<text x="300.7" y="311.0" font-size="12" fill="#1f2937" text-anchor="start" font-weight="normal">16%</text>
+<text x="140.0" y="337.0" font-size="13" fill="#1f2937" text-anchor="end" font-weight="normal">西兰花</text>
+<rect x="150" y="325" width="144.4" height="16" rx="3" fill="#4f7fe0"/>
+<text x="300.4" y="337.0" font-size="12" fill="#1f2937" text-anchor="start" font-weight="normal">16%</text>
+<text x="140.0" y="363.0" font-size="13" fill="#1f2937" text-anchor="end" font-weight="normal">面粉</text>
+<rect x="150" y="351" width="94.8" height="16" rx="3" fill="#e8b23a"/>
+<text x="250.8" y="363.0" font-size="12" fill="#1f2937" text-anchor="start" font-weight="normal">11%</text>
+<text x="140.0" y="389.0" font-size="13" fill="#1f2937" text-anchor="end" font-weight="normal">空心菜</text>
+<rect x="150" y="377" width="93.6" height="16" rx="3" fill="#4f7fe0"/>
+<text x="249.6" y="389.0" font-size="12" fill="#1f2937" text-anchor="start" font-weight="normal">10%</text>
+<text x="140.0" y="415.0" font-size="13" fill="#1f2937" text-anchor="end" font-weight="normal">大米</text>
+<rect x="150" y="403" width="78.1" height="16" rx="3" fill="#e8b23a"/>
+<text x="234.1" y="415.0" font-size="12" fill="#1f2937" text-anchor="start" font-weight="normal">9%</text>
+<text x="140.0" y="441.0" font-size="13" fill="#1f2937" text-anchor="end" font-weight="normal">鸡蛋</text>
+<rect x="150" y="429" width="62.3" height="16" rx="3" fill="#198754"/>
+<text x="218.3" y="441.0" font-size="12" fill="#1f2937" text-anchor="start" font-weight="normal">7%</text>
+<text x="140.0" y="467.0" font-size="13" fill="#1f2937" text-anchor="end" font-weight="normal">茄子</text>
+<rect x="150" y="455" width="61.0" height="16" rx="3" fill="#4f7fe0"/>
+<text x="217.0" y="467.0" font-size="12" fill="#1f2937" text-anchor="start" font-weight="normal">7%</text>
+<text x="140.0" y="493.0" font-size="13" fill="#1f2937" text-anchor="end" font-weight="normal">洋葱</text>
+<rect x="150" y="481" width="60.4" height="16" rx="3" fill="#4f7fe0"/>
+<text x="216.4" y="493.0" font-size="12" fill="#1f2937" text-anchor="start" font-weight="normal">7%</text>
+<text x="140.0" y="519.0" font-size="13" fill="#1f2937" text-anchor="end" font-weight="normal">西红柿</text>
+<rect x="150" y="507" width="59.0" height="16" rx="3" fill="#4f7fe0"/>
+<text x="215.0" y="519.0" font-size="12" fill="#1f2937" text-anchor="start" font-weight="normal">7%</text>
+<text x="140.0" y="545.0" font-size="13" fill="#1f2937" text-anchor="end" font-weight="normal">脐橙</text>
+<rect x="150" y="533" width="53.0" height="16" rx="3" fill="#e8833a"/>
+<text x="209.0" y="545.0" font-size="12" fill="#1f2937" text-anchor="start" font-weight="normal">6%</text>
+<text x="140.0" y="571.0" font-size="13" fill="#1f2937" text-anchor="end" font-weight="normal">黄瓜</text>
+<rect x="150" y="559" width="46.3" height="16" rx="3" fill="#4f7fe0"/>
+<text x="202.3" y="571.0" font-size="12" fill="#1f2937" text-anchor="start" font-weight="normal">5%</text>
+<text x="140.0" y="597.0" font-size="13" fill="#1f2937" text-anchor="end" font-weight="normal">纯牛奶</text>
+<rect x="150" y="585" width="37.4" height="16" rx="3" fill="#198754"/>
+<text x="193.4" y="597.0" font-size="12" fill="#1f2937" text-anchor="start" font-weight="normal">4%</text>
+<text x="140.0" y="623.0" font-size="13" fill="#1f2937" text-anchor="end" font-weight="normal">猪后腿肉</text>
+<rect x="150" y="611" width="36.0" height="16" rx="3" fill="#d1495b"/>
+<text x="192.0" y="623.0" font-size="12" fill="#1f2937" text-anchor="start" font-weight="normal">4%</text>
+<text x="140.0" y="649.0" font-size="13" fill="#1f2937" text-anchor="end" font-weight="normal">香蕉</text>
+<rect x="150" y="637" width="35.8" height="16" rx="3" fill="#e8833a"/>
+<text x="191.8" y="649.0" font-size="12" fill="#1f2937" text-anchor="start" font-weight="normal">4%</text>
+<text x="140.0" y="675.0" font-size="13" fill="#1f2937" text-anchor="end" font-weight="normal">草鱼（活鱼）</text>
+<rect x="150" y="663" width="20.5" height="16" rx="3" fill="#d1495b"/>
+<text x="176.5" y="675.0" font-size="12" fill="#1f2937" text-anchor="start" font-weight="normal">2%</text>
+<text x="140.0" y="701.0" font-size="13" fill="#1f2937" text-anchor="end" font-weight="normal">白条鸡（整鸡）</text>
+<rect x="150" y="689" width="20.1" height="16" rx="3" fill="#d1495b"/>
+<text x="176.1" y="701.0" font-size="12" fill="#1f2937" text-anchor="start" font-weight="normal">2%</text>
+<text x="140.0" y="727.0" font-size="13" fill="#1f2937" text-anchor="end" font-weight="normal">牛肉（去骨）</text>
+<rect x="150" y="715" width="15.4" height="16" rx="3" fill="#d1495b"/>
+<text x="171.4" y="727.0" font-size="12" fill="#1f2937" text-anchor="start" font-weight="normal">2%</text>
+<text x="140.0" y="753.0" font-size="13" fill="#1f2937" text-anchor="end" font-weight="normal">苹果</text>
+<rect x="150" y="741" width="12.0" height="16" rx="3" fill="#e8833a"/>
+<text x="168.0" y="753.0" font-size="12" fill="#1f2937" text-anchor="start" font-weight="normal">1%</text>
+<text x="24.0" y="804.0" font-size="11" fill="#6b7280" text-anchor="start" font-weight="normal">9 种营养素：蛋白质、膳食纤维、钙、铁、钾、镁、锌、维生素 A、维生素 C；参考量按中国 DRIs 2023 成人中间值。</text>
+<text x="746" y="824" text-anchor="end" font-size="12" fill="#9ca3af">calmyhealth.com</text>
+</svg>

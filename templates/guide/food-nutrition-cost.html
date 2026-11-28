@@ -1,0 +1,208 @@
+{% extends "article.html" %}
+{% import "_macros.html" as ui with context %}
+{% block article_body %}
+
+<h2 id="answer">先说结论</h2>
+<div class="callout">
+  <ul>
+    <li><b>蛋白质最便宜的是豆类：</b>每 10 g 蛋白质，干黄豆约 0.23 元、老豆腐 0.60 元；动物性食物里鸡蛋（1.09 元）和猪后腿肉（1.19 元）最划算，牛肉约 3.64 元，是黄豆的 16 倍。</li>
+    <li><b>热量最便宜的是油和米面：</b>每 1,000 kcal 只要 1.4–1.8 元。这也是为什么省钱的饮食很容易“吃饱了但营养不够”。</li>
+    <li><b>按营养算，便宜的蔬菜很划算：</b>1 元钱的胡萝卜就够一天的维生素 A，1 元钱的圆白菜约满足四分之三的维生素 C。综合 9 种营养素，黄豆、胡萝卜、花生、大白菜、圆白菜、土豆、豆腐排在前面。</li>
+    <li><b>一天约 15 元就能吃够营养：</b>按膳食指南的量搭配米面薯、豆腐、鸡蛋、牛奶、少量肉鱼和半公斤蔬菜，食材约 15 元，蛋白质、钙、维生素 A、C 都能达标。</li>
+  </ul>
+</div>
+<p>
+  “性价比”不只是看标价便宜。一斤活鱼和一斤豆腐价格差不多，但鱼去掉头骨内脏后只剩一半多能吃；
+  一斤油的热量很高，却几乎没有维生素和矿物质。下面用 2026 年 10–11 月中国大陆的零售参考价，
+  把 26 种常见食材换算成“每 10 g 蛋白质多少钱”“每 1,000 kcal 多少钱”和“1 元钱能买到多少营养”三个指标来比较。
+</p>
+
+<h2 id="how">怎么算：先换成可食部价格</h2>
+<p>比较食材的性价比，分三步：</p>
+<ol>
+  <li><b>可食部单价 = 标价 ÷ 可食部比例。</b>鸡蛋要去壳（可食部约 88%），整鸡要去骨（约 70%），活鱼去掉头、骨、鳞和内脏后约剩 55%。
+    例如草鱼标价 23.14 元/kg，可食部单价约 23.14 ÷ 0.55 ≈ 42 元/kg。</li>
+  <li><b>每 10 g 蛋白质的价格 = 可食部单价（元/kg）× 10 ÷（每 100 g 的蛋白质克数 × 10）。</b>
+    例如鸡蛋可食部约 13.78 元/kg、每 100 g 含蛋白质约 12.6 g，每 10 g 蛋白质约 13.78 ÷ 126 × 10 ≈ 1.09 元。
+    每 1,000 kcal 的价格也用同样的方法算。</li>
+  <li><b>1 元钱的营养覆盖率：</b>算出 1 元钱能买到多少克可食部，再看它能满足一天所需
+    蛋白质、膳食纤维、钙、铁、钾、镁、锌、维生素 A、维生素 C 这 9 种营养素的百分之几（每种最多计 100%，避免一种营养素特别多就把分数拉高），最后取平均。</li>
+</ol>
+<p>
+  价格来自商务部 36 个大中城市零售价格监测（2026 年 10 月 19–25 日）、农业农村部集贸市场监测（牛肉，11 月 5 日），
+  监测里没有的品种用福州市（10 月 29 日）、许昌市（豆腐）和信阳市浉河区（黄豆、花生）发改委公布的零售均价。
+  营养素数值与本站<a href="/nutrition-check">一日饮食营养分析</a>工具使用同一套食物数据，生的米面、豆类和肉类取自美国农业部 FoodData Central；
+  营养素参考量按《中国居民膳食营养素参考摄入量（2023 版）》成人男女的中间值。
+</p>
+
+<h2 id="protein">蛋白质性价比：每 10 g 多少钱</h2>
+{{ ui.figure("food-protein-cost") }}
+<p>按成人一天约 60 g 蛋白质计算，如果全部从一种食物获得，大约要花：</p>
+<div class="table-responsive">
+  <table class="table table-sm table-bordered align-middle text-center">
+    <thead class="table-light"><tr><th>食材</th><th>每 10 g 蛋白质</th><th>一天 60 g 蛋白质</th><th>相当于吃多少</th></tr></thead>
+    <tbody>
+      <tr><td>干黄豆</td><td>0.23 元</td><td>约 1.4 元</td><td class="text-start small">约 165 g 干黄豆</td></tr>
+      <tr><td>老豆腐</td><td>0.60 元</td><td>约 3.6 元</td><td class="text-start small">约 700 g 豆腐</td></tr>
+      <tr><td>鸡蛋</td><td>1.09 元</td><td>约 6.6 元</td><td class="text-start small">约 9 个鸡蛋</td></tr>
+      <tr><td>猪后腿肉</td><td>1.19 元</td><td>约 7.1 元</td><td class="text-start small">约 315 g 生肉</td></tr>
+      <tr><td>白条鸡（整鸡）</td><td>1.95 元</td><td>约 11.7 元</td><td class="text-start small">约 460 g 带骨鸡</td></tr>
+      <tr><td>草鱼（活鱼）</td><td>2.36 元</td><td>约 14.2 元</td><td class="text-start small">约 610 g 整条鱼</td></tr>
+      <tr><td>纯牛奶</td><td>3.39 元</td><td>约 20.4 元</td><td class="text-start small">约 1.9 升</td></tr>
+      <tr><td>牛肉（去骨）</td><td>3.64 元</td><td>约 21.9 元</td><td class="text-start small">约 280 g 生肉</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>
+  当然没有人一天只吃一种食物，这张表的意义在于看清楚：<b>同样的蛋白质，豆制品和鸡蛋只要肉类的几分之一的钱</b>。
+  面粉（0.58 元）和大米（0.91 元）每 10 g 蛋白质也很便宜，而且主食本来就吃得多，一天 250 g 左右的米面就能提供约 20 g 蛋白质。
+  不过谷物蛋白质缺少赖氨酸，单独吃利用率不高；和富含赖氨酸的豆类搭配（比如米饭配豆腐、馒头配豆浆），正好互补。
+</p>
+<p>
+  动物性食物贵一些，但提供了植物性食物里少的东西：肉类的血红素铁和锌吸收率高，鱼类有 n-3 脂肪酸，蛋奶有维生素 A、B<sub>12</sub> 和钙。
+  所以合理的做法是<b>用豆制品和鸡蛋打底，再少量多样地吃肉、鱼、奶</b>，而不是完全不吃。想知道自己一天需要多少蛋白质，可以用
+  <a href="/protein">蛋白质需求计算器</a>按体重算。
+</p>
+
+<h2 id="energy">热量性价比：便宜的热量不等于好</h2>
+<p>按每 1,000 kcal 的价格排，结果几乎和营养价值反过来：</p>
+<div class="table-responsive">
+  <table class="table table-sm table-bordered align-middle text-center">
+    <thead class="table-light"><tr><th>每 1,000 kcal 的价格</th><th>食材</th></tr></thead>
+    <tbody>
+      <tr><td>1.4–2.5 元</td><td class="text-start">大豆油 1.4、面粉 1.6、大米 1.8、干黄豆 1.9、花生 2.4</td></tr>
+      <tr><td>5–15 元</td><td class="text-start">老豆腐 5.9、土豆 6.2、鸡蛋 9.6、猪后腿肉 11.9、洋葱 13.4、胡萝卜 14.8</td></tr>
+      <tr><td>15–40 元</td><td class="text-start">香蕉 16.1、纯牛奶 16.7、整鸡 16.8、圆白菜 19.4、大白菜 27.5、西兰花 29.7、脐橙 32.2、草鱼 33.1、茄子 33.9、苹果 38.3</td></tr>
+      <tr><td>50 元以上</td><td class="text-start">空心菜 50.8、西红柿 50.8、黄瓜 53.2、牛肉 62.7、菠菜 68.6</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>
+  油和精米白面提供热量最便宜，这正是预算紧张时饮食容易偏向“油 + 主食”的原因：热量够了，蛋白质、钙、维生素和膳食纤维却不够。
+  蔬菜按热量算很贵，但我们吃蔬菜本来就不是为了热量。所以<b>热量性价比只适合用来挑主食</b>，判断整体饮食划不划算，要看下一节的营养性价比。
+</p>
+
+<h2 id="nutrients">综合营养性价比：1 元钱买到多少营养</h2>
+{{ ui.figure("food-nutrient-per-yuan") }}
+<p>把 9 种营养素放在一起看，几个结论很明显：</p>
+<ul>
+  <li><b>黄豆一枝独秀（58%）：</b>1 元钱约买到 120 g 干黄豆，能满足一天全部的铁、钾、镁和七成多的蛋白质。豆腐（16%）、花生（19%）也都排在前面。</li>
+  <li><b>便宜的“大路菜”很能打：</b>胡萝卜（22%，维生素 A 满分）、大白菜和圆白菜（16%，维生素 C 分别约满足一半和四分之三）、土豆（16%，钾和维生素 C）都比贵的蔬菜划算。
+    菠菜、西兰花单价高一些，但营养密度也高，同样排在前列。</li>
+  <li><b>米面排在中间（9%–11%）：</b>主要贡献热量和一部分蛋白质、锌，维生素和钙很少。</li>
+  <li><b>肉类、苹果排在最后（1%–4%）：</b>这不代表它们没营养，而是单价高、营养集中在少数几项（肉类主要是蛋白质、锌和铁）。
+    这个指标衡量的是“花同样的钱能补多少种营养”，不是食物本身的好坏。</li>
+</ul>
+<p>
+  美国营养学者 Drewnowski 用美国食品价格做过类似分析，结论相近：按热量算，油、糖和精制谷物最便宜；
+  按营养素算，豆类、蛋、奶、土豆和一些便宜的蔬菜性价比较高。想了解哪些食物的营养彼此重合、哪些能互补，可以看
+  <a href="/guide/food-nutrient-map">食物营养图谱</a>。
+</p>
+
+<h2 id="table">26 种食材性价比总表</h2>
+<p>价格为标价（元/斤，牛奶和油为元/升）；后三列都按可食部计算。各组内按营养覆盖率排序。</p>
+<div class="table-responsive">
+  <table class="table table-sm table-bordered align-middle text-center">
+    <thead class="table-light"><tr><th>食材</th><th>参考价（元/斤）</th><th>可食部</th><th>每 10 g 蛋白质（元）</th><th>每 1,000 kcal（元）</th><th>1 元营养覆盖率</th></tr></thead>
+    <tbody>
+      <tr class="table-light"><td colspan="6" class="text-start fw-semibold">主食</td></tr>
+      <tr><td class="text-start">土豆</td><td>2.15</td><td>90%</td><td>2.39</td><td>6.2</td><td>16%</td></tr>
+      <tr><td class="text-start">面粉</td><td>3.00</td><td>100%</td><td>0.58</td><td>1.6</td><td>11%</td></tr>
+      <tr><td class="text-start">大米</td><td>3.21</td><td>100%</td><td>0.91</td><td>1.8</td><td>9%</td></tr>
+      <tr class="table-light"><td colspan="6" class="text-start fw-semibold">豆、奶、蛋</td></tr>
+      <tr><td class="text-start">黄豆（干）</td><td>4.18</td><td>100%</td><td>0.23</td><td>1.9</td><td>58%</td></tr>
+      <tr><td class="text-start">花生米</td><td>6.92</td><td>100%</td><td>0.54</td><td>2.4</td><td>19%</td></tr>
+      <tr><td class="text-start">老豆腐</td><td>2.57</td><td>100%</td><td>0.60</td><td>5.9</td><td>16%</td></tr>
+      <tr><td class="text-start">鸡蛋</td><td>6.07</td><td>88%</td><td>1.09</td><td>9.6</td><td>7%</td></tr>
+      <tr><td class="text-start">纯牛奶</td><td>10.84 元/升</td><td>100%</td><td>3.39</td><td>16.7</td><td>4%</td></tr>
+      <tr class="table-light"><td colspan="6" class="text-start fw-semibold">肉、鱼</td></tr>
+      <tr><td class="text-start">猪后腿肉</td><td>11.32</td><td>100%</td><td>1.19</td><td>11.9</td><td>4%</td></tr>
+      <tr><td class="text-start">草鱼（活鱼）</td><td>11.57</td><td>55%</td><td>2.36</td><td>33.1</td><td>2%</td></tr>
+      <tr><td class="text-start">白条鸡（整鸡）</td><td>12.67</td><td>70%</td><td>1.95</td><td>16.8</td><td>2%</td></tr>
+      <tr><td class="text-start">牛肉（去骨）</td><td>39.18</td><td>100%</td><td>3.64</td><td>62.7</td><td>2%</td></tr>
+      <tr class="table-light"><td colspan="6" class="text-start fw-semibold">蔬菜</td></tr>
+      <tr><td class="text-start">胡萝卜</td><td>2.28</td><td>96%</td><td>4.75</td><td>14.8</td><td>22%</td></tr>
+      <tr><td class="text-start">菠菜</td><td>4.32</td><td>90%</td><td>4.36</td><td>68.6</td><td>17%</td></tr>
+      <tr><td class="text-start">圆白菜</td><td>2.09</td><td>86%</td><td>3.74</td><td>19.4</td><td>16%</td></tr>
+      <tr><td class="text-start">大白菜</td><td>1.49</td><td>90%</td><td>2.75</td><td>27.5</td><td>16%</td></tr>
+      <tr><td class="text-start">西兰花</td><td>4.18</td><td>83%</td><td>3.60</td><td>29.7</td><td>16%</td></tr>
+      <tr><td class="text-start">空心菜</td><td>3.67</td><td>76%</td><td>3.71</td><td>50.8</td><td>10%</td></tr>
+      <tr><td class="text-start">茄子</td><td>3.15</td><td>93%</td><td>5.65</td><td>33.9</td><td>7%</td></tr>
+      <tr><td class="text-start">洋葱</td><td>2.41</td><td>90%</td><td>4.87</td><td>13.4</td><td>7%</td></tr>
+      <tr><td class="text-start">西红柿</td><td>4.19</td><td>97%</td><td>10.80</td><td>50.8</td><td>7%</td></tr>
+      <tr><td class="text-start">黄瓜</td><td>3.18</td><td>92%</td><td>9.88</td><td>53.2</td><td>5%</td></tr>
+      <tr class="table-light"><td colspan="6" class="text-start fw-semibold">水果</td></tr>
+      <tr><td class="text-start">脐橙</td><td>4.77</td><td>74%</td><td>16.11</td><td>32.2</td><td>6%</td></tr>
+      <tr><td class="text-start">香蕉</td><td>4.30</td><td>60%</td><td>13.03</td><td>16.1</td><td>4%</td></tr>
+      <tr><td class="text-start">苹果</td><td>7.96</td><td>80%</td><td>66.33</td><td>38.3</td><td>1%</td></tr>
+      <tr class="table-light"><td colspan="6" class="text-start fw-semibold">油脂</td></tr>
+      <tr><td class="text-start">大豆油</td><td>11.75 元/升</td><td>100%</td><td>—</td><td>1.4</td><td>0%</td></tr>
+    </tbody>
+  </table>
+</div>
+<p class="small text-muted">
+  可食部为常见估计值，实际随品种和处理方式变化（例如土豆削皮、西兰花是否吃茎）。猪后腿肉、去骨牛肉按偏瘦的部位估算营养素。
+</p>
+
+<h2 id="menu">一天花多少钱能吃够营养</h2>
+<p>
+  按《中国居民膳食指南（2022）》平衡膳食宝塔推荐的量，用上面性价比较高的食材搭配一天（成人，约 1,750 kcal）：
+</p>
+<div class="table-responsive">
+  <table class="table table-sm table-bordered align-middle">
+    <thead class="table-light"><tr><th>类别</th><th>食材（买的重量）</th><th class="text-center">花费</th></tr></thead>
+    <tbody>
+      <tr><td>谷薯类</td><td>大米 150 g、面粉 50 g、土豆 100 g</td><td class="text-center">1.69 元</td></tr>
+      <tr><td>大豆、坚果</td><td>老豆腐 100 g、花生米 10 g</td><td class="text-center">0.65 元</td></tr>
+      <tr><td>蛋、奶</td><td>鸡蛋 1 个（约 57 g）、纯牛奶 300 ml</td><td class="text-center">3.94 元</td></tr>
+      <tr><td>肉、鱼</td><td>猪后腿肉 50 g、草鱼 100 g（整鱼，可食约 55 g）</td><td class="text-center">3.44 元</td></tr>
+      <tr><td>蔬菜</td><td>大白菜 150 g、圆白菜 150 g、胡萝卜 100 g、菠菜 100 g</td><td class="text-center">2.40 元</td></tr>
+      <tr><td>水果</td><td>脐橙 250 g（约 1 个大的）</td><td class="text-center">2.38 元</td></tr>
+      <tr><td>油</td><td>大豆油 25 g</td><td class="text-center">0.32 元</td></tr>
+      <tr class="fw-semibold"><td>合计</td><td></td><td class="text-center">约 14.8 元</td></tr>
+    </tbody>
+  </table>
+</div>
+<div class="table-responsive">
+  <table class="table table-sm table-bordered align-middle text-center">
+    <thead class="table-light"><tr><th>营养素</th><th>这一天的摄入量</th><th>达到参考量</th></tr></thead>
+    <tbody>
+      <tr><td>蛋白质</td><td>72 g</td><td>119%</td></tr>
+      <tr><td>钙</td><td>858 mg</td><td>107%</td></tr>
+      <tr><td>维生素 A</td><td>1,036 μg RAE</td><td>145%</td></tr>
+      <tr><td>维生素 C</td><td>183 mg</td><td>183%</td></tr>
+      <tr><td>钾</td><td>3,164 mg</td><td>158%</td></tr>
+      <tr><td>镁</td><td>303 mg</td><td>92%</td></tr>
+      <tr><td>锌</td><td>8.9 mg</td><td>89%</td></tr>
+      <tr><td>铁</td><td>12.2 mg</td><td class="text-warning">82%（女性约 68%）</td></tr>
+      <tr><td>膳食纤维</td><td>19 g</td><td class="text-warning">78%</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>
+  这一天的食材约 15 元，一个月约 450 元（不含调味料、燃气和损耗）。蛋白质、钙和维生素都已达标，
+  稍有不足的是膳食纤维和铁：把一部分大米换成杂粮杂豆（比如煮饭时加一把红豆、绿豆或小米），
+  每周吃一两次动物血、猪肝或牛肉，就能补上。按自己的实际饮食核对，可以用<a href="/nutrition-check">一日饮食营养分析</a>工具。
+</p>
+
+<h2 id="tips">省钱又吃得好的 7 个办法</h2>
+<ol>
+  <li><b>每天一份豆制品。</b>膳食指南建议大豆和坚果每天合计 25–35 g；25 g 大豆约相当于 70 g 老豆腐或一大杯豆浆，花费不到 0.5 元，却能补蛋白质、钙、铁和镁。</li>
+  <li><b>鸡蛋是最便宜的优质动物蛋白之一。</b>每天 1 个鸡蛋约 0.7 元，维生素 A、B<sub>12</sub> 和胆碱也很丰富。</li>
+  <li><b>看可食部价格，不只看标价。</b>活鱼、整鸡、带骨排骨看着和瘦肉差不多价，扣掉骨头后其实更贵；同样，香蕉、橙子也要扣掉皮。</li>
+  <li><b>多买应季、耐储的“大路菜”。</b>大白菜、圆白菜、胡萝卜、土豆、洋葱便宜又耐放，营养性价比排在前面；深色叶菜价高的时候，胡萝卜可以顶上维生素 A，圆白菜可以顶上维生素 C。</li>
+  <li><b>主食里加杂粮杂豆和薯类。</b>价格和白米差不多，却能明显增加膳食纤维、钾和镁。</li>
+  <li><b>肉买整块、自己切，少买加工肉。</b>火腿、香肠、肉丸每克蛋白质更贵，还多了盐和脂肪。</li>
+  <li><b>把钱从饮料、零食挪到蛋奶豆和蔬果上。</b>一瓶 3–4 元的含糖饮料，按本文的参考价够买 5 个鸡蛋或一斤多豆腐。</li>
+</ol>
+
+<h2 id="limits">局限与注意事项</h2>
+<ul>
+  <li><b>价格差异大：</b>不同城市、季节和渠道（菜市场、超市、电商）的价格常差 30% 以上，本文的数字只是 2026 年 10–11 月的一个参考点，部分品种取自单个城市。用自己常去的地方的价格按上面的公式算，结论会更贴近实际。</li>
+  <li><b>可食部和营养素是估计值：</b>品种、部位、肥瘦、产地都会让营养素含量变化；烹调还会损失一部分维生素 C。</li>
+  <li><b>没有考虑吸收率和蛋白质质量：</b>植物中的铁和锌吸收率低于肉类；谷物蛋白质的利用率低于豆类、蛋奶和肉鱼。</li>
+  <li><b>没有扣减“负面”成分：</b>钠、饱和脂肪和添加糖没有计入；花生、油的热量很高，便宜不等于可以多吃。</li>
+  <li><b>覆盖率不是让你只吃一种食物：</b>每种营养素最多计 100%，指标衡量的是花同样的钱能补到多少种营养，实际饮食仍需要多样搭配。</li>
+</ul>
+
+{% endblock %}
