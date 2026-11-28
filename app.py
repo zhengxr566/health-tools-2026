@@ -3753,7 +3753,7 @@ def tools():
 # /tools
     meta = meta_for(
         "健康工具导航｜BMI、TDEE、步数、睡眠计算器 - CalmyHealth",
-        "按分类浏览 CalmyHealth 健康工具，包括体重体型、代谢热量、营养摄入、运动习惯、睡眠和孕期相关计算器。",
+        "按分类浏览 CalmyHealth 健康工具，包括体重体型、代谢热量、营养摄入、运动与睡眠相关计算器。",
         "/tools",
     )
     return render_template(
