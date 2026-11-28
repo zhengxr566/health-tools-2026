@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 862" width="760" height="862" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic','Meiryo',sans-serif" role="img">
+<title>100円で買える栄養</title>
+<desc>100円で買える栄養</desc>
+<rect width="760" height="862" fill="#ffffff"/>
+<text x="24.0" y="40.0" font-size="21" fill="#1f2937" text-anchor="start" font-weight="bold">100円で買える栄養</text>
+<text x="24.0" y="64.0" font-size="12.5" fill="#6b7280" text-anchor="start" font-weight="normal">100円分の食品で、1日に必要な9つの栄養素を平均何％満たせるか（1つの栄養素は最大100％）</text>
+<rect x="24" y="80" width="12" height="12" rx="2" fill="#198754"/>
+<text x="41.0" y="91.0" font-size="12" fill="#6b7280" text-anchor="start" font-weight="normal">大豆・卵・乳</text>
+<rect x="132" y="80" width="12" height="12" rx="2" fill="#4f7fe0"/>
+<text x="149.0" y="91.0" font-size="12" fill="#6b7280" text-anchor="start" font-weight="normal">野菜</text>
+<rect x="188" y="80" width="12" height="12" rx="2" fill="#e8b23a"/>
+<text x="205.0" y="91.0" font-size="12" fill="#6b7280" text-anchor="start" font-weight="normal">主食</text>
+<rect x="244" y="80" width="12" height="12" rx="2" fill="#e8833a"/>
+<text x="261.0" y="91.0" font-size="12" fill="#6b7280" text-anchor="start" font-weight="normal">果物</text>
+<rect x="300" y="80" width="12" height="12" rx="2" fill="#d1495b"/>
+<text x="317.0" y="91.0" font-size="12" fill="#6b7280" text-anchor="start" font-weight="normal">肉・魚</text>
+<line x1="150.0" y1="106" x2="150.0" y2="788" stroke="#e5e7eb"/>
+<text x="150.0" y="806.0" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="normal">0%</text>
+<line x1="285.0" y1="106" x2="285.0" y2="788" stroke="#e5e7eb"/>
+<text x="285.0" y="806.0" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="normal">10%</text>
+<line x1="420.0" y1="106" x2="420.0" y2="788" stroke="#e5e7eb"/>
+<text x="420.0" y="806.0" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="normal">20%</text>
+<line x1="555.0" y1="106" x2="555.0" y2="788" stroke="#e5e7eb"/>
+<text x="555.0" y="806.0" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="normal">30%</text>
+<line x1="690.0" y1="106" x2="690.0" y2="788" stroke="#e5e7eb"/>
+<text x="690.0" y="806.0" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="normal">40%</text>
+<text x="140.0" y="129.0" font-size="13" fill="#1f2937" text-anchor="end" font-weight="normal">豆腐（木綿）</text>
+<rect x="150" y="117" width="494.0" height="16" rx="3" fill="#198754"/>
+<text x="650.0" y="129.0" font-size="12" fill="#1f2937" text-anchor="start" font-weight="normal">37%</text>
+<text x="140.0" y="155.0" font-size="13" fill="#1f2937" text-anchor="end" font-weight="normal">キャベツ</text>
+<rect x="150" y="143" width="367.1" height="16" rx="3" fill="#4f7fe0"/>
+<text x="523.1" y="155.0" font-size="12" fill="#1f2937" text-anchor="start" font-weight="normal">27%</text>
+<text x="140.0" y="181.0" font-size="13" fill="#1f2937" text-anchor="end" font-weight="normal">納豆</text>
+<rect x="150" y="169" width="356.3" height="16" rx="3" fill="#198754"/>
+<text x="512.3" y="181.0" font-size="12" fill="#1f2937" text-anchor="start" font-weight="normal">26%</text>
+<text x="140.0" y="207.0" font-size="13" fill="#1f2937" text-anchor="end" font-weight="normal">にんじん</text>
+<rect x="150" y="195" width="298.3" height="16" rx="3" fill="#4f7fe0"/>
+<text x="454.3" y="207.0" font-size="12" fill="#1f2937" text-anchor="start" font-weight="normal">22%</text>
+<text x="140.0" y="233.0" font-size="13" fill="#1f2937" text-anchor="end" font-weight="normal">鶏卵</text>
+<rect x="150" y="221" width="240.9" height="16" rx="3" fill="#198754"/>
+<text x="396.9" y="233.0" font-size="12" fill="#1f2937" text-anchor="start" font-weight="normal">18%</text>
+<text x="140.0" y="259.0" font-size="13" fill="#1f2937" text-anchor="end" font-weight="normal">はくさい</text>
+<rect x="150" y="247" width="226.5" height="16" rx="3" fill="#4f7fe0"/>
+<text x="382.5" y="259.0" font-size="12" fill="#1f2937" text-anchor="start" font-weight="normal">17%</text>
+<text x="140.0" y="285.0" font-size="13" fill="#1f2937" text-anchor="end" font-weight="normal">牛乳</text>
+<rect x="150" y="273" width="219.2" height="16" rx="3" fill="#198754"/>
+<text x="375.2" y="285.0" font-size="12" fill="#1f2937" text-anchor="start" font-weight="normal">16%</text>
+<text x="140.0" y="311.0" font-size="13" fill="#1f2937" text-anchor="end" font-weight="normal">だいこん</text>
+<rect x="150" y="299" width="201.3" height="16" rx="3" fill="#4f7fe0"/>
+<text x="357.3" y="311.0" font-size="12" fill="#1f2937" text-anchor="start" font-weight="normal">15%</text>
+<text x="140.0" y="337.0" font-size="13" fill="#1f2937" text-anchor="end" font-weight="normal">じゃがいも</text>
+<rect x="150" y="325" width="187.4" height="16" rx="3" fill="#e8b23a"/>
+<text x="343.4" y="337.0" font-size="12" fill="#1f2937" text-anchor="start" font-weight="normal">14%</text>
+<text x="140.0" y="363.0" font-size="13" fill="#1f2937" text-anchor="end" font-weight="normal">さつまいも</text>
+<rect x="150" y="351" width="172.7" height="16" rx="3" fill="#e8b23a"/>
+<text x="328.7" y="363.0" font-size="12" fill="#1f2937" text-anchor="start" font-weight="normal">13%</text>
+<text x="140.0" y="389.0" font-size="13" fill="#1f2937" text-anchor="end" font-weight="normal">小麦粉</text>
+<rect x="150" y="377" width="163.3" height="16" rx="3" fill="#e8b23a"/>
+<text x="319.3" y="389.0" font-size="12" fill="#1f2937" text-anchor="start" font-weight="normal">12%</text>
+<text x="140.0" y="415.0" font-size="13" fill="#1f2937" text-anchor="end" font-weight="normal">食パン</text>
+<rect x="150" y="403" width="152.7" height="16" rx="3" fill="#e8b23a"/>
+<text x="308.7" y="415.0" font-size="12" fill="#1f2937" text-anchor="start" font-weight="normal">11%</text>
+<text x="140.0" y="441.0" font-size="13" fill="#1f2937" text-anchor="end" font-weight="normal">たまねぎ</text>
+<rect x="150" y="429" width="134.9" height="16" rx="3" fill="#4f7fe0"/>
+<text x="290.9" y="441.0" font-size="12" fill="#1f2937" text-anchor="start" font-weight="normal">10%</text>
+<text x="140.0" y="467.0" font-size="13" fill="#1f2937" text-anchor="end" font-weight="normal">バナナ</text>
+<rect x="150" y="455" width="125.2" height="16" rx="3" fill="#e8833a"/>
+<text x="281.2" y="467.0" font-size="12" fill="#1f2937" text-anchor="start" font-weight="normal">9%</text>
+<text x="140.0" y="493.0" font-size="13" fill="#1f2937" text-anchor="end" font-weight="normal">みかん</text>
+<rect x="150" y="481" width="100.8" height="16" rx="3" fill="#e8833a"/>
+<text x="256.8" y="493.0" font-size="12" fill="#1f2937" text-anchor="start" font-weight="normal">7%</text>
+<text x="140.0" y="519.0" font-size="13" fill="#1f2937" text-anchor="end" font-weight="normal">米（コシヒカリ）</text>
+<rect x="150" y="507" width="98.1" height="16" rx="3" fill="#e8b23a"/>
+<text x="254.1" y="519.0" font-size="12" fill="#1f2937" text-anchor="start" font-weight="normal">7%</text>
+<text x="140.0" y="545.0" font-size="13" fill="#1f2937" text-anchor="end" font-weight="normal">きゅうり</text>
+<rect x="150" y="533" width="83.1" height="16" rx="3" fill="#4f7fe0"/>
+<text x="239.1" y="545.0" font-size="12" fill="#1f2937" text-anchor="start" font-weight="normal">6%</text>
+<text x="140.0" y="571.0" font-size="13" fill="#1f2937" text-anchor="end" font-weight="normal">鶏肉（もも）</text>
+<rect x="150" y="559" width="79.5" height="16" rx="3" fill="#d1495b"/>
+<text x="235.5" y="571.0" font-size="12" fill="#1f2937" text-anchor="start" font-weight="normal">6%</text>
+<text x="140.0" y="597.0" font-size="13" fill="#1f2937" text-anchor="end" font-weight="normal">トマト</text>
+<rect x="150" y="585" width="69.4" height="16" rx="3" fill="#4f7fe0"/>
+<text x="225.4" y="597.0" font-size="12" fill="#1f2937" text-anchor="start" font-weight="normal">5%</text>
+<text x="140.0" y="623.0" font-size="13" fill="#1f2937" text-anchor="end" font-weight="normal">ねぎ</text>
+<rect x="150" y="611" width="53.0" height="16" rx="3" fill="#4f7fe0"/>
+<text x="209.0" y="623.0" font-size="12" fill="#1f2937" text-anchor="start" font-weight="normal">4%</text>
+<text x="140.0" y="649.0" font-size="13" fill="#1f2937" text-anchor="end" font-weight="normal">いわし（丸）</text>
+<rect x="150" y="637" width="48.5" height="16" rx="3" fill="#d1495b"/>
+<text x="204.5" y="649.0" font-size="12" fill="#1f2937" text-anchor="start" font-weight="normal">4%</text>
+<text x="140.0" y="675.0" font-size="13" fill="#1f2937" text-anchor="end" font-weight="normal">あじ（丸）</text>
+<rect x="150" y="663" width="34.5" height="16" rx="3" fill="#d1495b"/>
+<text x="190.5" y="675.0" font-size="12" fill="#1f2937" text-anchor="start" font-weight="normal">3%</text>
+<text x="140.0" y="701.0" font-size="13" fill="#1f2937" text-anchor="end" font-weight="normal">さば（丸）</text>
+<rect x="150" y="689" width="32.6" height="16" rx="3" fill="#d1495b"/>
+<text x="188.6" y="701.0" font-size="12" fill="#1f2937" text-anchor="start" font-weight="normal">2%</text>
+<text x="140.0" y="727.0" font-size="13" fill="#1f2937" text-anchor="end" font-weight="normal">豚肉（バラ）</text>
+<rect x="150" y="715" width="32.1" height="16" rx="3" fill="#d1495b"/>
+<text x="188.1" y="727.0" font-size="12" fill="#1f2937" text-anchor="start" font-weight="normal">2%</text>
+<text x="140.0" y="753.0" font-size="13" fill="#1f2937" text-anchor="end" font-weight="normal">りんご</text>
+<rect x="150" y="741" width="30.1" height="16" rx="3" fill="#e8833a"/>
+<text x="186.1" y="753.0" font-size="12" fill="#1f2937" text-anchor="start" font-weight="normal">2%</text>
+<text x="140.0" y="779.0" font-size="13" fill="#1f2937" text-anchor="end" font-weight="normal">牛肉（国産）</text>
+<rect x="150" y="767" width="18.7" height="16" rx="3" fill="#d1495b"/>
+<text x="174.7" y="779.0" font-size="12" fill="#1f2937" text-anchor="start" font-weight="normal">1%</text>
+<text x="24.0" y="830.0" font-size="11" fill="#6b7280" text-anchor="start" font-weight="normal">9栄養素：たんぱく質・食物繊維・カルシウム・鉄・カリウム・マグネシウム・亜鉛・ビタミンA・C（食事摂取基準2025年版、成人）</text>
+<text x="746" y="850" text-anchor="end" font-size="12" fill="#9ca3af">calmyhealth.com</text>
+</svg>

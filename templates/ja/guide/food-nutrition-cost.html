@@ -1,0 +1,208 @@
+{% extends "ja/article.html" %}
+{% import "ja/_macros.html" as ui with context %}
+{% block article_body %}
+
+<h2 id="answer">まず結論</h2>
+<div class="callout">
+  <ul>
+    <li><b>たんぱく質がいちばん安いのは大豆製品と卵：</b>たんぱく質10 gあたり、木綿豆腐は約33円、卵47円、納豆49円。肉では鶏もも肉（92円）が安く、国産牛肉は約525円と豆腐の約16倍です。</li>
+    <li><b>カロリーがいちばん安いのは油と小麦粉・米：</b>1,000 kcalあたり食用油は約47円、小麦粉123円、米217円。節約中の食事が「おなかは満ちても栄養が足りない」になりやすいのはこのためです。</li>
+    <li><b>栄養で見ると安い野菜は優秀：</b>100円分のキャベツで1日分のビタミンC、にんじんで1日分のビタミンAがとれます。9つの栄養素の合計では、豆腐・キャベツ・納豆・にんじん・卵・はくさい・牛乳が上位です。</li>
+    <li><b>1日約860円で栄養はほぼそろう：</b>ごはん・パン・いも、豆腐・納豆、卵・牛乳、鶏肉といわし、野菜400 g、果物2つの献立で、たんぱく質・鉄・ビタミンCは推奨量に届きました。</li>
+  </ul>
+</div>
+<p>
+  「コスパのいい食材」は値札だけではわかりません。あじやいわしを丸ごと買うと、頭・骨・内臓を除いて食べられるのは半分以下。
+  食用油はカロリーこそ安いものの、ビタミンやミネラルはほとんど含みません。このページでは、2026年9〜11月の日本の小売価格を使って、
+  身近な27食品を「たんぱく質10 gあたりの値段」「1,000 kcalあたりの値段」「100円で買える栄養」の3つの指標で比べました。
+</p>
+
+<h2 id="how">計算方法：まず「可食部の値段」に換算</h2>
+<p>食材のコスパは次の3ステップで計算します。</p>
+<ol>
+  <li><b>可食部の値段＝表示価格÷可食部の割合。</b>卵は殻を除いて約86％、あじは頭・骨・内臓を除いて約45％、いわしは約40％が食べられる部分です（日本食品標準成分表の廃棄率から）。
+    たとえばあじは100 gあたり174円ですが、可食部では100 gあたり約387円になります。</li>
+  <li><b>たんぱく質10 gあたりの値段＝可食部の値段（円/kg）×10÷（100 gあたりのたんぱく質×10）。</b>
+    卵の可食部は1 kgあたり約576円、たんぱく質は100 gあたり12.2 gなので、576×10÷122≒47円です。1,000 kcalあたりの値段も同じ方法で計算します。</li>
+  <li><b>100円で買える栄養：</b>100円で買える可食部の量を出し、たんぱく質・食物繊維・カルシウム・鉄・カリウム・マグネシウム・亜鉛・ビタミンA・ビタミンCの9つについて、
+    1日に必要な量の何％になるかを計算します（1つの栄養素が多すぎて点数が偏らないよう、各栄養素は最大100％）。その平均が「栄養カバー率」です。</li>
+</ol>
+<p>
+  価格は総務省「小売物価統計調査」の熊本市の2026年9月の値（バナナのみ農林水産省「食品価格動向調査」の11月の全国平均）です。
+  1つの都市・1か月の値で比べることで、地域や時期によるずれを避けました。栄養素量は主に「日本食品標準成分表（八訂）」の値、
+  1日に必要な量は「日本人の食事摂取基準（2025年版）」の18〜49歳男女のおおよその中間値です。
+</p>
+
+<h2 id="protein">たんぱく質のコスパ：10 gあたりいくら？</h2>
+{{ ui.figure("food-protein-cost") }}
+<p>成人が1日に必要なたんぱく質を約58 gとして、もし1つの食品だけでとるといくらかかるかを計算すると：</p>
+<div class="table-responsive">
+  <table class="table table-sm table-bordered align-middle text-center">
+    <thead class="table-light"><tr><th>食品</th><th>たんぱく質10 gあたり</th><th>1日分（58 g）</th><th>食べる量の目安</th></tr></thead>
+    <tbody>
+      <tr><td>木綿豆腐</td><td>33円</td><td>約191円</td><td class="text-start small">約830 g（約2.8丁）</td></tr>
+      <tr><td>卵</td><td>47円</td><td>約274円</td><td class="text-start small">約8〜9個</td></tr>
+      <tr><td>納豆</td><td>49円</td><td>約284円</td><td class="text-start small">約350 g（約7パック）</td></tr>
+      <tr><td>牛乳</td><td>85円</td><td>約495円</td><td class="text-start small">約1.7 L</td></tr>
+      <tr><td>鶏もも肉</td><td>92円</td><td>約531円</td><td class="text-start small">約350 g</td></tr>
+      <tr><td>いわし（丸）</td><td>171円</td><td>約989円</td><td class="text-start small">可食部約300 g（丸ごとで約750 g）</td></tr>
+      <tr><td>豚バラ肉</td><td>223円</td><td>約1,293円</td><td class="text-start small">約400 g</td></tr>
+      <tr><td>国産牛肉</td><td>525円</td><td>約3,044円</td><td class="text-start small">約410 g</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>
+  もちろん1つの食品だけを食べることはありませんが、<b>同じたんぱく質でも、大豆製品や卵なら肉の数分の一の値段</b>で済むことがわかります。
+  小麦粉（52円）や食パン（66円）も意外に安く、主食をしっかり食べれば1日15〜20 gのたんぱく質がとれます。米は熊本市のコシヒカリ（5 kg 3,705円）で121円でしたが、
+  全国のスーパーの平均（2026年11月、5 kg約2,750円）で計算すると約90円です。
+  ただし穀物のたんぱく質は必須アミノ酸のリシンが少ないため、リシンの多い大豆製品と組み合わせる（ごはんと納豆、パンと豆乳など）と利用効率が上がります。
+</p>
+<p>
+  肉や魚は高めですが、植物性食品に少ない栄養も含みます。肉のヘム鉄や亜鉛は吸収されやすく、青魚にはn-3系脂肪酸（DHA・EPA）、卵や乳にはビタミンA・B<sub>12</sub>・カルシウムが含まれます。
+  <b>大豆製品と卵を土台にして、肉・魚・乳を少しずつ組み合わせる</b>のが、値段と栄養のバランスがよい方法です。1日に必要なたんぱく質は
+  <a href="/protein">たんぱく質計算ツール</a>で体重から計算できます。
+</p>
+
+<h2 id="energy">カロリーのコスパ：安いエネルギー＝良いとは限らない</h2>
+<p>1,000 kcalあたりの値段で並べると、栄養の価値とはほぼ逆の順番になります。</p>
+<div class="table-responsive">
+  <table class="table table-sm table-bordered align-middle text-center">
+    <thead class="table-light"><tr><th>1,000 kcalあたり</th><th>食品</th></tr></thead>
+    <tbody>
+      <tr><td>250円未満</td><td class="text-start">食用油 47、小麦粉 123、米 217、食パン 236</td></tr>
+      <tr><td>300〜900円</td><td class="text-start">豆腐 316、卵 406、納豆 425、牛乳 462、さつまいも 585、バナナ 726、じゃがいも 763、鶏もも肉 800、豚バラ肉 877</td></tr>
+      <tr><td>1,000〜2,100円</td><td class="text-start">たまねぎ 1,128、キャベツ 1,193、にんじん 1,325、りんご 1,798、牛肉 1,947、さば 1,991、みかん 1,995、だいこん 2,030、いわし 2,099</td></tr>
+      <tr><td>2,500円以上</td><td class="text-start">はくさい 2,660、あじ 3,452、ねぎ 4,390、トマト 4,711、きゅうり 6,601</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>
+  油と精製した穀物はエネルギーがいちばん安く手に入るため、食費を切り詰めると「油＋主食」に偏りがちです。エネルギーは足りても、
+  たんぱく質・カルシウム・ビタミン・食物繊維が不足します。野菜はカロリーあたりでは高く見えますが、そもそも野菜はエネルギーをとるための食品ではありません。
+  <b>カロリーのコスパは主食を選ぶときの目安</b>にとどめ、食事全体の判断には次の「栄養のコスパ」を使いましょう。
+</p>
+
+<h2 id="nutrients">栄養全体のコスパ：100円で買える栄養</h2>
+{{ ui.figure("food-nutrient-per-yuan") }}
+<p>9つの栄養素をまとめて見ると、次のことがわかります。</p>
+<ul>
+  <li><b>木綿豆腐がトップ（37％）：</b>100円で約430 g買え、1日に必要なマグネシウムの約8割、鉄の約7割、カルシウムとたんぱく質の5割以上をまかなえます。納豆（26％）、卵（18％）、牛乳（16％）も上位です。</li>
+  <li><b>安い定番野菜が強い：</b>キャベツ（27％、ビタミンCは100円で1日分）、にんじん（22％、ビタミンAは1日分）、はくさい（17％）、だいこん（15％）。いも類（13〜14％）もカリウムとビタミンCの供給源です。</li>
+  <li><b>主食は中くらい（7〜12％）：</b>主にエネルギーと一部のたんぱく質・亜鉛を供給し、ビタミンやカルシウムはほとんど含みません。</li>
+  <li><b>肉・魚・りんごは下位（1〜6％）：</b>栄養がないわけではなく、単価が高く、得意な栄養素が限られる（肉は主にたんぱく質・亜鉛・鉄）ためです。この指標は「同じお金で何種類の栄養を補えるか」を表すもので、食品そのものの良し悪しではありません。</li>
+</ul>
+<p>
+  米国の栄養学者 Drewnowski がアメリカの食品価格で行った分析でも、カロリーあたりでは油・砂糖・精製穀物がいちばん安く、
+  栄養素あたりでは豆類・卵・牛乳・いも類と一部の安い野菜のコスパが高いという、似た結論になっています。
+  栄養が重なる食品・補い合う食品については<a href="/guide/food-nutrient-map">食品の栄養マップ</a>も参考にしてください。
+</p>
+
+<h2 id="table">27食品のコスパ一覧表</h2>
+<p>参考価格は調査時の表示価格です。右の3列はすべて可食部で計算しています。グループ内は栄養カバー率の高い順です。</p>
+<div class="table-responsive">
+  <table class="table table-sm table-bordered align-middle text-center">
+    <thead class="table-light"><tr><th>食品</th><th>参考価格</th><th>可食部</th><th>たんぱく質10 gあたり（円）</th><th>1,000 kcalあたり（円）</th><th>100円の栄養カバー率</th></tr></thead>
+    <tbody>
+      <tr class="table-light"><td colspan="6" class="text-start fw-semibold">主食</td></tr>
+      <tr><td class="text-start">じゃがいも</td><td>529円/kg</td><td>90%</td><td>294</td><td>763</td><td>14%</td></tr>
+      <tr><td class="text-start">さつまいも</td><td>671円/kg</td><td>91%</td><td>614</td><td>585</td><td>13%</td></tr>
+      <tr><td class="text-start">小麦粉</td><td>431円/kg</td><td>100%</td><td>52</td><td>123</td><td>12%</td></tr>
+      <tr><td class="text-start">食パン</td><td>586円/kg</td><td>100%</td><td>66</td><td>236</td><td>11%</td></tr>
+      <tr><td class="text-start">米（コシヒカリ）</td><td>3,705円/5 kg</td><td>100%</td><td>121</td><td>217</td><td>7%</td></tr>
+      <tr class="table-light"><td colspan="6" class="text-start fw-semibold">大豆・卵・乳</td></tr>
+      <tr><td class="text-start">豆腐（木綿）</td><td>231円/kg</td><td>100%</td><td>33</td><td>316</td><td>37%</td></tr>
+      <tr><td class="text-start">納豆</td><td>121円/3パック</td><td>100%</td><td>49</td><td>425</td><td>26%</td></tr>
+      <tr><td class="text-start">鶏卵</td><td>322円/10個</td><td>86%</td><td>47</td><td>406</td><td>18%</td></tr>
+      <tr><td class="text-start">牛乳</td><td>290円/1 L</td><td>100%</td><td>85</td><td>462</td><td>16%</td></tr>
+      <tr class="table-light"><td colspan="6" class="text-start fw-semibold">肉・魚</td></tr>
+      <tr><td class="text-start">鶏肉（もも）</td><td>152円/100 g</td><td>100%</td><td>92</td><td>800</td><td>6%</td></tr>
+      <tr><td class="text-start">いわし（丸）</td><td>131円/100 g</td><td>40%</td><td>171</td><td>2,099</td><td>4%</td></tr>
+      <tr><td class="text-start">あじ（丸）</td><td>174円/100 g</td><td>45%</td><td>196</td><td>3,452</td><td>3%</td></tr>
+      <tr><td class="text-start">さば（丸）</td><td>210円/100 g</td><td>50%</td><td>204</td><td>1,991</td><td>2%</td></tr>
+      <tr><td class="text-start">豚肉（バラ）</td><td>321円/100 g</td><td>100%</td><td>223</td><td>877</td><td>2%</td></tr>
+      <tr><td class="text-start">牛肉（国産）</td><td>740円/100 g</td><td>100%</td><td>525</td><td>1,947</td><td>1%</td></tr>
+      <tr class="table-light"><td colspan="6" class="text-start fw-semibold">野菜</td></tr>
+      <tr><td class="text-start">キャベツ</td><td>213円/kg</td><td>85%</td><td>193</td><td>1,193</td><td>27%</td></tr>
+      <tr><td class="text-start">にんじん</td><td>450円/kg</td><td>97%</td><td>663</td><td>1,325</td><td>22%</td></tr>
+      <tr><td class="text-start">はくさい</td><td>325円/kg</td><td>94%</td><td>432</td><td>2,660</td><td>17%</td></tr>
+      <tr><td class="text-start">だいこん</td><td>274円/kg</td><td>90%</td><td>609</td><td>2,030</td><td>15%</td></tr>
+      <tr><td class="text-start">たまねぎ</td><td>350円/kg</td><td>94%</td><td>372</td><td>1,128</td><td>10%</td></tr>
+      <tr><td class="text-start">きゅうり</td><td>841円/kg</td><td>98%</td><td>858</td><td>6,601</td><td>6%</td></tr>
+      <tr><td class="text-start">トマト</td><td>914円/kg</td><td>97%</td><td>1,346</td><td>4,711</td><td>5%</td></tr>
+      <tr><td class="text-start">ねぎ</td><td>922円/kg</td><td>60%</td><td>1,098</td><td>4,390</td><td>4%</td></tr>
+      <tr class="table-light"><td colspan="6" class="text-start fw-semibold">果物</td></tr>
+      <tr><td class="text-start">バナナ</td><td>405円/kg</td><td>60%</td><td>614</td><td>726</td><td>9%</td></tr>
+      <tr><td class="text-start">みかん</td><td>782円/kg</td><td>80%</td><td>1,396</td><td>1,995</td><td>7%</td></tr>
+      <tr><td class="text-start">りんご</td><td>810円/kg</td><td>85%</td><td>9,529</td><td>1,798</td><td>2%</td></tr>
+      <tr class="table-light"><td colspan="6" class="text-start fw-semibold">油脂</td></tr>
+      <tr><td class="text-start">食用油</td><td>419円/1,000 g</td><td>100%</td><td>—</td><td>47</td><td>0%</td></tr>
+    </tbody>
+  </table>
+</div>
+<p class="small text-muted">
+  可食部の割合は日本食品標準成分表の廃棄率をもとにした目安で、品種や下処理によって変わります。いわし・あじ・さばは丸ごとの価格です。
+  卵はLサイズ10個で約650 g、納豆は1パック約50 gとして計算しました。
+</p>
+
+<h2 id="menu">1日いくらで栄養をそろえられる？</h2>
+<p>
+  「食事バランスガイド」の量と、健康日本21の野菜350 g以上を目安に、上の表でコスパのよい食品を中心に1日分（成人、約1,700 kcal）を組みました。
+</p>
+<div class="table-responsive">
+  <table class="table table-sm table-bordered align-middle">
+    <thead class="table-light"><tr><th>区分</th><th>食品（買う量）</th><th class="text-center">金額</th></tr></thead>
+    <tbody>
+      <tr><td>主食</td><td>米 180 g（ごはん約2.5杯）、食パン 60 g（6枚切り1枚）、じゃがいも 100 g</td><td class="text-center">約221円</td></tr>
+      <tr><td>大豆製品</td><td>木綿豆腐 100 g、納豆 1パック</td><td class="text-center">約63円</td></tr>
+      <tr><td>卵・乳</td><td>卵 1個、牛乳 200 mL</td><td class="text-center">約90円</td></tr>
+      <tr><td>肉・魚</td><td>鶏もも肉 70 g、いわし 100 g（丸ごと、可食部約40 g）</td><td class="text-center">約237円</td></tr>
+      <tr><td>野菜</td><td>キャベツ 100 g、はくさい 100 g、だいこん 100 g、にんじん 50 g、たまねぎ 50 g</td><td class="text-center">約121円</td></tr>
+      <tr><td>果物</td><td>みかん 100 g、バナナ 100 g</td><td class="text-center">約119円</td></tr>
+      <tr><td>油</td><td>食用油 15 g</td><td class="text-center">約6円</td></tr>
+      <tr class="fw-semibold"><td>合計</td><td></td><td class="text-center">約859円</td></tr>
+    </tbody>
+  </table>
+</div>
+<div class="table-responsive">
+  <table class="table table-sm table-bordered align-middle text-center">
+    <thead class="table-light"><tr><th>栄養素</th><th>この1日の量</th><th>必要量に対する割合</th></tr></thead>
+    <tbody>
+      <tr><td>たんぱく質</td><td>71 g</td><td>122%</td></tr>
+      <tr><td>ビタミンC</td><td>127 mg</td><td>127%</td></tr>
+      <tr><td>カリウム</td><td>2,863 mg</td><td>127%</td></tr>
+      <tr><td>鉄</td><td>9.0 mg</td><td>100%（月経のある女性は約85%）</td></tr>
+      <tr><td>マグネシウム</td><td>300 mg</td><td>94%</td></tr>
+      <tr><td>亜鉛</td><td>8.8 mg</td><td>92%</td></tr>
+      <tr><td>ビタミンA</td><td>657 μgRAE</td><td class="text-warning">88%</td></tr>
+      <tr><td>食物繊維</td><td>17 g</td><td class="text-warning">86%</td></tr>
+      <tr><td>カルシウム</td><td>596 mg</td><td class="text-warning">82%</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>
+  食材費は約860円、1か月で約2万6千円（調味料・光熱費・廃棄は含まず）。たんぱく質・鉄・ビタミンCは十分で、
+  やや足りないのはカルシウム・食物繊維・ビタミンAです。牛乳をもう1杯（約60円）、にんじんを50 g増やす（約23円）、
+  ごはんの一部を麦ごはんにするなどで補えます。いわしを丸ごとではなく缶詰（骨まで食べられる）にすると、カルシウムも増えます。
+</p>
+
+<h2 id="tips">安く、栄養もとれる7つのコツ</h2>
+<ol>
+  <li><b>毎日1回は大豆製品を。</b>豆腐半丁（約35円）や納豆1パック（約40円）で、たんぱく質・カルシウム・鉄・マグネシウムをまとめて補えます。</li>
+  <li><b>卵は最も安い動物性たんぱく質のひとつ。</b>1個約32円で、ビタミンA・B<sub>12</sub>・コリンも豊富です。</li>
+  <li><b>値札ではなく「可食部の値段」で比べる。</b>丸ごとの魚、骨付き肉、皮の厚い果物は、表示価格より実質的に高くなります。</li>
+  <li><b>キャベツ・はくさい・だいこん・にんじん・たまねぎを常備。</b>安くて日持ちし、栄養のコスパが高い野菜です。葉物が高い時期は、にんじんでビタミンA、キャベツでビタミンCを補いましょう。</li>
+  <li><b>肉は鶏もも・鶏むね・豚こまなど安い部位を。</b>同じ豚肉でもバラは脂質が多く、たんぱく質あたりでは割高です。</li>
+  <li><b>魚は缶詰や冷凍も活用。</b>さば缶・いわし缶は下処理不要で骨まで食べられ、カルシウムやn-3系脂肪酸もとれます。</li>
+  <li><b>菓子や清涼飲料の分を、大豆・卵・乳・野菜に回す。</b>ペットボトル飲料1本（約150〜200円）で、卵5個または豆腐約700 gが買えます。</li>
+</ol>
+
+<h2 id="limits">限界と注意点</h2>
+<ul>
+  <li><b>価格は地域・時期・店で大きく違う：</b>本記事は熊本市の2026年9月の価格を中心に使っています。たとえば米の価格は、熊本市のコシヒカリ（5 kg 3,705円）と全国スーパー平均（同約2,750円）で3割以上違います。お住まいの地域の価格で上の式を使って計算し直すと、より実態に近くなります。</li>
+  <li><b>可食部・栄養素量は目安：</b>品種・部位・脂の量・産地で変わり、調理でビタミンCなどは減ります。</li>
+  <li><b>吸収率やたんぱく質の質は考慮していない：</b>植物性食品の鉄や亜鉛は肉より吸収されにくく、穀物のたんぱく質は大豆・卵・乳・肉・魚より利用効率が低めです。</li>
+  <li><b>食塩・飽和脂肪酸・糖類は減点していない：</b>油や豚バラ肉は安くても、とりすぎに注意が必要です。</li>
+  <li><b>1つの食品だけを食べる前提ではない：</b>各栄養素は最大100％で計算しており、「同じお金で何種類の栄養を補えるか」を表す指標です。実際の食事は組み合わせが大切です。</li>
+</ul>
+
+{% endblock %}

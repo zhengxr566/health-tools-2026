@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 498" width="760" height="498" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic','Meiryo',sans-serif" role="img">
+<title>たんぱく質10 gあたりの値段</title>
+<desc>たんぱく質10 gあたりの値段</desc>
+<rect width="760" height="498" fill="#ffffff"/>
+<text x="24.0" y="40.0" font-size="21" fill="#1f2937" text-anchor="start" font-weight="bold">たんぱく質10 gあたりの値段</text>
+<text x="24.0" y="64.0" font-size="12.5" fill="#6b7280" text-anchor="start" font-weight="normal">可食部で計算：価格÷可食部の割合÷100 gあたりのたんぱく質×10。価格は2026年9〜11月の日本の小売価格</text>
+<rect x="24" y="80" width="12" height="12" rx="2" fill="#198754"/>
+<text x="41.0" y="91.0" font-size="12" fill="#6b7280" text-anchor="start" font-weight="normal">大豆・卵・乳</text>
+<rect x="132" y="80" width="12" height="12" rx="2" fill="#e8b23a"/>
+<text x="149.0" y="91.0" font-size="12" fill="#6b7280" text-anchor="start" font-weight="normal">主食</text>
+<rect x="188" y="80" width="12" height="12" rx="2" fill="#d1495b"/>
+<text x="205.0" y="91.0" font-size="12" fill="#6b7280" text-anchor="start" font-weight="normal">肉・魚</text>
+<line x1="150.0" y1="106" x2="150.0" y2="424" stroke="#e5e7eb"/>
+<text x="150.0" y="442.0" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="normal">0</text>
+<line x1="248.2" y1="106" x2="248.2" y2="424" stroke="#e5e7eb"/>
+<text x="248.2" y="442.0" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="normal">100</text>
+<line x1="346.4" y1="106" x2="346.4" y2="424" stroke="#e5e7eb"/>
+<text x="346.4" y="442.0" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="normal">200</text>
+<line x1="444.5" y1="106" x2="444.5" y2="424" stroke="#e5e7eb"/>
+<text x="444.5" y="442.0" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="normal">300</text>
+<line x1="542.7" y1="106" x2="542.7" y2="424" stroke="#e5e7eb"/>
+<text x="542.7" y="442.0" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="normal">400</text>
+<line x1="640.9" y1="106" x2="640.9" y2="424" stroke="#e5e7eb"/>
+<text x="640.9" y="442.0" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="normal">500</text>
+<text x="140.0" y="129.0" font-size="13" fill="#1f2937" text-anchor="end" font-weight="normal">豆腐（木綿）</text>
+<rect x="150" y="117" width="32.4" height="16" rx="3" fill="#198754"/>
+<text x="188.4" y="129.0" font-size="12" fill="#1f2937" text-anchor="start" font-weight="normal">33円</text>
+<text x="140.0" y="155.0" font-size="13" fill="#1f2937" text-anchor="end" font-weight="normal">鶏卵</text>
+<rect x="150" y="143" width="46.4" height="16" rx="3" fill="#198754"/>
+<text x="202.4" y="155.0" font-size="12" fill="#1f2937" text-anchor="start" font-weight="normal">47円</text>
+<text x="140.0" y="181.0" font-size="13" fill="#1f2937" text-anchor="end" font-weight="normal">納豆</text>
+<rect x="150" y="169" width="48.0" height="16" rx="3" fill="#198754"/>
+<text x="204.0" y="181.0" font-size="12" fill="#1f2937" text-anchor="start" font-weight="normal">49円</text>
+<text x="140.0" y="207.0" font-size="13" fill="#1f2937" text-anchor="end" font-weight="normal">小麦粉</text>
+<rect x="150" y="195" width="51.0" height="16" rx="3" fill="#e8b23a"/>
+<text x="207.0" y="207.0" font-size="12" fill="#1f2937" text-anchor="start" font-weight="normal">52円</text>
+<text x="140.0" y="233.0" font-size="13" fill="#1f2937" text-anchor="end" font-weight="normal">食パン</text>
+<rect x="150" y="221" width="64.6" height="16" rx="3" fill="#e8b23a"/>
+<text x="220.6" y="233.0" font-size="12" fill="#1f2937" text-anchor="start" font-weight="normal">66円</text>
+<text x="140.0" y="259.0" font-size="13" fill="#1f2937" text-anchor="end" font-weight="normal">鶏肉（もも）</text>
+<rect x="150" y="247" width="89.9" height="16" rx="3" fill="#d1495b"/>
+<text x="245.9" y="259.0" font-size="12" fill="#1f2937" text-anchor="start" font-weight="normal">92円</text>
+<text x="140.0" y="285.0" font-size="13" fill="#1f2937" text-anchor="end" font-weight="normal">米（コシヒカリ）</text>
+<rect x="150" y="273" width="119.3" height="16" rx="3" fill="#e8b23a"/>
+<text x="275.3" y="285.0" font-size="12" fill="#1f2937" text-anchor="start" font-weight="normal">121円</text>
+<text x="140.0" y="311.0" font-size="13" fill="#1f2937" text-anchor="end" font-weight="normal">いわし（丸）</text>
+<rect x="150" y="299" width="167.5" height="16" rx="3" fill="#d1495b"/>
+<text x="323.5" y="311.0" font-size="12" fill="#1f2937" text-anchor="start" font-weight="normal">171円</text>
+<text x="140.0" y="337.0" font-size="13" fill="#1f2937" text-anchor="end" font-weight="normal">あじ（丸）</text>
+<rect x="150" y="325" width="192.7" height="16" rx="3" fill="#d1495b"/>
+<text x="348.7" y="337.0" font-size="12" fill="#1f2937" text-anchor="start" font-weight="normal">196円</text>
+<text x="140.0" y="363.0" font-size="13" fill="#1f2937" text-anchor="end" font-weight="normal">さば（丸）</text>
+<rect x="150" y="351" width="200.2" height="16" rx="3" fill="#d1495b"/>
+<text x="356.2" y="363.0" font-size="12" fill="#1f2937" text-anchor="start" font-weight="normal">204円</text>
+<text x="140.0" y="389.0" font-size="13" fill="#1f2937" text-anchor="end" font-weight="normal">豚肉（バラ）</text>
+<rect x="150" y="377" width="218.9" height="16" rx="3" fill="#d1495b"/>
+<text x="374.9" y="389.0" font-size="12" fill="#1f2937" text-anchor="start" font-weight="normal">223円</text>
+<text x="140.0" y="415.0" font-size="13" fill="#1f2937" text-anchor="end" font-weight="normal">牛肉（国産）</text>
+<rect x="150" y="403" width="515.3" height="16" rx="3" fill="#d1495b"/>
+<text x="671.3" y="415.0" font-size="12" fill="#1f2937" text-anchor="start" font-weight="normal">525円</text>
+<text x="24.0" y="466.0" font-size="11" fill="#6b7280" text-anchor="start" font-weight="normal">米や小麦のたんぱく質はリシンが少なく、大豆・卵・乳・肉・魚と組み合わせると利用効率が上がります。</text>
+<text x="746" y="486" text-anchor="end" font-size="12" fill="#9ca3af">calmyhealth.com</text>
+</svg>
