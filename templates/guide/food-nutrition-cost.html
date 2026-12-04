@@ -1,6 +1,9 @@
 {% extends "article.html" %}
 {% import "_macros.html" as ui with context %}
 {% block article_body %}
+{% if is_hant %}
+{% include "guide/_food-nutrition-cost-tw.html" %}
+{% else %}
 
 <h2 id="answer">先说结论</h2>
 <div class="callout">
@@ -204,5 +207,6 @@
   <li><b>没有扣减“负面”成分：</b>钠、饱和脂肪和添加糖没有计入；花生、油的热量很高，便宜不等于可以多吃。</li>
   <li><b>覆盖率不是让你只吃一种食物：</b>每种营养素最多计 100%，指标衡量的是花同样的钱能补到多少种营养，实际饮食仍需要多样搭配。</li>
 </ul>
+{% endif %}
 
 {% endblock %}

@@ -1,63 +1,49 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 446" width="760" height="446" font-family="'PingFang TC','Microsoft JhengHei','Noto Sans TC','Noto Sans CJK TC',sans-serif" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 394" width="760" height="394" font-family="'PingFang TC','Microsoft JhengHei','Noto Sans TC','Noto Sans CJK TC',sans-serif" role="img">
 <title>每 10 g 蛋白質要花多少錢</title>
 <desc>每 10 g 蛋白質要花多少錢</desc>
-<rect width="760" height="446" fill="#ffffff"/>
+<rect width="760" height="394" fill="#ffffff"/>
 <text x="24.0" y="40.0" font-size="21" fill="#1f2937" text-anchor="start" font-weight="bold">每 10 g 蛋白質要花多少錢</text>
-<text x="24.0" y="64.0" font-size="12.5" fill="#6b7280" text-anchor="start" font-weight="normal">按可食部計算：價格 ÷ 可食部比例 ÷ 每 100 g 蛋白質 × 10；價格為 2026 年 10–11 月中國大陸零售參考價</text>
+<text x="24.0" y="64.0" font-size="12.5" fill="#6b7280" text-anchor="start" font-weight="normal">按可食部計算：價格 ÷ 可食部比例 ÷ 每 100 g 蛋白質 × 10；價格為 2026 年 9–12 月台灣公有市場、賣場零售價</text>
 <rect x="24" y="80" width="12" height="12" rx="2" fill="#198754"/>
-<text x="41.0" y="91.0" font-size="12" fill="#6b7280" text-anchor="start" font-weight="normal">豆奶蛋</text>
+<text x="41.0" y="91.0" font-size="12" fill="#6b7280" text-anchor="start" font-weight="normal">蛋、奶</text>
 <rect x="93" y="80" width="12" height="12" rx="2" fill="#e8b23a"/>
 <text x="110.0" y="91.0" font-size="12" fill="#6b7280" text-anchor="start" font-weight="normal">主食</text>
 <rect x="149" y="80" width="12" height="12" rx="2" fill="#d1495b"/>
-<text x="166.0" y="91.0" font-size="12" fill="#6b7280" text-anchor="start" font-weight="normal">肉魚</text>
-<line x1="150.0" y1="106" x2="150.0" y2="372" stroke="#e5e7eb"/>
-<text x="150.0" y="390.0" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="normal">0.0</text>
-<line x1="217.5" y1="106" x2="217.5" y2="372" stroke="#e5e7eb"/>
-<text x="217.5" y="390.0" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="normal">0.5</text>
-<line x1="285.0" y1="106" x2="285.0" y2="372" stroke="#e5e7eb"/>
-<text x="285.0" y="390.0" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="normal">1.0</text>
-<line x1="352.5" y1="106" x2="352.5" y2="372" stroke="#e5e7eb"/>
-<text x="352.5" y="390.0" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="normal">1.5</text>
-<line x1="420.0" y1="106" x2="420.0" y2="372" stroke="#e5e7eb"/>
-<text x="420.0" y="390.0" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="normal">2.0</text>
-<line x1="487.5" y1="106" x2="487.5" y2="372" stroke="#e5e7eb"/>
-<text x="487.5" y="390.0" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="normal">2.5</text>
-<line x1="555.0" y1="106" x2="555.0" y2="372" stroke="#e5e7eb"/>
-<text x="555.0" y="390.0" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="normal">3.0</text>
-<line x1="622.5" y1="106" x2="622.5" y2="372" stroke="#e5e7eb"/>
-<text x="622.5" y="390.0" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="normal">3.5</text>
-<line x1="690.0" y1="106" x2="690.0" y2="372" stroke="#e5e7eb"/>
-<text x="690.0" y="390.0" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="normal">4.0</text>
-<text x="140.0" y="129.0" font-size="13" fill="#1f2937" text-anchor="end" font-weight="normal">黃豆（乾）</text>
-<rect x="150" y="117" width="30.9" height="16" rx="3" fill="#198754"/>
-<text x="186.9" y="129.0" font-size="12" fill="#1f2937" text-anchor="start" font-weight="normal">0.23 元</text>
-<text x="140.0" y="155.0" font-size="13" fill="#1f2937" text-anchor="end" font-weight="normal">花生米</text>
-<rect x="150" y="143" width="72.4" height="16" rx="3" fill="#198754"/>
-<text x="228.4" y="155.0" font-size="12" fill="#1f2937" text-anchor="start" font-weight="normal">0.54 元</text>
-<text x="140.0" y="181.0" font-size="13" fill="#1f2937" text-anchor="end" font-weight="normal">麵粉</text>
-<rect x="150" y="169" width="78.6" height="16" rx="3" fill="#e8b23a"/>
-<text x="234.6" y="181.0" font-size="12" fill="#1f2937" text-anchor="start" font-weight="normal">0.58 元</text>
-<text x="140.0" y="207.0" font-size="13" fill="#1f2937" text-anchor="end" font-weight="normal">老豆腐</text>
-<rect x="150" y="195" width="81.6" height="16" rx="3" fill="#198754"/>
-<text x="237.6" y="207.0" font-size="12" fill="#1f2937" text-anchor="start" font-weight="normal">0.60 元</text>
-<text x="140.0" y="233.0" font-size="13" fill="#1f2937" text-anchor="end" font-weight="normal">大米</text>
-<rect x="150" y="221" width="122.3" height="16" rx="3" fill="#e8b23a"/>
-<text x="278.3" y="233.0" font-size="12" fill="#1f2937" text-anchor="start" font-weight="normal">0.91 元</text>
-<text x="140.0" y="259.0" font-size="13" fill="#1f2937" text-anchor="end" font-weight="normal">雞蛋</text>
-<rect x="150" y="247" width="147.7" height="16" rx="3" fill="#198754"/>
-<text x="303.7" y="259.0" font-size="12" fill="#1f2937" text-anchor="start" font-weight="normal">1.09 元</text>
-<text x="140.0" y="285.0" font-size="13" fill="#1f2937" text-anchor="end" font-weight="normal">豬後腿肉</text>
-<rect x="150" y="273" width="160.9" height="16" rx="3" fill="#d1495b"/>
-<text x="316.9" y="285.0" font-size="12" fill="#1f2937" text-anchor="start" font-weight="normal">1.19 元</text>
-<text x="140.0" y="311.0" font-size="13" fill="#1f2937" text-anchor="end" font-weight="normal">白條雞（整雞）</text>
-<rect x="150" y="299" width="262.7" height="16" rx="3" fill="#d1495b"/>
-<text x="418.7" y="311.0" font-size="12" fill="#1f2937" text-anchor="start" font-weight="normal">1.95 元</text>
-<text x="140.0" y="337.0" font-size="13" fill="#1f2937" text-anchor="end" font-weight="normal">草魚（活魚）</text>
-<rect x="150" y="325" width="319.1" height="16" rx="3" fill="#d1495b"/>
-<text x="475.1" y="337.0" font-size="12" fill="#1f2937" text-anchor="start" font-weight="normal">2.36 元</text>
-<text x="140.0" y="363.0" font-size="13" fill="#1f2937" text-anchor="end" font-weight="normal">牛肉（去骨）</text>
-<rect x="150" y="351" width="492.0" height="16" rx="3" fill="#d1495b"/>
-<text x="648.0" y="363.0" font-size="12" fill="#1f2937" text-anchor="start" font-weight="normal">3.64 元</text>
-<text x="24.0" y="414.0" font-size="11" fill="#6b7280" text-anchor="start" font-weight="normal">米麵的蛋白質缺少賴氨酸，利用率低於豆類、蛋奶和肉魚，最好和它們搭配著吃。</text>
-<text x="746" y="434" text-anchor="end" font-size="12" fill="#9ca3af">calmyhealth.com</text>
+<text x="166.0" y="91.0" font-size="12" fill="#6b7280" text-anchor="start" font-weight="normal">肉、魚</text>
+<line x1="150.0" y1="106" x2="150.0" y2="320" stroke="#e5e7eb"/>
+<text x="150.0" y="338.0" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="normal">0</text>
+<line x1="285.0" y1="106" x2="285.0" y2="320" stroke="#e5e7eb"/>
+<text x="285.0" y="338.0" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="normal">5</text>
+<line x1="420.0" y1="106" x2="420.0" y2="320" stroke="#e5e7eb"/>
+<text x="420.0" y="338.0" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="normal">10</text>
+<line x1="555.0" y1="106" x2="555.0" y2="320" stroke="#e5e7eb"/>
+<text x="555.0" y="338.0" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="normal">15</text>
+<line x1="690.0" y1="106" x2="690.0" y2="320" stroke="#e5e7eb"/>
+<text x="690.0" y="338.0" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="normal">20</text>
+<text x="140.0" y="129.0" font-size="13" fill="#1f2937" text-anchor="end" font-weight="normal">麵粉</text>
+<rect x="150" y="117" width="144.2" height="16" rx="3" fill="#e8b23a"/>
+<text x="300.2" y="129.0" font-size="12" fill="#1f2937" text-anchor="start" font-weight="normal">5.3 元</text>
+<text x="140.0" y="155.0" font-size="13" fill="#1f2937" text-anchor="end" font-weight="normal">白米（粳米）</text>
+<rect x="150" y="143" width="182.1" height="16" rx="3" fill="#e8b23a"/>
+<text x="338.1" y="155.0" font-size="12" fill="#1f2937" text-anchor="start" font-weight="normal">6.7 元</text>
+<text x="140.0" y="181.0" font-size="13" fill="#1f2937" text-anchor="end" font-weight="normal">雞蛋</text>
+<rect x="150" y="169" width="190.7" height="16" rx="3" fill="#198754"/>
+<text x="346.7" y="181.0" font-size="12" fill="#1f2937" text-anchor="start" font-weight="normal">7.1 元</text>
+<text x="140.0" y="207.0" font-size="13" fill="#1f2937" text-anchor="end" font-weight="normal">吳郭魚（全魚）</text>
+<rect x="150" y="195" width="322.4" height="16" rx="3" fill="#d1495b"/>
+<text x="478.4" y="207.0" font-size="12" fill="#1f2937" text-anchor="start" font-weight="normal">11.9 元</text>
+<text x="140.0" y="233.0" font-size="13" fill="#1f2937" text-anchor="end" font-weight="normal">豬後腿肉</text>
+<rect x="150" y="221" width="331.6" height="16" rx="3" fill="#d1495b"/>
+<text x="487.6" y="233.0" font-size="12" fill="#1f2937" text-anchor="start" font-weight="normal">12.3 元</text>
+<text x="140.0" y="259.0" font-size="13" fill="#1f2937" text-anchor="end" font-weight="normal">肉雞（全雞）</text>
+<rect x="150" y="247" width="345.6" height="16" rx="3" fill="#d1495b"/>
+<text x="501.6" y="259.0" font-size="12" fill="#1f2937" text-anchor="start" font-weight="normal">12.8 元</text>
+<text x="140.0" y="285.0" font-size="13" fill="#1f2937" text-anchor="end" font-weight="normal">鯖魚（全魚）</text>
+<rect x="150" y="273" width="500.0" height="16" rx="3" fill="#d1495b"/>
+<text x="656.0" y="285.0" font-size="12" fill="#1f2937" text-anchor="start" font-weight="normal">18.5 元</text>
+<text x="140.0" y="311.0" font-size="13" fill="#1f2937" text-anchor="end" font-weight="normal">牛腱（冷凍）</text>
+<rect x="150" y="299" width="512.8" height="16" rx="3" fill="#d1495b"/>
+<text x="668.8" y="311.0" font-size="12" fill="#1f2937" text-anchor="start" font-weight="normal">19.0 元</text>
+<text x="24.0" y="362.0" font-size="11" fill="#6b7280" text-anchor="start" font-weight="normal">米麵的蛋白質缺少賴氨酸，利用率低於豆類、蛋奶和肉魚，最好和它們搭配著吃。</text>
+<text x="746" y="382" text-anchor="end" font-size="12" fill="#9ca3af">calmyhealth.com</text>
 </svg>

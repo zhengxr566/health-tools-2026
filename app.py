@@ -3144,7 +3144,8 @@ def local_article(a: dict) -> dict:
     if not ov:
         return a
     merged = {**a, **{k: v for k, v in ov.items() if k != "extra_sources"}}
-    merged["sources"] = list(a.get("sources", [])) + list(ov.get("extra_sources", []))
+    # "sources" 整个替换（例如按台湾数据重算的文章），"extra_sources" 追加在后面
+    merged["sources"] = list(ov.get("sources", a.get("sources", []))) + list(ov.get("extra_sources", []))
     return merged
 
 
