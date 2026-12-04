@@ -960,8 +960,11 @@ def lang_suffix(lang: str) -> str:
 
 def fig_src(key: str, absolute: bool = False, lang: str | None = None) -> str:
     lang = lang or current_lang()
-    path = f"/static/img/{key}{lang_suffix(lang)}.svg"
-    return f"{BASE_URL_ENV}{path}" if absolute else path
+    filename = f"img/{key}{lang_suffix(lang)}.svg"
+    if absolute:
+        return f"{BASE_URL_ENV}/static/{filename}"
+    # 页面里的图带 ?v=<内容哈希>：重新生成图片后浏览器不会继续用 7 天缓存里的旧图
+    return static_url(filename)
 
 
 def local_figures() -> dict:
