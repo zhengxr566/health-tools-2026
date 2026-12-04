@@ -140,7 +140,7 @@ def svg_doc(w, h, body, lang, title, desc):
         f'font-family="{FONT[lang]}" role="img">',
         f"<title>{escape(title)}</title>", f"<desc>{escape(desc)}</desc>",
         f'<rect width="{w}" height="{h}" fill="#ffffff"/>', *body,
-        f'<text x="{w - 16}" y="{h - 12}" text-anchor="end" font-size="12" fill="#9ca3af">calmyhealth.com</text>',
+        f'<text x="{w - 16}" y="{h - 12}" text-anchor="end" font-size="13" fill="#9ca3af">calmyhealth.com</text>',
         "</svg>", ""])
 
 
@@ -153,14 +153,14 @@ def text_w(s, size):
     return sum(size * (0.55 if ord(c) < 128 else 1.0) for c in s)
 
 
-def legend(clusters, lang, x0, y0, width, size=12):
+def legend(clusters, lang, x0, y0, width, size=14):
     out, x, y = [], x0, y0
     for c in clusters:
         label = L(lang, c[3], c[5])
         w = 18 + text_w(label, size) + 18
         if x + w > x0 + width:
-            x, y = x0, y + 20
-        out.append(f'<circle cx="{x + 6}" cy="{y - 4}" r="5.5" fill="{c[2]}"/>')
+            x, y = x0, y + round(size * 1.7)
+        out.append(f'<circle cx="{x + 6}" cy="{y - size * 0.35:.1f}" r="{size * 0.45:.1f}" fill="{c[2]}"/>')
         out.append(tx(x + 16, y, label, size))
         x += w
     return out, y
@@ -170,7 +170,8 @@ def legend(clusters, lang, x0, y0, width, size=12):
 # 图 1：二维营养图谱（PCA）
 # ---------------------------------------------------------------------------
 def fig_map(foods, Z, lab, lang):
-    W, H = 1000, 860
+    # 文章栏只有约 600–700 px 宽：画布不要太宽，否则缩放后字太小
+    W, H = 820, 1240
     U, S, Vt = np.linalg.svd(Z - Z.mean(0), full_matrices=False)
     P = U[:, :2] * S[:2]
     # 横轴：右 = 每 100 kcal 微量营养素多（钾指向右）；纵轴：上 = 碳水为主（碳水供能比指向上）
@@ -179,41 +180,45 @@ def fig_map(foods, Z, lab, lang):
     if Vt[1, 11] < 0:
         P[:, 1] *= -1
     P = np.sign(P) * np.abs(P) ** 0.7  # 稍微压缩两端，避免少数蔬菜把其他点挤在一起
-    left, right, top, bottom = 50, W - 40, 130, H - 120
+    left, right, top, bottom = 30, W - 30, 150, H - 170
     xs = np.interp(P[:, 0], (P[:, 0].min(), P[:, 0].max()), (left + 30, right - 60))
     ys = np.interp(P[:, 1], (P[:, 1].min(), P[:, 1].max()), (bottom - 24, top + 24))
-    body = [tx(30, 44, L(lang, "常见食物营养图谱：哪些食物营养相似？", "身近な食品の栄養マップ：栄養が似ている食品は？"), 24, weight="bold"),
-            tx(30, 72, L(lang, "109 种食物按每 100 kcal 的营养素密度做主成分分析，颜色为层次聚类的 11 个营养群；距离越近，营养组成越相似",
-                         "109食品を100 kcalあたりの栄養素密度で主成分分析。色は階層クラスタリングの11グループ。近いほど栄養の組み立てが似ています"), 13, SOFT)]
+    body = [tx(30, 44, L(lang, "常见食物营养图谱：哪些食物营养相似？", "身近な食品の栄養マップ：栄養が似ている食品は？"), 28, weight="bold"),
+            tx(30, 76, L(lang, "109 种食物按每 100 kcal 的营养素密度做主成分分析，颜色为 11 个营养群；",
+                         "109食品を100 kcalあたりの栄養素密度で主成分分析。色は11の栄養グループ。"), 16, SOFT),
+            tx(30, 100, L(lang, "点之间距离越近，营养组成越相似", "点が近いほど栄養の組み立てが似ています"), 16, SOFT)]
     body.append(f'<rect x="{left}" y="{top}" width="{right - left}" height="{bottom - top}" fill="#fafafa" stroke="{LINE}"/>')
     ax = "#94a3b8"
-    body.append(tx(left + 8, top - 10, L(lang, "↑ 碳水为主（水果、主食、甜饮）", "↑ 炭水化物が中心（果物・主食・甘い飲み物）"), 12, ax))
-    body.append(tx(left + 8, bottom + 18, L(lang, "↓ 蛋白质、脂肪为主（肉鱼、蛋奶、豆制品、坚果）", "↓ たんぱく質・脂質が中心（肉・魚・卵・乳・大豆・ナッツ）"), 12, ax))
-    body.append(tx(right - 8, top - 10, L(lang, "微量营养素密度高（蔬菜）→", "ビタミン・ミネラルが多い（野菜）→"), 12, ax, "end"))
-    body.append(tx(right - 8, bottom + 18, L(lang, "← 能量为主、微量营养素少", "← エネルギー中心・微量栄養素が少ない"), 12, ax, "end"))
-    placed = []
+    body.append(tx(left + 4, top - 12, L(lang, "↑ 碳水为主（水果、主食、甜饮）", "↑ 炭水化物が中心（果物・主食・甘い飲み物）"), 15, ax))
+    body.append(tx(right - 4, top - 12, L(lang, "微量营养素多（蔬菜）→", "ビタミン・ミネラルが多い→"), 15, ax, "end"))
+    body.append(tx(left + 4, bottom + 22, L(lang, "↓ 蛋白质、脂肪为主（肉鱼、蛋奶、豆、坚果）", "↓ たんぱく質・脂質が中心（肉・魚・卵・乳・大豆）"), 15, ax))
+    body.append(tx(left + 4, bottom + 44, L(lang, "← 能量为主、微量营养素少", "← エネルギー中心・微量栄養素が少ない"), 15, ax))
+    placed, shown, LABEL = [], 0, 14
     order = np.argsort(xs)
     for i in order:
         c = CLUSTERS[lab[i]]
-        body.append(f'<circle cx="{xs[i]:.1f}" cy="{ys[i]:.1f}" r="5" fill="{c[2]}" stroke="#fff" stroke-width="1"/>')
-        placed.append((xs[i] - 5, ys[i] - 5, xs[i] + 5, ys[i] + 5))
+        body.append(f'<circle cx="{xs[i]:.1f}" cy="{ys[i]:.1f}" r="6" fill="{c[2]}" stroke="#fff" stroke-width="1"/>')
+        placed.append((xs[i] - 6, ys[i] - 6, xs[i] + 6, ys[i] + 6))
     for i in order:
         name = foods[i][lang]
-        w, h = text_w(name, 11), 12
-        for ox, oy, anc in ((7, 4, "start"), (-7, 4, "end"), (0, -8, "middle"), (0, 16, "middle"),
-                            (7, -6, "start"), (-7, -6, "end"), (7, 13, "start"), (-7, 13, "end")):
+        w, h = text_w(name, LABEL), LABEL + 1
+        for ox, oy, anc in ((9, 5, "start"), (-9, 5, "end"), (0, -10, "middle"), (0, 20, "middle"),
+                            (9, -7, "start"), (-9, -7, "end"), (9, 16, "start"), (-9, 16, "end")):
             x0 = xs[i] + ox - (w if anc == "end" else w / 2 if anc == "middle" else 0)
             box = (x0, ys[i] + oy - h + 2, x0 + w, ys[i] + oy + 2)
             if box[0] < left or box[2] > right or box[1] < top or box[3] > bottom:
                 continue
             if all(box[2] < b[0] or box[0] > b[2] or box[3] < b[1] or box[1] > b[3] for b in placed):
                 placed.append(box)
-                body.append(tx(xs[i] + ox, ys[i] + oy, name, 11, "#374151", anc))
+                body.append(tx(xs[i] + ox, ys[i] + oy, name, LABEL, "#374151", anc))
+                shown += 1
                 break
-    lg, ly = legend(CLUSTERS, lang, 30, bottom + 48, W - 60)
+    lg, ly = legend(CLUSTERS, lang, 30, bottom + 84, W - 60, 15)
     body += lg
-    body.append(tx(30, ly + 26, L(lang, "数据：台湾食品营养成分资料库、USDA FoodData Central；不含调味料。部分重叠的标签省略。",
-                                  "データ：台湾食品栄養成分データベース、USDA FoodData Central（調味料を除く）。重なるラベルは一部省略。"), 11, SOFT))
+    body.append(tx(30, ly + 30, L(lang, "数据：台湾食品营养成分资料库、USDA FoodData Central；不含调味料。重叠的标签省略。",
+                                  "データ：台湾食品栄養成分データベース、USDA（調味料を除く）。重なるラベルは一部省略。"), 13, SOFT))
+    H = ly + 56
+    print(f"  map[{lang}]: {shown}/{len(foods)} labels")
     title = L(lang, "常见食物营养图谱（营养素聚类图）", "身近な食品の栄養マップ（栄養素クラスター図）")
     desc = L(lang, "109 种常见食物按营养素密度做主成分分析的散点图，按 11 个营养群着色。",
              "身近な109食品を栄養素密度で主成分分析した散布図。11の栄養グループで色分け。")
@@ -234,20 +239,22 @@ def fig_heatmap(foods, X, Lk, lab, lang):
     dn = dendrogram(Lk, no_plot=True)
     leaves = dn["leaves"]
     n = len(leaves)
-    rowh, top = 15, 140
-    tree_w, name_w, cell = 150, 130, 44
+    rowh, top = 20, 170
+    tree_w, name_w, cell = 90, 160, 36
     cols = DENS + ["fat_e", "carb_e"]
     x_tree, x_name = 20, 20 + tree_w + 8
     x_cells = x_name + name_w
     W = x_cells + cell * len(cols) + 30
     H = top + n * rowh + 90
-    body = [tx(20, 40, L(lang, "食物营养素热图与聚类树", "食品の栄養素ヒートマップとクラスター樹形図"), 24, weight="bold"),
-            tx(20, 66, L(lang, "颜色越深 = 每 100 kcal 提供的该营养素越多（钠为红色，越深越高）；左侧树状图把营养组成相似的食物连在一起",
-                         "色が濃いほど100 kcalあたりの量が多い（ナトリウムは赤）。左の樹形図は栄養の組み立てが似た食品をつないでいます"), 12, SOFT)]
+    body = [tx(20, 40, L(lang, "食物营养素热图与聚类树", "食品の栄養素ヒートマップとクラスター樹形図"), 26, weight="bold"),
+            tx(20, 70, L(lang, "颜色越深 = 每 100 kcal 提供的该营养素越多（钠为红色）；",
+                         "色が濃いほど100 kcalあたりの量が多い（ナトリウムは赤）。"), 15, SOFT),
+            tx(20, 92, L(lang, "左侧树状图把营养组成相似的食物连在一起",
+                         "左の樹形図は栄養の組み立てが似た食品をつないでいます"), 15, SOFT)]
     for j, k in enumerate(cols):
         x = x_cells + j * cell + cell / 2
-        body.append(tx(x, top - 10, L(lang, *NUT[k]), 11, INK, "start",
-                       extra=f' transform="rotate(-50 {x:.1f} {top - 10})"'))
+        body.append(tx(x + 4, top - 8, L(lang, *NUT[k]), 14, INK, "start",
+                       extra=f' transform="rotate(-55 {x + 4:.1f} {top - 8})"'))
     # 树状图（scipy 坐标：叶子在 5,15,25…；高度 dcoord）
     hmax = max(max(d) for d in dn["dcoord"])
     for ic, dc in zip(dn["icoord"], dn["dcoord"]):
@@ -262,17 +269,19 @@ def fig_heatmap(foods, X, Lk, lab, lang):
         y = top + r * rowh
         c = CLUSTERS[lab[i]]
         body.append(f'<rect x="{x_name - 6}" y="{y + 2}" width="4" height="{rowh - 3}" fill="{c[2]}"/>')
-        body.append(tx(x_name + 2, y + rowh - 3.5, foods[i][lang], 11))
+        body.append(tx(x_name + 2, y + rowh - 5, foods[i][lang], 14))
         for j, k in enumerate(cols):
             hue = "r" if k == "sodium" else "b" if k in ("fat_e", "carb_e") else "g"
             body.append(f'<rect x="{x_cells + j * cell}" y="{y}" width="{cell - 1}" height="{rowh - 1}" '
                         f'fill="{heat_color(X[i, j], vmax[j], hue)}"/>')
     y = top + n * rowh + 30
-    lg, ly = legend(CLUSTERS, lang, 20, y, W - 40, 11)
+    lg, ly = legend(CLUSTERS, lang, 20, y, W - 40, 14)
     body += lg
-    body.append(tx(20, ly + 24, L(lang, "方法：营养素密度取对数后标准化，Ward 法层次聚类。数据：台湾食品营养成分资料库、USDA FoodData Central。",
-                                  "方法：栄養素密度を対数変換・標準化し、Ward法で階層クラスタリング。データ：台湾食品栄養成分データベース、USDA。"), 11, SOFT))
-    H = ly + 50
+    body.append(tx(20, ly + 28, L(lang, "方法：营养素密度取对数后标准化，Ward 法层次聚类。",
+                                  "方法：栄養素密度を対数変換・標準化し、Ward法で階層クラスタリング。"), 13, SOFT))
+    body.append(tx(20, ly + 48, L(lang, "数据：台湾食品营养成分资料库、USDA FoodData Central。",
+                                  "データ：台湾食品栄養成分データベース、USDA FoodData Central。"), 13, SOFT))
+    H = ly + 76
     title = L(lang, "109 种食物营养素热图（层次聚类）", "109食品の栄養素ヒートマップ（階層クラスタリング）")
     desc = L(lang, "按营养组成相似度排序的食物营养素热图，左侧为聚类树状图。", "栄養の組み立ての近さで並べた食品の栄養素ヒートマップと樹形図。")
     return svg_doc(W, H, body, lang, title, desc), (W, H)
@@ -282,38 +291,42 @@ def fig_heatmap(foods, X, Lk, lab, lang):
 # 图 3：11 个营养群的平均轮廓
 # ---------------------------------------------------------------------------
 def fig_profiles(foods, Z, lab, lang):
-    cols_n, pw, ph = 3, 320, 250
+    # 两列：文章栏只有约 600–700 px 宽，三列时字会缩得太小
+    cols_n, pw, ph, rh = 2, 380, 330, 21
     rows = (len(CLUSTERS) + cols_n - 1) // cols_n
-    W, H = 30 + cols_n * pw + 10, 100 + rows * ph + 40
-    body = [tx(30, 42, L(lang, "11 个食物营养群的营养特点", "11の食品栄養グループの特徴"), 24, weight="bold"),
-            tx(30, 68, L(lang, "柱子向右 = 该群每 100 kcal 的该营养素高于 109 种食物的平均，向左 = 低于平均（标准分）",
-                         "右に伸びるほど100 kcalあたりの量が109食品の平均より多く、左は少ない（標準得点）"), 12, SOFT)]
+    W, H = 24 + cols_n * pw + 10, 120 + rows * ph + 30
+    body = [tx(24, 42, L(lang, "11 个食物营养群的营养特点", "11の食品栄養グループの特徴"), 26, weight="bold"),
+            tx(24, 72, L(lang, "柱子向右 = 该群每 100 kcal 的该营养素高于 109 种食物的平均，",
+                         "右に伸びるほど100 kcalあたりの量が109食品の平均より多く、"), 15, SOFT),
+            tx(24, 94, L(lang, "向左 = 低于平均（标准分）", "左は少ない（標準得点）"), 15, SOFT)]
     feats = DENS
     for ci, c in enumerate(CLUSTERS):
         idx = np.where(lab == ci)[0]
         prof = Z[idx][:, :len(feats)].mean(0)
-        ox, oy = 30 + (ci % cols_n) * pw, 100 + (ci // cols_n) * ph
+        ox, oy = 24 + (ci % cols_n) * pw, 120 + (ci // cols_n) * ph
         body.append(f'<rect x="{ox}" y="{oy}" width="{pw - 14}" height="{ph - 14}" rx="10" fill="#fafafa" stroke="{LINE}"/>')
-        body.append(f'<circle cx="{ox + 16}" cy="{oy + 20}" r="6" fill="{c[2]}"/>')
-        body.append(tx(ox + 28, oy + 25, L(lang, c[3], c[5]), 14, weight="bold"))
-        body.append(tx(ox + 12, oy + 44, L(lang, c[4], c[6]), 11, SOFT))
-        mid, scale = ox + 170, 50
-        body.append(f'<line x1="{mid}" y1="{oy + 54}" x2="{mid}" y2="{oy + 54 + len(feats) * 15}" stroke="#cbd5e1"/>')
+        body.append(f'<circle cx="{ox + 18}" cy="{oy + 23}" r="7" fill="{c[2]}"/>')
+        body.append(tx(ox + 32, oy + 29, L(lang, c[3], c[5]), 18, weight="bold"))
+        body.append(tx(ox + 12, oy + 52, L(lang, c[4], c[6]), 13, SOFT))
+        # 标签列按最长的营养素名留宽（日语“マグネシウム”最长），柱子左右各最多 2.4 个标准分
+        scale = 38
+        mid = ox + 12 + (140 if lang == "ja" else 84) + 2.4 * scale + 6
+        body.append(f'<line x1="{mid:.1f}" y1="{oy + 62}" x2="{mid:.1f}" y2="{oy + 64 + len(feats) * rh}" stroke="#cbd5e1"/>')
         for j, k in enumerate(feats):
-            y = oy + 56 + j * 15
+            y = oy + 64 + j * rh
             v = max(-2.4, min(2.4, prof[j]))
-            body.append(tx(ox + 12, y + 10, L(lang, *NUT[k]), 10.5, "#374151"))
+            body.append(tx(ox + 12, y + 14, L(lang, *NUT[k]), 14, "#374151"))
             col = "#d64541" if k == "sodium" and v > 0 else c[2] if v > 0 else "#cbd5e1"
             x0 = mid if v >= 0 else mid + v * scale
-            body.append(f'<rect x="{x0:.1f}" y="{y + 2}" width="{abs(v) * scale:.1f}" height="10" fill="{col}"/>')
+            body.append(f'<rect x="{x0:.1f}" y="{y + 4}" width="{abs(v) * scale:.1f}" height="{rh - 8}" fill="{col}"/>')
         sep = "・" if lang == "ja" else "、"
         ex = L(lang, "例：", "例：")
         for n_, i in enumerate(idx):
             nxt = ex + ("" if n_ == 0 else sep) + foods[i][lang]
-            if text_w(nxt, 10.5) > pw - 40:
+            if text_w(nxt, 13) > pw - 40:
                 break
             ex = nxt
-        body.append(tx(ox + 12, oy + ph - 26, ex, 10.5, SOFT))
+        body.append(tx(ox + 12, oy + ph - 30, ex, 13, SOFT))
     title = L(lang, "食物营养群特点（每 100 kcal 营养素密度）", "食品栄養グループの特徴（100 kcalあたりの栄養素密度）")
     desc = L(lang, "11 个食物营养群各营养素相对于平均水平的高低。", "11の食品グループごとの栄養素の多い・少ない。")
     return svg_doc(W, H, body, lang, title, desc), (W, H)
@@ -324,15 +337,16 @@ def fig_profiles(foods, Z, lab, lang):
 # ---------------------------------------------------------------------------
 def fig_corr(X, lang):
     C = np.corrcoef(X[:, :len(DENS)].T)
-    n, cell, lx, ty = len(DENS), 52, 140, 150
+    n, cell, lx, ty = len(DENS), 56, 150, 190
     W, H = lx + n * cell + 40, ty + n * cell + 90
-    body = [tx(24, 40, L(lang, "营养素“同伴”图：哪些营养素常在同一类食物里？", "栄養素の相関図：いっしょに含まれやすい栄養素は？"), 22, weight="bold"),
-            tx(24, 64, L(lang, "109 种食物每 100 kcal 营养素密度的相关系数；绿色 = 常一起高，紫色 = 此消彼长",
-                         "109食品の100 kcalあたり栄養素密度の相関係数。緑＝いっしょに多い、紫＝反対の傾向"), 12, SOFT)]
+    body = [tx(24, 40, L(lang, "营养素“同伴”图：哪些营养素常在同一类食物里？", "栄養素の相関図：いっしょに含まれやすい栄養素は？"), 24, weight="bold"),
+            tx(24, 70, L(lang, "109 种食物每 100 kcal 营养素密度的相关系数；",
+                         "109食品の100 kcalあたり栄養素密度の相関係数。"), 15, SOFT),
+            tx(24, 92, L(lang, "绿色 = 常一起高，紫色 = 此消彼长", "緑＝いっしょに多い、紫＝反対の傾向"), 15, SOFT)]
     for j, k in enumerate(DENS):
         x = lx + j * cell + cell / 2
-        body.append(tx(x, ty - 8, L(lang, *NUT[k]), 11, INK, "start", extra=f' transform="rotate(-45 {x:.1f} {ty - 8})"'))
-        body.append(tx(lx - 8, ty + j * cell + cell / 2 + 4, L(lang, *NUT[k]), 11, INK, "end"))
+        body.append(tx(x, ty - 8, L(lang, *NUT[k]), 15, INK, "start", extra=f' transform="rotate(-45 {x:.1f} {ty - 8})"'))
+        body.append(tx(lx - 8, ty + j * cell + cell / 2 + 5, L(lang, *NUT[k]), 15, INK, "end"))
     for a in range(n):
         for b in range(n):
             r = C[a, b]
@@ -343,9 +357,11 @@ def fig_corr(X, lang):
                 col = f"#{int(255 - 120 * t):02x}{int(255 - 140 * t):02x}{int(255 - 40 * t):02x}"
             x, y = lx + b * cell, ty + a * cell
             body.append(f'<rect x="{x}" y="{y}" width="{cell - 2}" height="{cell - 2}" fill="{col}"/>')
-            body.append(tx(x + cell / 2 - 1, y + cell / 2 + 4, f"{r:.2f}", 11, "#fff" if abs(r) > 0.6 else INK, "middle"))
-    body.append(tx(24, H - 40, L(lang, "相关只说明这些营养素常出现在同一类食物里，不代表一种营养素会影响另一种的吸收。",
-                                 "相関は同じ種類の食品に含まれやすいことを示すだけで、吸収に影響するという意味ではありません。"), 11, SOFT))
+            body.append(tx(x + cell / 2 - 1, y + cell / 2 + 4, f"{r:.2f}", 14, "#fff" if abs(r) > 0.6 else INK, "middle"))
+    body.append(tx(24, H - 58, L(lang, "相关只说明这些营养素常出现在同一类食物里，",
+                                 "相関は同じ種類の食品に含まれやすいことを示すだけで、"), 13, SOFT))
+    body.append(tx(24, H - 38, L(lang, "不代表一种营养素会影响另一种的吸收。",
+                                 "吸収に影響するという意味ではありません。"), 13, SOFT))
     title = L(lang, "食物营养素相关矩阵", "食品の栄養素相関マトリックス")
     desc = L(lang, "10 种营养素在常见食物中的相关系数矩阵。", "身近な食品における10栄養素の相関係数マトリックス。")
     return svg_doc(W, H, body, lang, title, desc), (W, H), C
@@ -373,23 +389,25 @@ def fig_rank(foods, lab, k, lang, topn=12):
     vals = [(f["vals"][k] * serving(f) / 100, i) for i, f in enumerate(foods) if single_food(f)]
     vals.sort(reverse=True)
     vals = vals[:topn]
-    W, rowh, top, lw = 760, 30, 110, 250
-    H = top + topn * rowh + 70
+    W, rowh, top = 720, 36, 130
+    lw = 280 if lang == "ja" else 230
+    H = top + topn * rowh + 80
     vmax = vals[0][0]
     nm = L(lang, *NUT[k])
-    body = [tx(24, 42, L(lang, f"{nm}含量最高的常见食物（每份）", f"{nm}が多い身近な食品（1回量あたり）"), 22, weight="bold"),
-            tx(24, 68, L(lang, f"按常见一份的量计算；颜色表示所属营养群。参考：成人每日约 {REF[k]} {UNIT[k]}（计算用参考值）",
-                         f"よく食べる1回量で計算。色は栄養グループ。参考：成人1日約{REF[k]} {UNIT[k]}（計算用の目安）"), 12, SOFT)]
+    body = [tx(24, 42, L(lang, f"{nm}含量最高的常见食物（每份）", f"{nm}が多い身近な食品（1回量あたり）"), 26, weight="bold"),
+            tx(24, 72, L(lang, "按常见一份的量计算；颜色表示所属营养群。", "よく食べる1回量で計算。色は栄養グループ。"), 15, SOFT),
+            tx(24, 95, L(lang, f"参考：成人每日约 {REF[k]} {UNIT[k]}（计算用参考值）",
+                         f"参考：成人1日約{REF[k]} {UNIT[k]}（計算用の目安）"), 15, SOFT)]
     for r, (v, i) in enumerate(vals):
         f, y = foods[i], top + r * rowh
         c = CLUSTERS[lab[i]]
-        body.append(tx(24, y + 19, f"{f[lang]}（{serving(f):g} g）", 13))
-        bw = (W - lw - 110) * v / vmax
-        body.append(f'<rect x="{lw}" y="{y + 5}" width="{bw:.1f}" height="{rowh - 10}" rx="3" fill="{c[2]}"/>')
+        body.append(tx(24, y + 24, f"{f[lang]}（{serving(f):g} g）", 16))
+        bw = (W - lw - 120) * v / vmax
+        body.append(f'<rect x="{lw}" y="{y + 6}" width="{bw:.1f}" height="{rowh - 12}" rx="3" fill="{c[2]}"/>')
         vs = f"{v:.1f}" if v < 10 else f"{v:.0f}"
-        body.append(tx(lw + bw + 8, y + 19, f"{vs} {UNIT[k]}", 12, "#374151"))
-    body.append(tx(24, H - 36, L(lang, "数据：台湾食品营养成分资料库、USDA FoodData Central；维生素A为视黄醇活性当量（RAE）。",
-                                 "データ：台湾食品栄養成分データベース、USDA FoodData Central。ビタミンAはレチノール活性当量（RAE）。"), 11, SOFT))
+        body.append(tx(lw + bw + 8, y + 24, f"{vs} {UNIT[k]}", 15, "#374151"))
+    body.append(tx(24, H - 38, L(lang, "数据：台湾食品营养成分资料库、USDA；维生素A为视黄醇活性当量（RAE）。",
+                                 "データ：台湾食品栄養成分データベース、USDA。ビタミンAはレチノール活性当量（RAE）。"), 13, SOFT))
     title = L(lang, f"{nm}含量排行：常见食物每份含量", f"{nm}が多い食品ランキング（1回量あたり）")
     desc = L(lang, f"常见食物每份{nm}含量前 {topn} 名的条形图。", f"身近な食品の1回量あたりの{nm}量・上位{topn}の棒グラフ。")
     return svg_doc(W, H, body, lang, title, desc), (W, H), vals

@@ -22,11 +22,12 @@
 </div>
 {% endmacro %}
 
-{% macro figure(key, lazy=true) %}
+{# zoom=true：情報量の多い図（栄養マップ・ヒートマップなど）は元画像を開けるようにする #}
+{% macro figure(key, lazy=true, zoom=false) %}
 {% set f = figures[key] %}
 <figure class="ch-figure">
-  <img src="{{ fig_src(key) }}" alt="{{ f.alt }}" width="{{ f.w }}" height="{{ f.h }}"{% if lazy %} loading="lazy"{% endif %} decoding="async">
-  <figcaption>{{ f.caption }}</figcaption>
+  {% if zoom %}<a href="{{ fig_src(key) }}" target="_blank" rel="noopener">{% endif %}<img src="{{ fig_src(key) }}" alt="{{ f.alt }}" width="{{ f.w }}" height="{{ f.h }}"{% if lazy %} loading="lazy"{% endif %} decoding="async">{% if zoom %}</a>{% endif %}
+  <figcaption>{{ f.caption }}{% if zoom %} <a href="{{ fig_src(key) }}" target="_blank" rel="noopener" class="ch-figure-zoom">大きな画像で見る</a>{% endif %}</figcaption>
 </figure>
 {% endmacro %}
 

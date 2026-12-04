@@ -26,7 +26,7 @@
 <p class="small text-muted">按热量来比会让低热量的蔬菜显得特别“营养”，所以文末另外附上按“一份”计算的排行，两种角度一起看更完整。</p>
 
 <h2 id="map">食物营养图谱：哪些食物营养相似？</h2>
-{{ ui.figure("food-nutrient-map", lazy=false) }}
+{{ ui.figure("food-nutrient-map", lazy=false, zoom=true) }}
 <p>读图方法很简单：<b>两个点越近，营养组成越像</b>。大致可以分成四个方向：</p>
 <ul>
   <li><b>右侧：</b>蔬菜、海藻。每 100 kcal 的维生素、矿物质最多，是“微量营养素密度”最高的一区。</li>
@@ -36,7 +36,7 @@
 </ul>
 
 <h2 id="groups">11 个食物营养群各擅长什么</h2>
-{{ ui.figure("food-cluster-profiles") }}
+{{ ui.figure("food-cluster-profiles", zoom=true) }}
 <div class="table-responsive">
   <table class="table table-sm table-bordered align-middle">
     <thead class="table-light"><tr><th>营养群</th><th>代表食物</th><th>擅长</th><th>比较缺</th></tr></thead>
@@ -78,7 +78,7 @@
 <p>所以，如果某种营养素不够，在同一群里换食物帮助有限，应该从<b>别的群</b>里找。</p>
 
 <h2 id="complement">作用不同的食物：搭配才能互补</h2>
-{{ ui.figure("nutrient-correlation") }}
+{{ ui.figure("nutrient-correlation", zoom=true) }}
 <p>
   这张相关矩阵显示了哪些营养素常常“结伴”出现：钾和镁（相关系数 0.80）、铁和镁（0.83）、膳食纤维和钾（0.79）都高度相关，它们主要一起来自蔬菜、豆类和全谷物；
   蛋白质和锌（0.68）则主要一起来自肉类。这也解释了为什么少吃蔬菜的人，往往钾、镁、纤维会同时不够。
@@ -104,7 +104,7 @@
 {% include "_food_map_explorer.html" %}
 
 <h2 id="heatmap">109 种常见食物营养素热图</h2>
-{{ ui.figure("food-nutrient-heatmap") }}
+{{ ui.figure("food-nutrient-heatmap", zoom=true) }}
 <p>热图按聚类树的顺序排列：相邻的食物营养组成相似，颜色块越深表示每 100 kcal 提供的该营养素越多。可以看到绿叶菜在铁、钙、镁、维生素 A 几列都很深，而精制主食和甜饮料几乎整行都是浅色。</p>
 
 <h2 id="rank">各营养素含量排行（按常见一份计算）</h2>

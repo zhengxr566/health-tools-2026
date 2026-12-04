@@ -24,10 +24,11 @@
 {% endmacro %}
 
 {# 示意图：key 见 app.FIGURES；繁体版自动换成 .hant.svg #}
-{% macro figure(key, lazy=true) %}
+{# zoom=true：信息密集的大图（营养图谱、热图等）可点开原图，手机上也能放大看清楚 #}
+{% macro figure(key, lazy=true, zoom=false) %}
 {% set f = figures[key] %}
 <figure class="ch-figure">
-  <img src="{{ fig_src(key) }}" alt="{{ f.alt }}" width="{{ f.w }}" height="{{ f.h }}"{% if lazy %} loading="lazy"{% endif %} decoding="async">
-  <figcaption>{{ f.caption }}</figcaption>
+  {% if zoom %}<a href="{{ fig_src(key) }}" target="_blank" rel="noopener">{% endif %}<img src="{{ fig_src(key) }}" alt="{{ f.alt }}" width="{{ f.w }}" height="{{ f.h }}"{% if lazy %} loading="lazy"{% endif %} decoding="async">{% if zoom %}</a>{% endif %}
+  <figcaption>{{ f.caption }}{% if zoom %} <a href="{{ fig_src(key) }}" target="_blank" rel="noopener" class="ch-figure-zoom">查看大图</a>{% endif %}</figcaption>
 </figure>
 {% endmacro %}

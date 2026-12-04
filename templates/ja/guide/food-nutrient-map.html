@@ -26,7 +26,7 @@
 <p class="small text-muted">エネルギーあたりで比べると低カロリーの野菜が特に目立つため、後半に「1回量あたり」のランキングも載せています。</p>
 
 <h2 id="map">食品の栄養マップ：栄養が似ている食品は？</h2>
-{{ ui.figure("food-nutrient-map", lazy=false) }}
+{{ ui.figure("food-nutrient-map", lazy=false, zoom=true) }}
 <p>読み方はかんたんで、<b>点が近いほど栄養の組み立てが似ています</b>。おおまかに4つの方向があります。</p>
 <ul>
   <li><b>右側：</b>野菜・海藻。100 kcalあたりのビタミン・ミネラルがもっとも多いエリアです。</li>
@@ -36,7 +36,7 @@
 </ul>
 
 <h2 id="groups">11の食品グループが得意な栄養素</h2>
-{{ ui.figure("food-cluster-profiles") }}
+{{ ui.figure("food-cluster-profiles", zoom=true) }}
 <div class="table-responsive">
   <table class="table table-sm table-bordered align-middle">
     <thead class="table-light"><tr><th>グループ</th><th>代表的な食品</th><th>得意</th><th>少なめ</th></tr></thead>
@@ -78,7 +78,7 @@
 <p>ある栄養素が足りないとき、同じグループの中で替えても効果は小さいので、<b>別のグループ</b>から選びましょう。</p>
 
 <h2 id="complement">役割が違う食品：組み合わせて補い合う</h2>
-{{ ui.figure("nutrient-correlation") }}
+{{ ui.figure("nutrient-correlation", zoom=true) }}
 <p>
   相関マトリックスを見ると、カリウムとマグネシウム（相関係数0.80）、鉄とマグネシウム（0.83）、食物繊維とカリウム（0.79）が強く結びついていて、
   主に野菜・豆・全粒穀物にそろって含まれています。たんぱく質と亜鉛（0.68）は主に肉類にそろって含まれます。野菜が少ない人は、カリウム・マグネシウム・食物繊維がまとめて不足しやすいということです。
@@ -105,7 +105,7 @@
 <p class="small text-muted">食品名は台湾・中国の食品データをもとにしているため、豆花（台湾のやわらかい豆腐デザート）や押し豆腐（豆干）など、日本ではなじみの薄い食品も含まれます。</p>
 
 <h2 id="heatmap">109食品の栄養素ヒートマップ</h2>
-{{ ui.figure("food-nutrient-heatmap") }}
+{{ ui.figure("food-nutrient-heatmap", zoom=true) }}
 <p>樹形図の順に並べているので、隣どうしの食品は栄養の組み立てが似ています。色が濃いほど100 kcalあたりの量が多く、青菜は鉄・カルシウム・マグネシウム・ビタミンAの列がそろって濃い一方、精製穀物や甘い飲み物は行全体が淡い色になっています。</p>
 
 <h2 id="rank">栄養素別ランキング（1回量あたり）</h2>
