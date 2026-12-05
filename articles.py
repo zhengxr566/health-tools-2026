@@ -878,7 +878,7 @@ ARTICLES = [
                  'Drewnowski A. The cost of US foods as related to their nutritive value. Am J Clin Nutr. 2010;92(5):1181-1188.',
                  'FAO. Dietary protein quality evaluation in human nutrition. FAO Food and Nutrition Paper 92, 2013.',
                  '可食部价格、性价比指标和一日菜单由本站根据上述数据计算（scripts/build_food_value.py）。'],
-     'related_tools': ['/nutrition-check', '/protein', '/fiber', '/macro'],
+     'related_tools': ['/food-value', '/nutrition-check', '/protein', '/fiber'],
      'related_articles': ['cheapest-balanced-diet', 'food-nutrient-map', 'daily-nutrition-check', 'protein-intake-per-day']},
     {'slug': 'cheapest-balanced-diet',
      'title': '一天最少花多少钱能吃够营养？最低成本膳食计算（约 15 元）',
@@ -921,7 +921,7 @@ ARTICLES = [
                  'Darmon N, Ferguson EL, Briend A. A cost constraint alone has adverse effects on food selection and nutrient density: an analysis of human diets by linear programming. J Nutr. 2002;132(12):3764-3771.',
                  'U.S. Department of Agriculture, Agricultural Research Service. FoodData Central, SR Legacy (2018)；卫生福利部食品药物管理署“食品营养成分资料库”。',
                  '最低成本膳食由本站用线性规划和整数规划计算（scripts/build_cheapest_diet.py，scipy / HiGHS）。'],
-     'related_tools': ['/nutrition-check', '/protein', '/fiber', '/macro'],
+     'related_tools': ['/food-value', '/nutrition-check', '/protein', '/fiber'],
      'related_articles': ['food-nutrition-cost', 'food-nutrient-map', 'daily-nutrition-check']},
 ]
 

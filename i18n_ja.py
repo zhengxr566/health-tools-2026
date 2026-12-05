@@ -78,6 +78,8 @@ JA_TOOLS = [
      "desc": "体重と目的から1日のたんぱく質量の目安を計算"},
     {"path": "/water", "cat": "nutrition", "name": "1日の水分量計算",
      "desc": "体重から1日に必要な水分量と、飲み物でとる量の目安を計算"},
+    {"path": "/food-value", "cat": "nutrition", "name": "食材の栄養コスパ計算",
+     "desc": "たんぱく質10 gはいくら？27食品の値段と栄養を比べ、自分の買う値段でも計算"},
     {"path": "/running-pace", "cat": "activity", "name": "ランニングペース計算",
      "desc": "距離とタイムからキロ何分のペースと、5km〜フルマラソンの予想タイムを計算"},
     {"path": "/heart-rate-zone", "cat": "activity", "name": "心拍数ゾーン計算",

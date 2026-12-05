@@ -270,7 +270,8 @@ def og_cards() -> list[tuple[str, str, str, str]]:
     for path, title in (("/bmi", "BMI 计算器：身高体重指数与正常体重范围"),
                         ("/waist", "腰围身高比（WHtR）计算器"),
                         ("/whr", "腰臀比（WHR）计算器：WHO 标准"),
-                        ("/bodyfat", "体脂率计算器：用软尺估算体脂率")):
+                        ("/bodyfat", "体脂率计算器：用软尺估算体脂率"),
+                        ("/food-value", "食材营养性价比计算器：同样的钱，哪种食物营养最多？")):
         if path in tools:
             cards.append((path.strip("/"), title, to_hant_text(title), "健康计算器"))
     for a in ARTICLES:

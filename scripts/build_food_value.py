@@ -360,8 +360,35 @@ FIGS = {
 }
 
 
+# 计算器（/food-value）里价格输入框的单位：(显示的单位, 每单位多少 kg 毛重)。没写的按地区默认单位。
+TOOL_UNIT_DEFAULT = {"cn": ("斤", 0.5), "tw": ("台斤", 0.6), "jp": ("100 g", 0.1)}
+TOOL_UNITS = {
+    "cn": {"纯牛奶": ("L", 1.03), "大豆油": ("L", 0.92)},
+    "tw": {"白米（粳米）": ("公斤", 1.0), "面粉": ("公斤", 1.0), "鲜乳": ("公升", 1.03), "大豆沙拉油": ("公升", 0.92)},
+    "jp": {"米（コシヒカリ）": ("5 kg", 5.0), "食パン": ("1斤（約340 g）", 0.34), "小麦粉": ("1 kg", 1.0),
+           "豆腐（木綿）": ("1丁（約350 g）", 0.35), "納豆": ("3パック（150 g）", 0.15),
+           "鶏卵": ("10個（約650 g）", 0.65), "牛乳": ("1 L", 1.03), "食用油": ("1,000 g", 1.0)},
+}
+
+
+def tool_data() -> dict:
+    """/food-value 计算器用的数据：每种食材的默认价格（按输入单位）、可食部比例和每 100 g 营养素。"""
+    out = {}
+    for reg, R in REGIONS.items():
+        foods = []
+        for name, group, price, edible, src, v in R["foods"]:
+            ulabel, ukg = TOOL_UNITS[reg].get(name, TOOL_UNIT_DEFAULT[reg])
+            p = price * ukg
+            foods.append({"n": name, "g": group, "p": round(p, 2 if p < 100 else 0), "u": ulabel, "k": ukg,
+                          "e": edible, "v": [round(x, 2) for x in v]})
+        out[reg] = {"unit": R["unit"], "dv": R["dv"], "keys": list(NUTS), "foods": foods}
+    return out
+
+
 def main():
     rows = {reg: compute(reg) for reg in REGIONS}
+    (ROOT / "data" / "food_value_tool.json").write_text(json.dumps(tool_data(), ensure_ascii=False, separators=(",", ":")),
+                                                        encoding="utf-8", newline="\n")
     meta = {}
     for key, (fn, alt, cap, alt_ja, cap_ja, alt_tw, cap_tw) in FIGS.items():
         dims = {}

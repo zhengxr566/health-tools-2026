@@ -1,0 +1,144 @@
+{% extends "ja/base.html" %}
+{% import "ja/_macros.html" as ui with context %}
+{% block content %}
+{# 日本の価格（data/food_value_tool.json の jp。scripts/build_food_value.py で生成） #}
+
+<div class="tool-layout">
+  <div class="tool-col tool-col-form">
+    <div class="tool-card">
+      <h1 class="h4 mb-1">食材の栄養コスパ計算：同じお金で、栄養がいちばんとれる食品は？</h1>
+      <p class="text-muted mb-3">
+        身近な27食品の2026年の小売価格（総務省小売物価統計の熊本市、農林水産省の米・果物の価格調査）から、骨や皮を除いた「可食部の値段」を出し、
+        「たんぱく質10 gあたり」「1,000 kcalあたり」の値段、「100円で買える栄養」、「カルシウムや鉄を1日分とるのにかかる金額」でランキングします。
+        価格は近所のスーパーの値段に書き換えると、すぐに再計算されます。
+      </p>
+
+      <div class="row g-2 align-items-end mb-2">
+        <div class="col-12 col-md-7">
+          <label class="form-label small mb-1" for="fvMetric">比べる項目</label>
+          <select id="fvMetric" class="form-select">
+            <option value="protein">たんぱく質：10 gあたりいくら</option>
+            <option value="nr9">栄養全体：100円で9つの栄養素の何％がとれるか</option>
+            <option value="kcal">エネルギー：1,000 kcalあたりいくら</option>
+            <optgroup label="栄養素ごと：この食品だけで1日分とるといくらかかるか">
+              <option value="dv_calcium">カルシウム</option>
+              <option value="dv_iron">鉄</option>
+              <option value="dv_zinc">亜鉛</option>
+              <option value="dv_fiber">食物繊維</option>
+              <option value="dv_magnesium">マグネシウム</option>
+              <option value="dv_potassium">カリウム</option>
+              <option value="dv_vit_a">ビタミンA</option>
+              <option value="dv_vit_c">ビタミンC</option>
+              <option value="dv_protein">たんぱく質（1日分）</option>
+            </optgroup>
+          </select>
+        </div>
+        <div class="col-12 col-md-5">
+          <div class="d-flex flex-wrap gap-1" id="fvGroups" role="group" aria-label="食品グループ">
+            <button type="button" class="btn btn-sm btn-outline-secondary active" data-g="all" aria-pressed="true">すべて</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary" data-g="grain" aria-pressed="false">主食・いも</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary" data-g="soy" aria-pressed="false">大豆・卵・乳</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary" data-g="meat" aria-pressed="false">肉・魚</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary" data-g="veg" aria-pressed="false">野菜</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary" data-g="fruit" aria-pressed="false">果物</button>
+          </div>
+        </div>
+      </div>
+      <div class="form-text mb-2" id="fvHint"></div>
+      <div class="small mb-2" id="fvTop" aria-live="polite"></div>
+
+      <div id="fvList"></div>
+      <div class="d-flex flex-wrap align-items-center gap-2 mt-2">
+        <span class="small text-muted" id="fvEdited"></span>
+        <button type="button" class="btn btn-sm btn-outline-secondary d-none" id="fvReset">初期価格に戻す</button>
+      </div>
+      <div class="form-text mt-2">
+        価格は売られている状態（骨・皮・殻つき）の値段を入れてください。食べられない部分は可食部の割合で自動的に差し引きます。書き換えた価格はこのブラウザにだけ保存されます。
+      </div>
+    </div>
+  </div>
+
+  <div class="tool-col tool-col-result">
+    <div class="tool-card">
+      <h2 class="h6">計算方法</h2>
+      <ol class="small text-muted ps-3 mb-2">
+        <li><b>可食部の値段</b>＝価格÷可食部の割合。卵は殻を除いて約86％、いわしは頭・骨・内臓を除いて約40％です。</li>
+        <li><b>たんぱく質10 gあたり</b>＝可食部1 kgの値段÷100 gあたりのたんぱく質（g）。</li>
+        <li><b>1,000 kcalあたり</b>＝可食部1 kgの値段×100÷100 gあたりのエネルギー（kcal）。</li>
+        <li><b>栄養全体</b>：100円で買える可食部で、たんぱく質・食物繊維・カルシウム・鉄・カリウム・マグネシウム・亜鉛・ビタミンA・ビタミンCの1日の目安量の何％がとれるか（各最大100％）の平均。</li>
+        <li><b>栄養素ごと</b>：その食品だけで1日の目安量をとるのに、何 g 買って、いくらかかるか。</li>
+      </ol>
+      <p class="small text-muted mb-0">
+        目安量は『日本人の食事摂取基準（2025年版）』の成人男女の中間値（たんぱく質58 g、カルシウム725 mg、鉄9 mg、亜鉛9.5 mg、食物繊維20 gなど）です。
+      </p>
+    </div>
+
+    <div class="tool-card">
+      <h2 class="h6">結果の見方</h2>
+      <ul class="small text-muted ps-3 mb-0">
+        <li><b>たんぱく質</b>：木綿豆腐・卵・納豆・小麦粉が安く、肉では鶏もも肉。国産牛肉は豆腐の約16倍です。</li>
+        <li><b>エネルギー</b>：油・小麦粉・米が安いですが、安いエネルギー＝良い食事ではありません。</li>
+        <li><b>栄養全体</b>：豆腐・キャベツ・納豆・にんじん・卵など、安い定番食材が上位です。野菜の価値はビタミン・ミネラル・食物繊維にあります。</li>
+        <li><b>栄養素ごと</b>：カルシウムは豆腐と牛乳、鉄は豆腐と納豆、亜鉛は豆腐・納豆・卵が安い供給源です。</li>
+      </ul>
+    </div>
+
+    <div class="tool-card">
+      <h2 class="h6">よくある質問</h2>
+      <h3 class="h6 mt-3 mb-1">価格の出典は？</h3>
+      <p class="text-muted small">
+        総務省統計局「小売物価統計調査」熊本市（2026年9月）、農林水産省「食品価格動向調査（果樹）」「スーパーでの米の販売価格」（2026年11月）です。
+        地域・季節・店によって3割以上違うことも多いので、実際に買う値段で計算するのがいちばん正確です。
+      </p>
+      <h3 class="h6 mt-3 mb-1">表にない食品はどう計算する？</h3>
+      <p class="text-muted small">
+        上の式で計算できます。値段を「可食部1 kgあたり」に直し、100 gあたりのたんぱく質（g）で割ると、たんぱく質10 gあたりの値段になります。栄養素量は日本食品標準成分表で調べられます。
+      </p>
+      <h3 class="h6 mt-3 mb-1">1位の食品だけ食べればいい？</h3>
+      <p class="text-muted small">
+        いいえ。食品ごとに得意な栄養素は限られ、食塩・飽和脂肪酸・ビタミンB<sub>12</sub>なども考慮していません。
+        1日の栄養を最も安くそろえる組み合わせは<a href="/guide/cheapest-balanced-diet">最小コストの献立の計算</a>を参考にしてください。
+      </p>
+      <hr class="my-3">
+      <p class="small text-muted mb-0">
+        栄養素のデータ：文部科学省「日本食品標準成分表（八訂）増補2023年」ほか。詳しい分析とグラフは<a href="/guide/food-nutrition-cost">食材の栄養コスパ比較</a>をご覧ください。
+      </p>
+      {{ ui.disclaimer() }}
+    </div>
+  </div>
+</div>
+
+<script type="application/json" id="fvData">{{ tool_json|safe }}</script>
+<script type="application/json" id="fvText">{{ {
+  "region": region, "locale": "ja-JP", "digits": 0,
+  "money": "{v}円", "kg": "{v} kg", "g": "{v} g", "ml": "{v} ml", "sep": "、",
+  "edible": "可食部 {v}/kg", "ediblePct": "（可食部{v}％）", "per": "円/{u}", "priceLabel": "価格",
+  "none": "含まない", "need": "約 {v} 必要",
+  "top": "いちばんお得：{v}", "edited": "{n}品目の価格を変更しました",
+  "hint": {
+    "protein": "数字が小さいほどお得。たんぱく質の量だけを比べ、質（アミノ酸スコア）は考慮していません。",
+    "kcal": "数字が小さいほど安い。安いエネルギーが良い食事とは限りません。",
+    "nr9": "数字が大きいほどお得：100円分の食品で、9つの栄養素の1日の目安量の平均何％がとれるか。",
+    "dv": "その食品だけで1日の目安量をとるのにかかる金額。小さいほどお得です。小さな字は買う量（食べられない部分を含む）。"
+  }
+}|json_text }}</script>
+
+<style>
+  .fv-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 7px 0; border-bottom: 1px solid #eef2f6; }
+  .fv-name { font-size: .93rem; }
+  .fv-name i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; vertical-align: 1px; }
+  .fv-name small, .fv-val small { display: block; color: #6b7280; font-size: .75rem; }
+  .fv-name small { padding-left: 37px; }
+  .fv-rank { display: inline-block; width: 22px; color: #9aa3af; font-size: .8rem; text-align: right; margin-right: 6px; }
+  .fv-price { display: flex; align-items: center; gap: 4px; margin: 0; font-size: .75rem; color: #6b7280; }
+  .fv-price input { width: 72px; padding: 2px 6px; border: 1px solid #d4dae3; border-radius: 6px; font-size: .9rem; text-align: right; }
+  .fv-price input.edited { border-color: #0d6efd; background: #f1f6ff; }
+  .fv-val { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 8px; align-items: center; }
+  .fv-val b { font-weight: 600; font-size: .9rem; white-space: nowrap; }
+  .fv-val small { grid-column: 1 / -1; }
+  .fv-bar { height: 10px; border-radius: 5px; background: #eef2f6; overflow: hidden; }
+  .fv-bar > span { display: block; height: 100%; border-radius: 5px; }
+  .fv-val { grid-column: 1 / -1; padding-left: 37px; }
+</style>
+<script src="{{ static_url('food_value.js') }}" defer></script>
+{% endblock %}

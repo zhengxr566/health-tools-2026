@@ -308,7 +308,7 @@ JA_ARTICLES = [
                     "Drewnowski A. The cost of US foods as related to their nutritive value. Am J Clin Nutr. 2010;92(5):1181-1188.",
                     "FAO. Dietary protein quality evaluation in human nutrition. FAO Food and Nutrition Paper 92, 2013.",
                     "可食部の値段・コスパ指標・献立の計算は上記データをもとに当サイトで計算（scripts/build_food_value.py）"],
-        "related_tools": ["/protein", "/macro", "/calorie"],
+        "related_tools": ["/food-value", "/protein", "/macro"],
         "related_articles": ["cheapest-balanced-diet", "food-nutrient-map", "daily-nutrition-check", "protein-intake-per-day"],
     },
     {
@@ -351,7 +351,7 @@ JA_ARTICLES = [
                     "Dantzig GB. The diet problem. Interfaces. 1990;20(4):43-47.",
                     "Darmon N, Ferguson EL, Briend A. A cost constraint alone has adverse effects on food selection and nutrient density: an analysis of human diets by linear programming. J Nutr. 2002;132(12):3764-3771.",
                     "最小コストの献立は上記データをもとに当サイトで線形計画法・整数計画法により計算（scripts/build_cheapest_diet.py、scipy / HiGHS）"],
-        "related_tools": ["/protein", "/macro", "/calorie"],
+        "related_tools": ["/food-value", "/protein", "/macro"],
         "related_articles": ["food-nutrition-cost", "food-nutrient-map", "daily-nutrition-check"],
     },
 ]

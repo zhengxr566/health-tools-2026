@@ -16,6 +16,7 @@ import hashlib
 import json
 from collections import OrderedDict
 from pathlib import Path
+from markupsafe import Markup
 
 from flask import abort
 
@@ -472,6 +473,15 @@ TOOLS = [
         "desc": "查看每天建议纤维摄入量",
         "category": "nutrition",
         "subgroup": "daily_intake",
+        "featured": False,
+    },
+    {
+        "endpoint": "food_value",
+        "name": "食材营养性价比计算器",
+        "path": "/food-value",
+        "desc": "比较同样的钱买哪种食物营养最多，可改成自己的价格",
+        "category": "nutrition",
+        "subgroup": "diet_quality",
         "featured": False,
     },
     {
@@ -3139,6 +3149,10 @@ def _jsonld(data) -> str:
     return json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
 
 
+# 模板里输出 JSON：不转义中文，繁体版才能被 OpenCC 转换（内置的 tojson 会把中文转成 \u 转义）
+app.jinja_env.filters["json_text"] = lambda data: Markup(_jsonld(data))
+
+
 def local_article(a: dict) -> dict:
     """繁体版时套用 HANT_OVERRIDES（按台湾标准改写的标题、描述、目录、FAQ 和补充来源）。"""
     if not is_hant():
@@ -5721,6 +5735,43 @@ def nutrition_check():
         foods_json=NUTRITION_FOODS_JSON,
         targets_json=json.dumps(targets, ensure_ascii=False),
         targets=targets,
+        page_kind="tool",
+    )
+
+
+# 食材营养性价比计算器：各地区食材的默认价格和营养素（scripts/build_food_value.py 生成）
+FOOD_VALUE_TOOL = json.loads((Path(app.root_path) / "data" / "food_value_tool.json").read_text(encoding="utf-8"))
+
+
+@app.get("/food-value")
+def food_value():
+    region = "jp" if is_ja() else "tw" if is_hant() else "cn"
+    if is_ja():
+        meta = meta_for(
+            "食材の栄養コスパ計算：たんぱく質10 gはいくら？ - CalmyHealth",
+            "卵、豆腐、納豆、鶏肉、魚、野菜など27食品の2026年の小売価格をもとに、たんぱく質10 gあたり・1,000 kcalあたりの値段、"
+            "100円で買える栄養、カルシウムや鉄を1日分とるのにかかる金額を計算。価格は近所のスーパーの値段に書き換えられます。",
+            "/food-value",
+        )
+    elif is_hant():
+        meta = meta_for(
+            "食材营养性价比计算器：每 10 g 蛋白质多少钱？（台湾价格） - CalmyHealth",
+            "用 2026 年台湾公有市场与卖场价格，比较 23 种常见食材每 10 g 蛋白质、每 1,000 kcal 的价格，10 元能买到多少营养，"
+            "以及吃够一天的钙、铁、锌要花多少钱。价格可以改成你常去的市场或卖场的价格。",
+            "/food-value",
+        )
+    else:
+        meta = meta_for(
+            "食材营养性价比计算器：每 10 g 蛋白质多少钱？ - CalmyHealth",
+            "用 2026 年中国大陆零售参考价，比较黄豆、豆腐、鸡蛋、猪肉、牛肉、蔬菜水果等 26 种食材每 10 g 蛋白质、每 1,000 kcal 的价格，"
+            "1 元能买到多少营养，以及吃够一天的钙、铁、锌要花多少钱。价格可以改成你当地的价格。",
+            "/food-value",
+        )
+    return render_template(
+        "food_value.html",
+        meta=meta,
+        region=region,
+        tool_json=_jsonld(FOOD_VALUE_TOOL[region]),
         page_kind="tool",
     )
 

@@ -1,0 +1,157 @@
+{% extends "base.html" %}
+{% block content %}
+{# 简体用中国大陆价格（元/斤），繁体用台湾价格（元/台斤）；数据见 data/food_value_tool.json（scripts/build_food_value.py 生成） #}
+{% set per_unit = "10 元" if is_hant else "1 元" %}
+
+<div class="tool-layout">
+  <div class="tool-col tool-col-form">
+    <div class="tool-card">
+      <h1 class="h4 mb-1">食材营养性价比计算器：同样的钱，哪种食物营养最多？</h1>
+      <p class="text-muted mb-3">
+        {% if is_hant %}
+        预设 23 种常见食材在 2026 年 9–12 月台湾公有市场与卖场的零售价，自动换算成可食部价格，
+        {% else %}
+        预设 26 种常见食材在 2026 年 10–11 月中国大陆的零售参考价，自动换算成可食部价格，
+        {% endif %}
+        按“每 10 g 蛋白质多少钱”“每 1,000 kcal 多少钱”“{{ per_unit }}能买到多少营养”，或“吃够一天的钙、铁、锌……要花多少钱”排序。
+        价格可以改成你家附近菜市场、超市的价格，结果会马上更新。
+      </p>
+
+      <div class="row g-2 align-items-end mb-2">
+        <div class="col-12 col-md-7">
+          <label class="form-label small mb-1" for="fvMetric">比较什么</label>
+          <select id="fvMetric" class="form-select">
+            <option value="protein">蛋白质：每 10 g 蛋白质多少钱</option>
+            <option value="nr9">综合营养：{{ per_unit }}能满足 9 种营养素的百分之几</option>
+            <option value="kcal">热量：每 1,000 kcal 多少钱</option>
+            <optgroup label="单项营养素：只吃这一种，吃够一天的量要花多少钱">
+              <option value="dv_calcium">钙</option>
+              <option value="dv_iron">铁</option>
+              <option value="dv_zinc">锌</option>
+              <option value="dv_fiber">膳食纤维</option>
+              <option value="dv_magnesium">镁</option>
+              <option value="dv_potassium">钾</option>
+              <option value="dv_vit_a">维生素 A</option>
+              <option value="dv_vit_c">维生素 C</option>
+              <option value="dv_protein">蛋白质（一天的量）</option>
+            </optgroup>
+          </select>
+        </div>
+        <div class="col-12 col-md-5">
+          <div class="d-flex flex-wrap gap-1" id="fvGroups" role="group" aria-label="食物类别">
+            <button type="button" class="btn btn-sm btn-outline-secondary active" data-g="all" aria-pressed="true">全部</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary" data-g="grain" aria-pressed="false">主食薯类</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary" data-g="soy" aria-pressed="false">豆蛋奶</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary" data-g="meat" aria-pressed="false">肉鱼</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary" data-g="veg" aria-pressed="false">蔬菜</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary" data-g="fruit" aria-pressed="false">水果</button>
+          </div>
+        </div>
+      </div>
+      <div class="form-text mb-2" id="fvHint"></div>
+      <div class="small mb-2" id="fvTop" aria-live="polite"></div>
+
+      <div id="fvList"></div>
+      <div class="d-flex flex-wrap align-items-center gap-2 mt-2">
+        <span class="small text-muted" id="fvEdited"></span>
+        <button type="button" class="btn btn-sm btn-outline-secondary d-none" id="fvReset">恢复预设价格</button>
+      </div>
+      <div class="form-text mt-2">
+        价格按买的重量（毛重）输入，带骨、带皮、带壳的部分会按可食部比例自动扣掉。改过的价格只保存在你的浏览器里。
+      </div>
+    </div>
+  </div>
+
+  <div class="tool-col tool-col-result">
+    <div class="tool-card">
+      <h2 class="h6">这个工具怎么算？</h2>
+      <ol class="small text-muted ps-3 mb-2">
+        <li><b>可食部单价</b> = 价格 ÷ 可食部比例。例如鸡蛋去壳后约剩 88%，整鸡去骨约剩 70%，整条鱼约剩一半。</li>
+        <li><b>每 10 g 蛋白质的价格</b> = 可食部单价（元/kg）÷ 每 100 g 的蛋白质克数。</li>
+        <li><b>每 1,000 kcal 的价格</b> = 可食部单价（元/kg）× 100 ÷ 每 100 g 的热量。</li>
+        <li><b>综合营养</b>：{{ per_unit }}能买到的可食部，分别满足一天所需蛋白质、膳食纤维、钙、铁、钾、镁、锌、维生素 A、维生素 C 的百分之几（每种最多计 100%），再取平均。</li>
+        <li><b>单项营养素</b>：只靠这一种食物吃够一天的参考量，需要吃多少、花多少钱。</li>
+      </ol>
+      <p class="small text-muted mb-0">
+        {% if is_hant %}
+        参考量用卫福部国健署《国人膳食营养素参考摄取量》第八版成人男女的中间值（蛋白质 65 g、钙 1,000 mg、铁 12.5 mg、锌 13.5 mg、膳食纤维 25 g 等）。
+        {% else %}
+        参考量用《中国居民膳食营养素参考摄入量（2023 版）》成人男女的中间值（蛋白质 60 g、钙 800 mg、铁 15 mg、锌 10 mg、膳食纤维 25 g 等）。
+        {% endif %}
+      </p>
+    </div>
+
+    <div class="tool-card">
+      <h2 class="h6">怎么看结果</h2>
+      <ul class="small text-muted ps-3 mb-0">
+        <li><b>蛋白质</b>：{% if is_hant %}面粉、白米和鸡蛋最便宜，肉鱼里吴郭鱼、猪后腿肉和全鸡差不多{% else %}黄豆、花生、面粉、豆腐和鸡蛋最便宜，肉里猪后腿肉最划算，牛肉约是黄豆的 16 倍{% endif %}。米面的蛋白质缺少赖氨酸，最好和豆、蛋、奶、肉一起吃。</li>
+        <li><b>热量</b>：油和米面最便宜，但便宜的热量不等于好，省钱的饮食最容易“吃饱了但营养不够”。</li>
+        <li><b>综合营养</b>：{% if is_hant %}胡萝卜、空心菜、鸡蛋、高丽菜{% else %}黄豆、胡萝卜、菠菜、圆白菜、大白菜{% endif %}这类便宜的“大路货”排在前面，蔬菜的价值在维生素、矿物质和纤维。</li>
+        <li><b>单项营养素</b>：看某种营养素最便宜从哪里来，例如钙看{% if is_hant %}鲜乳和结球白菜{% else %}黄豆、豆腐和牛奶{% endif %}，锌看{% if is_hant %}白米、鸡蛋和牛腱{% else %}黄豆、花生和大米{% endif %}。</li>
+      </ul>
+    </div>
+
+    <div class="tool-card">
+      <h2 class="h6">常见问题</h2>
+      <h3 class="h6 mt-3 mb-1">价格从哪里来？</h3>
+      <p class="text-muted small">
+        {% if is_hant %}
+        台中市、台北市公有零售市场行情（2026 年 9–12 月），行政院 15 项民生必需品卖场参考价和农业部农粮署米价。没有豆腐、豆干的官方行情，所以表里没有豆制品。
+        {% else %}
+        商务部 36 个大中城市食用农产品零售价格（2026 年 10 月）、农业农村部集贸市场价格（牛肉），以及福州、许昌、信阳等地发改委公布的零售均价。
+        {% endif %}
+        不同城市、季节和渠道的价格常差 30% 以上，用你实际买到的价格算最准。
+      </p>
+      <h3 class="h6 mt-3 mb-1">表里没有的食物怎么算？</h3>
+      <p class="text-muted small">
+        用上面的公式自己算：先把价格换成可食部每公斤多少钱，再除以每 100 g 的蛋白质克数，就是每 10 g 蛋白质的价格。
+        每 100 g 的营养素可以用<a href="/nutrition-check">一日饮食营养分析</a>工具或食物成分表查到。
+      </p>
+      <h3 class="h6 mt-3 mb-1">可以只吃排名第一的食物吗？</h3>
+      <p class="text-muted small">
+        不行。每种食物只擅长几种营养素，而且排名没有考虑钠、饱和脂肪、维生素 B<sub>12</sub> 等。
+        想知道一天最少花多少钱能把营养吃全，可以看<a href="/guide/cheapest-balanced-diet">最低成本膳食计算</a>。
+      </p>
+      <hr class="my-3">
+      <p class="small text-muted mb-0">
+        营养素数据：{% if is_hant %}卫福部食药署“食品营养成分资料库”、{% endif %}U.S. Department of Agriculture, FoodData Central, SR Legacy (2018)。
+        详细的分析和图表见<a href="/guide/food-nutrition-cost">食材营养性价比怎么算</a>。本工具仅供饮食参考。
+      </p>
+    </div>
+  </div>
+</div>
+
+<script type="application/json" id="fvData">{{ tool_json|safe }}</script>
+<script type="application/json" id="fvText">{{ {
+  "region": region, "locale": "zh-TW" if is_hant else "zh-CN", "digits": 1 if is_hant else 2,
+  "money": "{v} 元", "kg": "{v} kg", "g": "{v} g", "ml": "{v} ml", "sep": "、",
+  "edible": "可食部 {v}/kg", "ediblePct": "（可食 {v}%）", "per": "元/{u}", "priceLabel": "价格",
+  "none": "不含", "need": "约需买 {v}",
+  "top": "最划算：{v}", "edited": "已修改 {n} 种食材的价格",
+  "hint": {
+    "protein": "数字越小越划算。只比较蛋白质的量，没有考虑蛋白质的质量。",
+    "kcal": "数字越小越便宜。注意：便宜的热量不代表营养好。",
+    "nr9": "数字越大越划算：" ~ per_unit ~ "买到的食物，平均能满足 9 种营养素一天所需的百分之几。",
+    "dv": "只吃这一种食物、吃够一天参考量要花的钱，越小越划算；下方小字是需要买的重量（含不可食部分）。"
+  }
+}|json_text }}</script>
+
+<style>
+  .fv-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 7px 0; border-bottom: 1px solid #eef2f6; }
+  .fv-name { font-size: .93rem; }
+  .fv-name i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; vertical-align: 1px; }
+  .fv-name small, .fv-val small { display: block; color: #6b7280; font-size: .75rem; }
+  .fv-name small { padding-left: 37px; }
+  .fv-rank { display: inline-block; width: 22px; color: #9aa3af; font-size: .8rem; text-align: right; margin-right: 6px; }
+  .fv-price { display: flex; align-items: center; gap: 4px; margin: 0; font-size: .78rem; color: #6b7280; }
+  .fv-price input { width: 78px; padding: 2px 6px; border: 1px solid #d4dae3; border-radius: 6px; font-size: .9rem; text-align: right; }
+  .fv-price input.edited { border-color: #0d6efd; background: #f1f6ff; }
+  .fv-val { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 8px; align-items: center; }
+  .fv-val b { font-weight: 600; font-size: .9rem; white-space: nowrap; }
+  .fv-val small { grid-column: 1 / -1; }
+  .fv-bar { height: 10px; border-radius: 5px; background: #eef2f6; overflow: hidden; }
+  .fv-bar > span { display: block; height: 100%; border-radius: 5px; }
+  .fv-val { grid-column: 1 / -1; padding-left: 37px; }
+</style>
+<script src="{{ static_url('food_value.js') }}" defer></script>
+{% endblock %}
