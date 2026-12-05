@@ -294,10 +294,10 @@ def doc(w, h, lang, title, body):
         "</svg>", ""])
 
 
-def hbar(lang, title, sub, items, vmax, step, fmt, note, legend_groups, group_names):
+def hbar(lang, title, sub, items, vmax, step, fmt, note, legend_groups, group_names, left=150):
     """items: [(label, value, group)]，从上到下画横条。"""
     L = (lambda s: to_hant_text(s)) if lang == "hant" else (lambda s: s)
-    W, rowh, top, l, r = 760, 26, 112, 150, 70
+    W, rowh, top, l, r = 760, 26, 112, left, 70
     H = top + rowh * len(items) + 74
     X = lambda v: l + v / vmax * (W - l - r)
     body = [tx(24, 40, L(title), 21, weight="bold"), tx(24, 64, L(sub), 12.5, SOFT)]

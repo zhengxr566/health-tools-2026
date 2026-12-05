@@ -940,11 +940,11 @@ for _key, _fig in TOOL_CHART_FIGURES.items():
     FIGURES[_key] = {k: v for k, v in _fig.items() if k != "page"}
     PAGE_FIGURES.setdefault(_fig["page"], []).append(_key)
 
-# 食材营养性价比文章的图（scripts/build_food_value.py 生成）
-FOOD_VALUE_FIGURES = json.loads((Path(app.root_path) / "data" / "food_value_figures.json").read_text(encoding="utf-8"))
-for _key, _fig in FOOD_VALUE_FIGURES.items():
-    FIGURES[_key] = {k: v for k, v in _fig.items() if k != "page"}
-    PAGE_FIGURES.setdefault(_fig["page"], []).append(_key)
+# 食材营养性价比、最低成本膳食文章的图（scripts/build_food_value.py、build_cheapest_diet.py 生成）
+for _name in ("food_value_figures.json", "cheapest_diet_figures.json"):
+    for _key, _fig in json.loads((Path(app.root_path) / "data" / _name).read_text(encoding="utf-8")).items():
+        FIGURES[_key] = {k: v for k, v in _fig.items() if k != "page"}
+        PAGE_FIGURES.setdefault(_fig["page"], []).append(_key)
 
 # 已生成的分享卡片文件名（例如 bmi.png、bmi.hant.png、bmi.ja.png），按语言分别判断有没有专属卡片
 OG_FILES = {p.name for p in (STATIC_DIR / "og").glob("*.png")}
