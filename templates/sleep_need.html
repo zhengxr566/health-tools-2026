@@ -177,7 +177,34 @@
         <li><a href="/sleep">睡眠周期计算器</a>：安排更舒服的入睡 / 起床时间</li>
         <li><a href="/nap-time">午睡时间计算器</a>：午睡多久不容易醒来头昏</li>
       </ul>
-    </div>
+    </div>{% if is_hant %}
+
+    <div class="tool-card">
+      <h2 class="h6">台湾的孩子和青少年睡够了吗？</h2>
+      <p class="text-muted">
+        国民健康署在宣导中引用的是美国国家睡眠基金会（NSF）的建议：学龄前儿童（3–5 岁）10–13 小时、国小学童（6–13 岁）9–11 小时、青少年（14–17 岁）8–10 小时，
+        和本工具的分组大致相同。国健署也给了更好执行的说法：<b>幼儿园孩子晚上 9 点前、学龄孩子 10 点前就寝</b>。
+        对照本工具，9 点睡、7 点起正好 10 小时，是学龄前的下限；10 点睡、7 点起是 9 小时，也只是学龄儿童的下限，再晚就不够了。
+      </p>
+      <p class="text-muted">
+        实际情况落差很大。国健署 106 年（2017 年）“儿童青少年视力监测调查”发现：
+      </p>
+      <ul class="text-muted ps-3">
+        <li class="mb-2">幼儿园和国小学童睡眠 8 小时以下的约占 15%；</li>
+        <li class="mb-2"><b>国中生和高中生睡眠 8 小时以下的高达 89.5%</b>，其中 22.7% 睡不到 6 小时；</li>
+        <li class="mb-0">睡眠不足 9 小时的学童，近视的比例也明显较高。</li>
+      </ul>
+      <p class="text-muted">
+        也就是说，本工具对 13–17 岁给出的 8–10 小时，多数台湾国高中生连下限都没达到。补习、作业和手机是常见原因，
+        而青春期的生物钟本来就偏晚，越晚睡、早上越难起。教育部《教育部主管高级中等学校学生在校作息时间规划注意事项》（2022 年修正）规定，
+        高中生在第一节课开始前到校即可，第一节以前也不得考试；家长和学生可以善用这个弹性，把早上的时间留给睡眠。
+      </p>
+      <p class="text-muted mb-0">
+        另一端是长者。依内政部户籍统计，2025 年底 65 岁以上人口占 20.06%，台湾已进入超高龄社会。本工具对 65 岁以上给出 7–8 小时，
+        长辈常见的“早早上床、半夜醒来、清晨四五点就醒”，往往是在床时间很长、真正睡着的时间不够，可以再用
+        <a href="/sleep-efficiency">睡眠效率计算器</a> 看看，长期失眠应就医，不要自行长期服用安眠药。
+      </p>
+    </div>{% endif %}
 
     <div class="tool-card">
       <h2 class="h6">常见问题</h2>
@@ -212,7 +239,10 @@
       <ul class="small text-muted ps-3">
         <li class="mb-1">Hirshkowitz M, et al. National Sleep Foundation's sleep time duration recommendations: methodology and results summary. Sleep Health, 2015.</li>
         <li class="mb-1">Paruthi S, et al. Recommended Amount of Sleep for Pediatric Populations: A Consensus Statement of the American Academy of Sleep Medicine. J Clin Sleep Med, 2016.</li>
-        <li class="mb-0">Watson NF, et al. Recommended Amount of Sleep for a Healthy Adult (AASM/SRS). Sleep, 2015.</li>
+        <li class="mb-0">Watson NF, et al. Recommended Amount of Sleep for a Healthy Adult (AASM/SRS). Sleep, 2015.</li>{% if is_hant %}
+        <li class="mb-1">卫生福利部国民健康署：“孩子睡眠不足 近视风险增9倍”新闻稿（2018-09-26；106 年儿童青少年视力监测调查、就寝时间建议）。</li>
+        <li class="mb-1">教育部：教育部主管高级中等学校学生在校作息时间规划注意事项（2022 年 3 月 7 日修正）。</li>
+        <li class="mb-0">内政部户籍统计：2025 年底 65 岁以上人口占 20.06%。</li>{% endif %}
       </ul>
 
       <hr class="my-4">

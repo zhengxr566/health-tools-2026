@@ -1,5 +1,5 @@
 {% extends "article.html" %}
-{% block article_body %}
+{% block article_body %}{% if is_hant %}{% include "guide/_caffeine-limit-tw.html" %}{% else %}
 
 <h2 id="answer">先说结论</h2>
 <div class="callout">
@@ -147,4 +147,4 @@
   <li>咖啡和茶可以算进每天的液体量，加糖的咖啡和奶茶还要留意糖，参见 <a href="/guide/sugar-salt-limit">每天吃多少糖和盐算超标</a>。</li>
 </ul>
 
-{% endblock %}
+{% endif %}{% endblock %}

@@ -147,7 +147,7 @@
       <div class="tool-card">
         <h2 class="h6">步数对健康只有减脂作用吗？</h2>
         <p class="text-muted">
-          不只是减脂。规律步行还常常与更好的精神状态、恢复质量、心肺耐力和整体生活节奏相关。
+          不只是减脂。规律步行还常常与更好的精神状态、恢复{% if is_hant %}品质{% else %}质量{% endif %}、心肺耐力和整体生活节奏相关。
           对长期久坐的人来说，单纯增加日常步数，往往就是很有价值的生活方式改善。
         </p>
       </div>
@@ -206,7 +206,36 @@
         <p class="small text-muted mt-3 mb-0">
           MET 值是在人群平均水平上得出的，个人的步行效率、体成分和身高都会造成差异。把结果看作一个粗略范围更稳妥，不要把它当作精确测量。
         </p>
-      </div>
+      </div>{% if is_hant %}
+
+      <div class="tool-card">
+        <h2 class="h6">在台湾：多走的步数，抵得掉一碗饭还是一杯珍奶？</h2>
+        <p class="text-muted">
+          按本工具的算法，真正因为走路多出来的“额外消耗”约为：<b>每 1,000 步 ≈ 体重（kg）× 0.33 kcal</b>，
+          60 kg 的人每 1,000 步约 20 kcal，70 kg 约 23 kcal。把它和国健署《食物代换表》及卫教资料里的台湾常见食物放在一起看：
+        </p>
+        <div class="table-responsive">
+          <table class="table table-sm table-bordered align-middle text-center">
+            <thead class="table-light"><tr><th>食物</th><th>热量（约）</th><th>60 kg 要多走</th><th>70 kg 要多走</th></tr></thead>
+            <tbody>
+              <tr><td>1 茶匙烹调油（油脂类 1 份）</td><td>45 kcal</td><td>约 2,300 步</td><td>约 1,900 步</td></tr>
+              <tr><td>全穀杂粮类 1 份（约 1/4 碗饭）</td><td>70 kcal</td><td>约 3,500 步</td><td>约 3,000 步</td></tr>
+              <tr><td>白饭 1 碗（全穀杂粮类 4 份）</td><td>280 kcal</td><td>约 14,000 步</td><td>约 12,000 步</td></tr>
+              <tr><td>700 ml 珍珠奶茶（国健署提醒可高达）</td><td>约 550 kcal</td><td>约 27,500 步</td><td>约 23,600 步</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="text-muted">
+          可以看出，一万步的额外消耗大约只抵得过大半碗饭。台湾外食常见的便当饭量偏多、手摇饮又随手可得，
+          用“多走路”去抵这些热量很吃力；比较实际的组合是<b>饭减半、手摇饮改无糖，再加上每天多走 2,000–3,000 步</b>，
+          两边一起做，一天就能凑出 300 kcal 以上的差距。
+        </p>
+        <p class="text-muted mb-0">
+          步行真正的价值不只在热量。台湾约有 47.3% 的成年人身体活动不足（国健署 2017 年国民健康访问调查），平日坐着的时间平均约 6 小时；
+          把通勤、午餐买便当、饭后散步的步数累积起来，是最不需要另外排时间的活动方式。想知道多走的步数要花多少时间，可以用
+          <a href="/steps-time">步数转时间</a>；把目标拆成每天能做到的量，可以用 <a href="/step-goal">每日步数目标</a>。
+        </p>
+      </div>{% endif %}
 
       <div class="tool-card">
         <h2 class="h6">常见问题</h2>
@@ -240,7 +269,10 @@
         <h3 class="h6 mt-3 mb-1">参考资料</h3>
         <ul class="small text-muted ps-3">
           <li class="mb-1">Ainsworth BE, et al. 2011 Compendium of Physical Activities: a second update of codes and MET values. Medicine &amp; Science in Sports &amp; Exercise, 2011.</li>
-          <li class="mb-0">Tudor-Locke C, et al. How fast is fast enough? Walking cadence (steps/min) as a practical estimate of intensity in adults: a narrative review. British Journal of Sports Medicine, 2018.</li>
+          <li class="mb-0">Tudor-Locke C, et al. How fast is fast enough? Walking cadence (steps/min) as a practical estimate of intensity in adults: a narrative review. British Journal of Sports Medicine, 2018.</li>{% if is_hant %}
+          <li class="mb-1">卫生福利部国民健康署《食物代换表》（全穀杂粮类 1 份约 70 大卡、油脂与坚果种子类 1 份约 45 大卡）</li>
+          <li class="mb-1">卫生福利部国民健康署，手摇饮热量卫教资料（700 毫升珍珠奶茶约 550 大卡）</li>
+          <li class="mb-0">卫生福利部国民健康署，106 年国民健康访问调查身体活动结果</li>{% endif %}
         </ul>
 
         <hr class="my-4">

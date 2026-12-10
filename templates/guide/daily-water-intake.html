@@ -1,5 +1,5 @@
 {% extends "article.html" %}
-{% block article_body %}
+{% block article_body %}{% if is_hant %}{% include "guide/_daily-water-intake-tw.html" %}{% else %}
 
 <h2 id="answer">先说结论</h2>
 <div class="callout">
@@ -137,4 +137,4 @@
   <li>睡前 1–2 小时少喝一些，避免夜里频繁起夜影响睡眠。</li>
 </ul>
 
-{% endblock %}
+{% endif %}{% endblock %}

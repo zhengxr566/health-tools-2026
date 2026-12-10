@@ -225,7 +225,42 @@
         以上面的 10 公里 55:00 为例，Riegel 公式估算半马约 2:01:21、全马约 4:13:01，分别比按固定配速推算慢约 5 分钟和 21 分钟。
         对没有系统训练长距离的跑者，全马实际成绩常常比两种估算都慢。备赛时更建议用最近一次接近目标距离的成绩来推算。
       </p>
-    </div>
+    </div>{% if is_hant %}
+
+    <div class="tool-card">
+      <h2 class="h6">在台湾报名路跑：用配速检查能不能在关门时间内完赛</h2>
+      <p class="text-muted">
+        台湾的路跑赛都有“关门时间”（完赛时限），超过就拿不到完赛成绩，途中检查点来不及通过还可能被收容。
+        报名前，先把赛事规程里的时限换成“最慢平均配速”，再和这个工具算出的配速对照。以台北马拉松 2026 年竞赛规程为例：
+      </p>
+      <div class="table-responsive">
+        <table class="table table-sm table-bordered align-middle text-center">
+          <thead class="table-light">
+            <tr><th>项目</th><th>起跑</th><th>完赛时限</th><th>最慢平均配速</th><th>换成时速</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>全程马拉松 42.195 km</td><td>06:30</td><td>5 小时 30 分</td><td>约 7'49"/km</td><td>约 7.7 km/h</td></tr>
+            <tr><td>半程马拉松 21.0975 km</td><td>07:00</td><td>3 小时</td><td>约 8'32"/km</td><td>约 7.0 km/h</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small text-muted">最慢平均配速 = 完赛时限 ÷ 距离，由本站计算；各检查点另有关门时间，以大会公告为准。</p>
+      <p class="text-muted mb-2"><b>实际算一次：</b>小美最近在河滨跑 10 公里用了 1 小时 05 分，输入工具：</p>
+      <ul class="text-muted ps-3">
+        <li class="mb-2">平均配速 6'30"/km，约 9.2 km/h，属于“常见配速”。</li>
+        <li class="mb-2">工具按固定配速推算全马约 4:34:16；用上面的 Riegel 公式则约 4:59:01，离 5 小时 30 分的时限还有约 30 分钟余裕。</li>
+        <li class="mb-2">半马按固定配速约 2:17:08、按 Riegel 约 2:23:25，3 小时的时限相当宽裕，适合当第一场比赛。</li>
+        <li class="mb-0">如果 10 公里要跑到 1 小时 20 分以上（8'00"/km），全马就很难在 5 小时 30 分内完成，建议先从半马开始。</li>
+      </ul>
+      <p class="text-muted">
+        台湾的天气也会改变配速。依中央气象署 1991–2020 年气候统计，台北 7 月的月平均最高气温约 34.8 °C，12 月约 21.0 °C，
+        所以大型马拉松多在秋冬到初春、清晨起跑，例如台北马拉松在 12 月，获世界田径金标章的新北市万金石马拉松在 3 月。
+        夏天练跑时，同样的心率下配速常会慢上一截，这是正常的热适应反应，不必勉强追回冬天的配速；比赛配速以接近比赛季节的练习成绩来估比较准。
+      </p>
+      <p class="text-muted mb-0">
+        另外，在学校 400 公尺操场测配速最可靠（内圈一圈就是 400 公尺），河滨或市区路线的 GPS 距离容易受高楼、桥下影响，测出来的配速可能偏快或偏慢。
+      </p>
+    </div>{% endif %}
 
     <div class="tool-card">
       <h2 class="h6">常见问题</h2>
@@ -260,7 +295,11 @@
 
       <h3 class="h6 mt-3 mb-1">参考资料</h3>
       <ul class="small text-muted ps-3">
-        <li class="mb-0">Riegel PS. Athletic records and human endurance. American Scientist, 1981.</li>
+        <li class="mb-0">Riegel PS. Athletic records and human endurance. American Scientist, 1981.</li>{% if is_hant %}
+        <li class="mb-1">台北马拉松：2026 台北马拉松正式赛竞赛规程（起跑时间、完赛时限与检查点关门时间）。</li>
+        <li class="mb-1">中央通讯社：2026 新北市万金石马拉松赛事报导（世界田径金标章赛事），2026 年 3 月 15 日。</li>
+        <li class="mb-1">交通部中央气象署：月平均最高气温（1991–2020 年气候平均值）。</li>
+        <li class="mb-0">关门时间对应的最慢平均配速与 Riegel 推算成绩由本站计算。</li>{% endif %}
       </ul>
 
       <hr class="my-4">

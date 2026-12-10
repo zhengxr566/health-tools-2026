@@ -218,7 +218,30 @@
             <li class="mb-0">想比较不同起床时间带来的睡眠时长差别</li>
           </ul>
         </div>
-      </div>
+      </div>{% if is_hant %}
+
+      <div class="tool-card">
+        <h2 class="h6">在台湾：工时和加班会吃掉多少睡眠？</h2>
+        <p class="text-muted">
+          对台湾上班族来说，睡眠时长常常是被工时“挤”出来的。劳动部统计，2024 年受雇者平均年总工时约 <b>2,030.4 小时</b>，
+          以全时工作者来说每周约 41 小时。法律上的上限也值得知道：
+        </p>
+        <ul class="text-muted ps-3">
+          <li class="mb-2"><b>《劳动基准法》第 32 条：</b>正常工时加上加班，一天不得超过 12 小时；加班一个月不得超过 46 小时（经工会或劳资会议同意，可放宽到一个月 54 小时、每 3 个月 138 小时）。</li>
+          <li class="mb-0"><b>劳动部过劳认定参考指引：</b>发病前 1 个月加班超过 100 小时，或发病前 2–6 个月平均每月加班超过 80 小时，被视为与脑血管和心脏疾病发病的相关性极强；前 1–6 个月平均每月超过 45 小时起，相关性就随时数增加而增强。</li>
+        </ul>
+        <p class="text-muted mb-2"><b>用本工具算一个“上限日”：</b>上班加加班满 12 小时，通勤来回 1.5 小时，吃饭、洗澡和家务再花 2 小时，
+          一天只剩 8.5 小时给睡眠和其他一切。假设 23:00 才忙完、躺下后 30 分钟睡着，6:30 起床：</p>
+        <ul class="text-muted ps-3 mb-3">
+          <li class="mb-2">入睡 23:30、起床 06:30，工具显示 7 小时，刚好碰到成年人至少 7 小时的下限；</li>
+          <li class="mb-0">只要滑手机拖到 00:30 才睡着，就只剩 6 小时，一周 5 个工作日累积约 5 小时睡眠债（以 7 小时计）。</li>
+        </ul>
+        <p class="text-muted mb-0">
+          所以长期加班的人，最能保住睡眠的地方往往是下班后到上床前这段：把洗澡、准备隔天物品提早做完，睡前一小时少看手机。
+          如果加班已经接近上面的过劳门槛，又出现胸闷、心悸、白天严重嗜睡，请就医，也可以向各地的职业伤病防治中心咨询。
+          连续几天都低于 7 小时的话，可以接着用 <a href="/sleep-debt">睡眠债计算器</a> 算算欠了多少。
+        </p>
+      </div>{% endif %}
 
       <div class="tool-card">
         <h2 class="h6">常见问题</h2>
@@ -257,7 +280,10 @@
         <h2 class="h6">参考资料</h2>
         <ul class="small text-muted ps-3">
           <li class="mb-1">Watson NF, et al. Recommended Amount of Sleep for a Healthy Adult (AASM/SRS). Sleep, 2015.</li>
-          <li class="mb-0">Hirshkowitz M, et al. National Sleep Foundation's sleep time duration recommendations. Sleep Health, 2015.</li>
+          <li class="mb-0">Hirshkowitz M, et al. National Sleep Foundation's sleep time duration recommendations. Sleep Health, 2015.</li>{% if is_hant %}
+          <li class="mb-1">劳动部统计（公视新闻 2025-03-16 报导）：2024 年受雇者年总工时 2,030.4 小时。</li>
+          <li class="mb-1">《劳动基准法》第 32 条（延长工作时间上限），2024 年 7 月 31 日修正。</li>
+          <li class="mb-0">劳动部：配合法定工时缩短修正过劳认定参考指引之长期工作过重评估（加班 100 小时、80 小时、45 小时），2016-01-05。</li>{% endif %}
         </ul>
 
         <hr class="my-4">

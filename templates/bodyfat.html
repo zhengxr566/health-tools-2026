@@ -205,7 +205,41 @@
         这是美国运动委员会（ACE）的常用分级，不分年龄。女性因生理需要，必需脂肪本来就比男性高。
         “必需脂肪”区间不是追求目标，长期处在这个水平可能影响激素和月经。
       </p>
-    </div>
+    </div>{% if is_hant %}
+
+    <div class="tool-card">
+      <h2 class="h6">在台湾：体脂率没有官方标准，腰围才是正式指标</h2>
+      <p class="text-muted">
+        网路上常见一张标着“国健署”的分龄体脂率对照表。不过据《康健杂志》报导，台湾目前没有获得官方共识的体脂率切点；
+        那份表格出自国健署出版的健康手札，国健署表示数据由台北市大安区健康服务中心提供，并未载明出处。
+        国健署正式判断成人肥胖，用的是 BMI（24 起过重、27 起肥胖）加上腰围（男性 ≥ 90 cm、女性 ≥ 80 cm 为腹部肥胖）。
+      </p>
+      <p class="text-muted mb-2">
+        好消息是，这个工具本来就要你量腰围，所以算体脂的同时，也能顺便对照台湾的正式标准。看一个例子：
+      </p>
+      <ol class="text-muted ps-3">
+        <li class="mb-1">一位男性，身高 172 cm、颈围 38 cm、腰围 92 cm：体脂率约 22.6%，ACE 分级属于“一般水平”。</li>
+        <li class="mb-1">但腰围 92 cm 已经超过 90 cm，按国健署标准属于腹部肥胖，是代谢症候群的判定项目之一。</li>
+        <li class="mb-0">如果腰围减到 88 cm（其他不变）：体脂率约 19.7%，分级仍是“一般水平”，但腰围已回到标准以内。</li>
+      </ol>
+      <p class="text-muted">
+        也就是说，体脂率“还算一般”不代表腰围没问题。两者冲突时，以腰围这个官方指标为优先，体脂率用来看长期趋势。
+      </p>
+
+      <h2 class="h6 mt-4">家里的体脂计怎么用才可靠？</h2>
+      <p class="text-muted mb-2">
+        台湾家庭常见的体脂计（体脂秤）多半是生物电阻法：让微弱电流通过身体，再依电阻推算体脂。卫福部提醒的使用重点包括：
+      </p>
+      <ul class="text-muted ps-3">
+        <li class="mb-1">孕妇，以及体内装有心律调节器等医疗电子仪器或金属物件的人，请勿使用。</li>
+        <li class="mb-1">测量前避免大量喝水、憋尿或剧烈运动，这些都会改变身体水分，让读数忽高忽低。</li>
+        <li class="mb-0">赤脚站上电极片，固定在每天同一时间（例如早上起床、上完厕所后）测量，看趋势而不是单次数字。</li>
+      </ul>
+      <p class="text-muted mb-0">
+        体脂计和本页的围度公式各有误差，差几个百分点很常见。选定一种方法长期追踪就好，不要把两者的数字混着比较。
+        更完整的说明见 <a href="/guide/body-fat-percentage-chart">体脂率对照表</a>。
+      </p>
+    </div>{% endif %}
 
     <div class="tool-card">
       <h2 class="h6">准确度和局限</h2>
@@ -240,7 +274,10 @@
       <ul class="small text-muted ps-3">
         <li class="mb-1">Hodgdon JA, Beckett MB. Prediction of percent body fat for U.S. Navy men and women from body circumferences and height. Naval Health Research Center, 1984.</li>
         <li class="mb-1">Siri WE. Body composition from fluid spaces and density: analysis of methods. 1961.</li>
-        <li class="mb-0">American Council on Exercise（ACE）：体脂率分级表。</li>
+        <li class="mb-0">American Council on Exercise（ACE）：体脂率分级表。</li>{% if is_hant %}
+        <li class="mb-1">卫生福利部国民健康署：成人肥胖定义（BMI 与腰围切点）。</li>
+        <li class="mb-1">《康健杂志》：关于国内体脂率切点与“国健署体脂对照表”出处的报导。</li>
+        <li class="mb-0">卫生福利部：体脂计（生物电阻分析）使用注意事项。</li>{% endif %}
       </ul>
 
       <hr class="my-4">

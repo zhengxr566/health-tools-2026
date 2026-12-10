@@ -95,7 +95,7 @@
       <p class="text-muted">
         对多数人来说，温和、稳定的变化速度通常更可持续。
         例如每周变化 0.25–0.5 kg，往往比“追求极快结果”更容易长期执行，
-        也更不容易影响恢复、训练表现和日常生活质量。
+        也更不容易影响恢复、训练表现和日常生活{% if is_hant %}品质{% else %}质量{% endif %}。
       </p>
     </div>
 
@@ -157,7 +157,47 @@
         <li class="mb-2"><b>增重 / 增肌</b>：多数人选 0.25 kg/周就够了。增重太快时，多出来的部分往往更多是脂肪。</li>
         <li class="mb-0"><b>选 1.0 kg/周时</b>：需要每天约 1,100 kcal 的缺口，对很多人来说意味着吃得很少。有慢性病、正在服药或处于孕期哺乳期的人，不建议自行采用这么快的速度，应先咨询医生。</li>
       </ul>
-    </div>
+    </div>{% if is_hant %}
+
+    <div class="tool-card">
+      <h2 class="h6">台湾的减重节奏：国健署的建议和实际速度</h2>
+      <p class="text-muted">卫福部国民健康署的减重建议，可以直接对照这个工具的速度选项：</p>
+      <ul class="text-muted ps-3">
+        <li class="mb-2"><b>每天少 500 大卡，约每周 0.5 公斤</b>：可以全部从饮食减，也可以“少吃 300 大卡 + 多动 200 大卡”。这就是工具的默认值 0.5 kg/周。</li>
+        <li class="mb-2"><b>每天热量不要低于 1,200 大卡</b>：选 0.75 或 1.0 kg/周之前，先用 <a href="/calorie">TDEE 计算器</a> 确认减掉缺口后还在 1,200 大卡以上。</li>
+        <li class="mb-0"><b>一年减 3–5% 才是常见结果</b>：国健署指出，单靠调整生活型态，一年约可减去体重的 3–5%。</li>
+      </ul>
+      <p class="text-muted mb-2">
+        最后一点和工具结果落差很大。以 90 公斤、想减到 80 公斤为例：
+      </p>
+      <div class="table-responsive">
+        <table class="table table-sm table-bordered align-middle text-center mb-2">
+          <thead class="table-light"><tr><th>算法</th><th>减 10 公斤需要</th><th>一年后大约</th></tr></thead>
+          <tbody>
+            <tr><td>工具：每周 0.5 kg 直线计算</td><td>20 周（约 4.6 个月）</td><td>—</td></tr>
+            <tr><td>工具：每周 0.25 kg</td><td>40 周（约 9.2 个月）</td><td>—</td></tr>
+            <tr><td>国健署：一年减 3–5%</td><td>约 2–4 年</td><td>85.5–87.3 公斤</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="text-muted">
+        两者不矛盾：工具算的是“每周都确实做到”的理想情况，国健署的数字反映的是一般人一年下来的平均成果，
+        中间包括了代谢适应、聚餐和松懈。比较实际的安排是先把第一阶段目标定在 5%（90 公斤的人约 4.5 公斤），用 0.25–0.5 kg/周规划，达到后再定下一段。
+      </p>
+
+      <h2 class="h6 mt-4">“斤”要换算清楚</h2>
+      <p class="text-muted">
+        台湾说的 1 斤（台斤）是 600 g，有些网路文章用的却是 500 g 的市斤。“一个月瘦 5 斤”按台斤是 3 公斤，换成每周约 0.7 kg，
+        已经接近本工具 0.75 kg/周的“较快”档。看到以“斤”为单位的减重目标时，先换成公斤再填进工具。
+      </p>
+
+      <h2 class="h6 mt-4">过年、尾牙之后怎么算？</h2>
+      <p class="text-muted mb-0">
+        国健署 2014 年（民国 103 年）的春节体重电话调查发现，约 30.9% 的民众过年期间体重增加，平均多了 1.7 公斤。
+        其中一部分是盐分和食物带来的水分，恢复正常饮食一两周后会回落。所以节后不要马上把增加的公斤数填进工具，
+        先观察两周的每周平均，再用剩下的差距估算时间；详见 <a href="/guide/weight-fluctuation-plateau">体重波动与平台期</a>。
+      </p>
+    </div>{% endif %}
 
     <div class="tool-card">
       <h2 class="h6">这个估算的局限</h2>
@@ -219,7 +259,9 @@
       <h4 class="h6 mt-4 mb-1">参考资料</h4>
       <ul class="small text-muted ps-3">
         <li class="mb-1">Centers for Disease Control and Prevention（CDC）：Losing Weight。</li>
-        <li class="mb-0">Hall KD, et al. Quantification of the effect of energy imbalance on bodyweight. The Lancet, 2011.</li>
+        <li class="mb-0">Hall KD, et al. Quantification of the effect of energy imbalance on bodyweight. The Lancet, 2011.</li>{% if is_hant %}
+        <li class="mb-1">卫生福利部国民健康署：成人健康体重管理与减重建议（每日减少 500 大卡、热量不低于 1,200 大卡、一年减重 3–5%）。</li>
+        <li class="mb-0">卫生福利部国民健康署：国人春节期间体重控制电话访问调查，2014 年。</li>{% endif %}
       </ul>
 
       <hr class="my-4">

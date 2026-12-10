@@ -219,7 +219,44 @@
         服用 β 受体阻滞剂等影响心率的药物、有心脏病或心律失常、孕期，以及刚做过手术的人，心率对运动的反应可能和公式不同，
         按公式区间训练可能并不安全。这些情况下请先咨询医生，由医生或康复治疗师给出运动强度建议。
       </p>
-    </div>
+    </div>{% if is_hant %}
+
+    <div class="tool-card">
+      <h2 class="h6">台湾常说的“心跳 130”，放进本工具落在哪一区？</h2>
+      <p class="text-muted">
+        在台湾，很多人从学生时代就记得“运动 333”：每周运动 3 次、每次 30 分钟、心跳达到每分钟 130 下。
+        这个固定数字好记，但同样 130 下，对不同年龄、不同静息心率的人强度差很多。用本工具的两种算法换算如下（本站计算）：
+      </p>
+      <div class="table-responsive">
+        <table class="table table-sm table-bordered align-middle text-center">
+          <thead class="table-light">
+            <tr><th>情况</th><th>最大心率百分比法</th><th>加填静息心率（Karvonen）</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>30 岁，静息心率 60</td><td>130 ÷ 190 ≈ 68%，Zone 2</td><td>(130 − 60) ÷ 130 ≈ 54%，Zone 1</td></tr>
+            <tr><td>50 岁，静息心率 70</td><td>130 ÷ 170 ≈ 76%，Zone 3</td><td>(130 − 70) ÷ 100 = 60%，Zone 2 下限</td></tr>
+            <tr><td>65 岁，静息心率 70</td><td>130 ÷ 155 ≈ 84%，Zone 4</td><td>(130 − 70) ÷ 85 ≈ 71%，Zone 3</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="text-muted">
+        可以看到，年轻人心跳 130 只是轻松有氧，65 岁的人只看年龄时已接近较高强度。与其追一个固定数字，不如直接用工具算出自己的 Zone 2–3。
+        如果手边没有心率表，国民健康署对中度身体活动的说法最好用：<b>“可以讲话但无法唱歌”</b>，呼吸心跳比平常快、会微微流汗。
+        国健署建议成人每周累积至少 150 分钟，可以分段完成，不必拘泥于每次 30 分钟。
+      </p>
+      <p class="text-muted">
+        现况上，运动部《2025 年运动现况调查》中达到“每周 3 次以上、每次 30 分钟以上、会喘会流汗”的规律运动人口为 35.6%。
+        对还没养成习惯的人，先稳定在 Zone 2 做到每周 3 次，比偶尔冲到 Zone 4 更有意义。
+      </p>
+      <p class="text-muted">
+        台湾的湿热天气会让心率明显偏高。依中央气象署 1991–2020 年气候统计，台北 7 月的月平均最高气温约 34.8 °C；
+        夏天户外跑步或骑车时，同样的速度心率可能高出一个区间，这时应按心率放慢，而不是硬撑原本的配速。
+      </p>
+      <p class="text-muted mb-0">
+        心脏疾病是台湾第二大死因，卫福部 114 年（2025 年）死因统计中约有 2.3 万人死于心脏疾病。
+        有高血压、糖尿病、心脏病家族史，或运动时出现胸闷、胸痛、异常心悸、头晕的人，建议先到心脏内科或家庭医学科评估，必要时做运动心电图，再决定适合的区间。
+      </p>
+    </div>{% endif %}
 
     <div class="tool-card">
       <h2 class="h6">常见问题</h2>
@@ -255,7 +292,11 @@
       <h3 class="h6 mt-3 mb-1">参考资料</h3>
       <ul class="small text-muted ps-3">
         <li class="mb-1">Karvonen MJ, Kentala E, Mustala O. The effects of training on heart rate; a longitudinal study. Annales Medicinae Experimentalis et Biologiae Fenniae, 1957.</li>
-        <li class="mb-0">Tanaka H, Monahan KD, Seals DR. Age-predicted maximal heart rate revisited. Journal of the American College of Cardiology, 2001.</li>
+        <li class="mb-0">Tanaka H, Monahan KD, Seals DR. Age-predicted maximal heart rate revisited. Journal of the American College of Cardiology, 2001.</li>{% if is_hant %}
+        <li class="mb-1">卫生福利部国民健康署：成人每周累积 150 分钟中度身体活动（可以讲话但无法唱歌），可分段累积。</li>
+        <li class="mb-1">运动部：2025 年运动现况调查（规律运动人口 35.6%）。</li>
+        <li class="mb-1">交通部中央气象署：月平均最高气温（1991–2020 年气候平均值）。</li>
+        <li class="mb-0">卫生福利部统计处：114 年死因统计（心脏疾病为第二大死因）。</li>{% endif %}
       </ul>
 
       <hr class="my-4">

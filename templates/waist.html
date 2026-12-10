@@ -129,8 +129,9 @@
     <div class="tool-card">
       <h2 class="h6">如何更准确地测量腰围？</h2>
       <p class="text-muted">
-        为了让结果更有可比性，建议每次都在相似条件下测量，例如早晨空腹、自然站立、呼气后放松状态。
-        软尺应贴合身体但不要勒紧，并尽量保持测量位置一致。
+        {% if is_hant %}国健署建议的量法：早晨空腹时，先除去腰部衣物、自然站立；把皮尺水平绕过腹部，位置在肋骨下缘与骨盆上缘之间的中间点；
+        皮尺贴合皮肤但不压迫，在吐气结束时读数。国健署建议至少每个月量 1 次并记录下来，减重期间可以每周量一次，方便看趋势。{% else %}为了让结果更有可比性，建议每次都在相似条件下测量，例如早晨空腹、自然站立、呼气后放松状态。
+        软尺应贴合身体但不要勒紧，并尽量保持测量位置一致。{% endif %}
       </p>
       {{ ui.figure("body-measurement") }}
 
@@ -200,7 +201,44 @@
         <li class="mb-2">腹水、腹部肿瘤、严重腹胀等情况：腰围变大并不是脂肪造成的。</li>
         <li class="mb-0">饭后、憋气或收腹时测量：腰围会明显不同。结果在 0.5 附近时，这点差别就可能改变提示。</li>
       </ul>
-    </div>
+    </div>{% if is_hant %}
+
+    <div class="tool-card">
+      <h2 class="h6">WHtR 0.5 和台湾 90 / 80 cm 怎么对照？</h2>
+      <p class="text-muted mb-2">
+        WHtR 0.5 的腰围上限会随身高变化，国健署的腹部肥胖切点则是固定的男性 90 cm、女性 80 cm。把两者放在一起看：
+      </p>
+      <div class="table-responsive">
+        <table class="table table-sm table-bordered align-middle text-center mb-2">
+          <thead class="table-light"><tr><th>身高</th><th>WHtR 0.5 对应腰围</th><th>国健署切点</th><th>哪个比较严</th></tr></thead>
+          <tbody>
+            <tr><td>女 155 cm</td><td>77.5 cm</td><td>80 cm</td><td>WHtR</td></tr>
+            <tr><td>女 160 cm</td><td>80.0 cm</td><td>80 cm</td><td>相同</td></tr>
+            <tr><td>女 165 cm</td><td>82.5 cm</td><td>80 cm</td><td>国健署</td></tr>
+            <tr><td>男 165 cm</td><td>82.5 cm</td><td>90 cm</td><td>WHtR</td></tr>
+            <tr><td>男 172 cm</td><td>86.0 cm</td><td>90 cm</td><td>WHtR</td></tr>
+            <tr><td>男 180 cm</td><td>90.0 cm</td><td>90 cm</td><td>相同</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="text-muted">
+        对大多数台湾男性来说，WHtR 0.5 比 90 cm 更早提醒；对身高 160 cm 以上的女性则相反。
+        例如一位 165 cm、腰围 81 cm 的女性，WHtR 约 0.49，本工具提示“较好”，但按国健署标准已属腹部肥胖。
+        建议两条线都看，以先超过的那一条为准。
+      </p>
+
+      <h2 class="h6 mt-4">台湾人的腰围现况</h2>
+      <ul class="text-muted ps-3 mb-0">
+        <li class="mb-2">依国健署《2017–2020 年国民营养健康状况变迁调查》，成年男性平均腰围 89.8 cm、女性 81.9 cm；
+          腰围超标的比例男性 47.2%、女性 52.9%，女性反而比男性高。</li>
+        <li class="mb-2">女性腰围超标比例随年龄明显上升：19–44 岁 39.1%、45–64 岁 59.0%、65–74 岁 75.0%。
+          更年期前后是值得开始每月量腰围的时间点。</li>
+        <li class="mb-2">国健署 2026 年指出，40 岁以上使用成人预防保健服务的民众中，近 5 成腰围过粗；
+          但 2025 年的调查也发现，近 6 成民众过去半年没有量过腰围。</li>
+        <li class="mb-0">腰围是代谢症候群五项判定指标之一，40 岁以上可利用国健署的免费成人健检，一并检查血压、血糖和血脂；
+          五项指标的完整对照见 <a href="/whr">腰臀比计算器</a>。</li>
+      </ul>
+    </div>{% endif %}
 
     <div class="tool-card">
       <h2 class="h6">常见问题</h2>
@@ -236,7 +274,9 @@
         <li class="mb-1">Ashwell M, Gunn P, Gibson S. Waist-to-height ratio is a better screening tool than waist circumference and BMI for adult cardiometabolic risk factors: systematic review and meta-analysis. Obesity Reviews, 2012.</li>
         <li class="mb-1">NICE. Obesity: identification, assessment and management（2022 年更新）。</li>
         {% if is_hant %}
-        <li class="mb-0">卫生福利部国民健康署：成人肥胖定义。</li>
+        <li class="mb-1">卫生福利部国民健康署：成人肥胖定义。</li>
+        <li class="mb-1">卫生福利部国民健康署：2017–2020 年国民营养健康状况变迁调查。</li>
+        <li class="mb-0">卫生福利部国民健康署：〈每月量一次腰围！〉新闻稿（腰围量法、成人预防保健腰围过粗比例），2026 年 8 月。</li>
         {% else %}
         <li class="mb-0">WS/T 428-2013《成人体重判定》。</li>
         {% endif %}

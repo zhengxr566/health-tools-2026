@@ -193,7 +193,33 @@
         <li><a href="/sleep">睡眠周期计算器</a>：安排更舒服的入睡 / 起床时间</li>
         <li><a href="/caffeine-intake">咖啡因摄入计算器</a>：从咖啡因总量角度理解睡眠效率变化</li>
       </ul>
-    </div>
+    </div>{% if is_hant %}
+
+    <div class="tool-card">
+      <h2 class="h6">在台湾：效率偏低时，先调作息还是先吃安眠药？</h2>
+      <p class="text-muted">
+        睡眠效率偏低最常见的原因就是失眠。卫福部食品药物管理署引用台湾睡眠医学学会 2019 年的调查，全台慢性失眠症盛行率约 <b>10.7%</b>。
+        用药也很普遍：健保署统计 2021–2025 年的资料，每年约有 <b>190 万人</b>使用安眠药，其中 65 岁以上约占 4 成，健保署因此加强安眠药多重用药的管理。
+      </p>
+      <p class="text-muted mb-2"><b>长辈常见的例子：</b>阿嬷晚上 9 点就上床、清晨 5 点起床，躺下约 40 分钟才睡着，半夜醒来加起来约 1 小时：</p>
+      <ul class="text-muted ps-3 mb-3">
+        <li class="mb-2">在床 480 分钟，实际睡眠 480 − 40 − 60 = 380 分钟（约 6 小时 20 分），效率约 79%，工具显示“偏低”。</li>
+        <li class="mb-0">如果改成困了再上床、10 点才躺下，起床时间不变，在床 420 分钟；假设实际睡眠同样约 380 分钟，效率就提高到约 90%。</li>
+      </ul>
+      <p class="text-muted">
+        这个例子说明：在床时间太长，本身就会让效率变低，也让人觉得“整晚都没睡”。很多长辈早早上床是因为没事做，
+        把上床时间往后挪一点、白天多到户外走动，往往比加一颗安眠药更治本。但不要自行大幅压缩在床时间，较大的调整请在医师指导下进行。
+      </p>
+      <p class="text-muted">
+        如果已在服用安眠药，食药署的提醒是：依药袋上的剂量和时间服用，不要自行增减；服药后避免开车或做需要专注的工作，
+        不要混用多种镇静安眠药，也不要和酒一起服用。
+      </p>
+      <p class="text-muted mb-0">
+        <b>看诊怎么挂：</b>长期入睡困难或夜醒，可以先看家庭医学科或身心科（精神科），并询问是否适合失眠认知行为治疗；
+        若主要问题是打鼾、睡觉时呼吸暂停、白天很困，可以到设有睡眠中心的医院评估，必要时安排整夜睡眠检查。
+        看诊前用本工具连续记录 1–2 周的上床、起床、入睡耗时和夜醒时间，医师更容易判断问题出在哪里。
+      </p>
+    </div>{% endif %}
 
     <div class="tool-card">
       <h2 class="h6">常见问题</h2>
@@ -222,7 +248,9 @@
       <h2 class="h6">参考资料</h2>
       <ul class="small text-muted ps-3">
         <li class="mb-1">Ohayon M, et al. National Sleep Foundation's sleep quality recommendations: first report. Sleep Health, 2017.</li>
-        <li class="mb-0">Edinger JD, et al. Behavioral and psychological treatments for chronic insomnia disorder in adults: an American Academy of Sleep Medicine clinical practice guideline. J Clin Sleep Med, 2021.</li>
+        <li class="mb-0">Edinger JD, et al. Behavioral and psychological treatments for chronic insomnia disorder in adults: an American Academy of Sleep Medicine clinical practice guideline. J Clin Sleep Med, 2021.</li>{% if is_hant %}
+        <li class="mb-1">卫生福利部食品药物管理署：“夜夜好眠”（引用台湾睡眠医学学会 2019 年调查，慢性失眠症盛行率 10.7%；安眠药使用提醒）。</li>
+        <li class="mb-0">卫生福利部中央健康保险署：安眠药多重用药管理新闻稿（2026-06-08；每年约 190 万人使用安眠药）。</li>{% endif %}
       </ul>
 
       <hr class="my-4">

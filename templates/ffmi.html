@@ -337,7 +337,43 @@
           FFMI 随之相差约 0.7，足以跨过一个表格区间。体脂秤、围度公式和 DXA 测出的体脂率常常不同，
           所以比较前后变化时，请始终用同一种方法测体脂。另外，去脂体重除了肌肉，还包括骨骼、器官和水分，
           脱水或大量饮水后测量也会让结果偏离。孕期女性和未成年人不适用本表。
+        </p>{% if is_hant %}
+
+        <h2 class="h6 mt-4">FFMI 的另一端：台湾超高龄社会与肌少症</h2>
+        <p class="text-muted">
+          FFMI 常被拿来讨论健身成果，但在台湾，更多人需要关心的是去脂体重“太少”。依内政部户籍统计，2025 年底 65 岁以上人口占 20.06%，
+          台湾已进入超高龄社会；缺少训练时，肌肉量会随年龄逐渐减少，严重时就是肌少症，和跌倒、失能风险有关。
         </p>
+        <p class="text-muted mb-2">
+          亚洲的肌少症诊断不看 FFMI，而是看“四肢骨骼肌量 ÷ 身高²”（只算手脚的肌肉，不含躯干、器官和骨骼），再配合肌力。
+          亚洲肌少症工作小组（AWGS）2019 年共识的切点如下：
+        </p>
+        <div class="table-responsive">
+          <table class="table table-sm table-bordered align-middle text-center mb-2">
+            <thead class="table-light"><tr><th>项目</th><th>男性</th><th>女性</th></tr></thead>
+            <tbody>
+              <tr><td>四肢骨骼肌量 ÷ 身高²（DXA）</td><td>&lt; 7.0 kg/m²</td><td>&lt; 5.4 kg/m²</td></tr>
+              <tr><td>四肢骨骼肌量 ÷ 身高²（生物电阻）</td><td>&lt; 7.0 kg/m²</td><td>&lt; 5.7 kg/m²</td></tr>
+              <tr><td>握力</td><td>&lt; 28 kg</td><td>&lt; 18 kg</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="text-muted">
+          2025 年 12 月，AWGS 在《Nature Aging》发表新版共识，由台湾的陈亮恭教授主导：建议的筛检年龄从 65 岁提前到 50 岁，
+          诊断须同时符合“肌肉量低”与“肌力低”。也就是说，中年就该开始注意肌肉，而不是等到老了才补。
+        </p>
+        <ul class="text-muted ps-3">
+          <li class="mb-2"><b>FFMI 不能用来诊断肌少症</b>：它包含躯干、器官和水分，和上表的指标不同。如果你 50 岁以上、FFMI 落在基准表的低区间，
+            又发现拿重物、起身或爬楼梯变吃力，可以到家庭医学科或老年医学科做握力和肌肉量检查。</li>
+          <li class="mb-2"><b>练</b>：国健署建议成人每周累积至少 150 分钟中等强度身体活动，并且每周至少 2 天做肌力训练。
+            深蹲、靠墙起立、弹力带都可以在家进行。</li>
+          <li class="mb-0"><b>吃</b>：依国健署《国人膳食营养素参考摄取量》第八版，19 岁以上（包括 71 岁以上长者）蛋白质建议量为男性 70 g、女性 60 g，
+            长者体重较轻、建议量不降，换算每公斤反而更高。三餐各放一份豆鱼蛋肉，比集中在晚餐更好，详见 <a href="/guide/protein-intake-per-day">每天需要多少蛋白质</a>。</li>
+        </ul>
+        <p class="text-muted mb-0">
+          另一方面，台湾规律运动的人并不多：运动部《2025 年运动现况调查》中，达到“每周 3 次以上、每次 30 分钟以上、会喘会流汗”的规律运动人口为 35.6%。
+          对大多数人来说，FFMI 的意义不是冲到 25，而是在年纪增长时守住现在的数字。
+        </p>{% endif %}
       </div>
     </div>
 
@@ -417,7 +453,12 @@
 
             <p class="small text-muted">
               参考资料：Kouri EM, Pope HG Jr, Katz DL, Oliva P. Fat-free mass index in users and nonusers of anabolic-androgenic steroids. Clinical Journal of Sport Medicine, 1995.
-            </p>
+            </p>{% if is_hant %}
+            <p class="small text-muted">
+              台湾参考资料：Chen LK, et al. Asian Working Group for Sarcopenia: 2019 Consensus Update on Sarcopenia Diagnosis and Treatment. J Am Med Dir Assoc, 2020；
+              亚洲肌少症工作小组 2025 年共识（Nature Aging，2025 年 12 月）；内政部户籍人口统计（2025 年底）；
+              卫生福利部国民健康署：身体活动建议（每周 150 分钟、肌力训练每周至少 2 天）；《国人膳食营养素参考摄取量》第八版；运动部《2025 年运动现况调查》。
+            </p>{% endif %}
 
             <hr class="my-4">
             <p class="small text-muted mb-0">

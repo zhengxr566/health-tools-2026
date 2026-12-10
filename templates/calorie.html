@@ -152,7 +152,63 @@
       <p class="text-muted mb-0">
         例如 30 岁、165 cm、60 kg 的女性：BMR = 600 + 1031.25 − 150 − 161 ≈ 1,320 kcal；轻度活动（× 1.375）时 TDEE ≈ 1,815 kcal。
       </p>
+    </div>{% if is_hant %}
+
+    <div class="tool-card">
+      <h2 class="h6">台湾国健署的热量参考值：和这个计算器对照</h2>
+      <p class="text-muted">
+        卫生福利部国民健康署《国人膳食营养素参考摄取量》（DRIs）第八版也是用“基础代谢 × 活动强度”来订每日热量，
+        只是基础代谢按国人参考身高体重计算，活动强度分成低、稍低、适度、高四级（PAL 约 1.3、1.5、1.7、1.9）。成人的参考值如下：
+      </p>
+      <div class="table-responsive">
+        <table class="table table-sm table-bordered align-middle text-center">
+          <thead class="table-light"><tr><th>年龄</th><th>性别</th><th>低</th><th>稍低</th><th>适度</th><th>高</th></tr></thead>
+          <tbody>
+            <tr><td rowspan="2">19–30 岁</td><td>男</td><td>1,850</td><td>2,150</td><td>2,400</td><td>2,700</td></tr>
+            <tr><td>女</td><td>1,450</td><td>1,650</td><td>1,900</td><td>2,100</td></tr>
+            <tr><td rowspan="2">31–50 岁</td><td>男</td><td>1,800</td><td>2,100</td><td>2,400</td><td>2,650</td></tr>
+            <tr><td>女</td><td>1,450</td><td>1,650</td><td>1,900</td><td>2,100</td></tr>
+            <tr><td rowspan="2">51–70 岁</td><td>男</td><td>1,700</td><td>1,950</td><td>2,250</td><td>2,500</td></tr>
+            <tr><td>女</td><td>1,400</td><td>1,600</td><td>1,800</td><td>2,000</td></tr>
+            <tr><td rowspan="2">71 岁以上</td><td>男</td><td>1,650</td><td>1,900</td><td>2,150</td><td>—</td></tr>
+            <tr><td>女</td><td>1,300</td><td>1,500</td><td>1,700</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small text-muted">单位：大卡/天。对应的参考身材以 19–30 岁为例，男性 171 cm、64 kg，女性 159 cm、52 kg；71 岁以上未订“高”活动量。</p>
+      <p class="text-muted mb-1">拿两个台湾常见的情况和本工具对照：</p>
+      <ul class="text-muted">
+        <li><b>28 岁女性，158 cm、52 kg，整天坐办公室：</b>Mifflin 公式 BMR ≈ 1,207 kcal；选“久坐”约 1,448 kcal，选“轻度活动”约 1,659 kcal，几乎就是 DRIs 19–30 岁女性“低”1,450 和“稍低”1,650 两格。</li>
+        <li><b>35 岁男性，170 cm、64 kg，搭捷运通勤、每周运动 3 次：</b>BMR ≈ 1,533 kcal；“轻度活动”约 2,107 kcal，“中度活动”约 2,375 kcal，对应 31–50 岁男性“稍低”2,100 和“适度”2,400。</li>
+      </ul>
+      <p class="text-muted mb-0">
+        主要差别在最低一级：DRIs 的“低”是 1.3，本工具的“久坐”是 1.2，所以整天坐着、几乎不运动的人，用本工具算出的结果会比国健署表格少约 8%。
+        两者都是估算，拿不准时取两者之间的数字，再按 2–4 周的体重变化校准。更多说明见 <a href="/guide/bmr-vs-tdee">BMR 和 TDEE 的区别</a>。
+      </p>
     </div>
+
+    <div class="tool-card">
+      <h2 class="h6">算出 TDEE 之后：换成《每日饮食指南》的份数</h2>
+      <p class="text-muted">
+        国健署《每日饮食指南》把不同热量需求换成六大类食物的份数。算出 TDEE（或减脂目标热量）后，挑最接近的一栏照着吃，就不必每餐算热量：
+      </p>
+      <div class="table-responsive">
+        <table class="table table-sm table-bordered align-middle text-center">
+          <thead class="table-light"><tr><th>每日热量</th><th>全谷杂粮</th><th>豆鱼蛋肉</th><th>乳品</th><th>蔬菜</th><th>水果</th><th>油脂与坚果种子</th></tr></thead>
+          <tbody>
+            <tr><td>1,500 大卡</td><td>2.5 碗</td><td>4 份</td><td>1.5 杯</td><td>3 份</td><td>2 份</td><td>4 份</td></tr>
+            <tr><td>1,800 大卡</td><td>3 碗</td><td>5 份</td><td>1.5 杯</td><td>3 份</td><td>2 份</td><td>5 份</td></tr>
+            <tr><td>2,000 大卡</td><td>3 碗</td><td>6 份</td><td>1.5 杯</td><td>4 份</td><td>3 份</td><td>6 份</td></tr>
+            <tr><td>2,200 大卡</td><td>3.5 碗</td><td>6 份</td><td>1.5 杯</td><td>4 份</td><td>3.5 份</td><td>6 份</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="text-muted mb-0">
+        豆鱼蛋肉 1 份约是 1 颗蛋或 35 g 瘦肉，乳品 1 杯是 240 ml，油脂 1 份约 1 茶匙油。外食族可以这样用：一个便当通常已包含一餐的饭和主菜，
+        一天下来最容易缺的是蔬菜、水果和乳品，多的往往是饭和油。另外，台湾包装食品营养标示上的“每日参考值百分比”，也是以每天 2,000 大卡为基准计算的。
+      </p>
+    </div>
+{% endif %}
 
     <div class="tool-card">
       <h2 class="h6">TDEE 计算器准吗？</h2>
@@ -215,10 +271,12 @@
       <h3 class="h6 mt-3 mb-1">运动手表显示的消耗和这里不一样，信哪个？</h3>
       <p class="text-muted">手表根据心率和动作估算活动消耗，不同品牌的算法不同，结果也常有差别。两者都是估算，最可靠的仍是按某个热量吃 2–4 周，再用周平均体重来校准。另外注意看清手表显示的是“总消耗”还是只算“活动消耗”。</p>
       <h3 class="h6 mt-3 mb-1">孕期和哺乳期可以用这个计算器吗？</h3>
-      <p class="text-muted mb-0">不建议。孕期和哺乳期的能量需求不同，请咨询医生或营养师。</p>
+      {% if is_hant %}<p class="text-muted">不建议。孕期和哺乳期的能量需求不同：国健署 DRIs 第八版建议怀孕第二、三期每天各增加约 300 大卡，哺乳期增加约 500 大卡，实际需求请和产检医师或营养师讨论。</p>
+      <h3 class="h6 mt-3 mb-1">台湾说的“一天 2,000 大卡”是谁的标准？</h3>
+      <p class="text-muted mb-0">那是营养标示和饮食指南示范用的基准值，方便比较，不是每个人的需要量。对照上面的 DRIs 表，多数坐办公室的台湾女性每天约 1,450–1,650 大卡、男性约 1,800–2,150 大卡，比 2,000 少或多都很正常，以自己算出的 TDEE 为准。</p>{% else %}<p class="text-muted mb-0">不建议。孕期和哺乳期的能量需求不同，请咨询医生或营养师。</p>{% endif %}
       <hr class="my-4">
       <p class="small text-muted mb-0">
-        参考：Mifflin MD, St Jeor ST, et al. A new predictive equation for resting energy expenditure in healthy individuals. Am J Clin Nutr, 1990；
+        参考：{% if is_hant %}卫生福利部国民健康署《国人膳食营养素参考摄取量》第八版（能量）；国民健康署《每日饮食指南》（2018 年版）；{% endif %}Mifflin MD, St Jeor ST, et al. A new predictive equation for resting energy expenditure in healthy individuals. Am J Clin Nutr, 1990；
         Frankenfield D, et al. Comparison of predictive equations for resting metabolic rate in healthy nonobese and obese adults: a systematic review. J Am Diet Assoc, 2005；
         Tudor-Locke C, Bassett DR. How many steps/day are enough? Sports Med, 2004（步数与活动等级）。
         本页面与计算结果仅供参考，不构成医疗建议。

@@ -186,7 +186,36 @@
         <li><a href="/sleep-debt">睡眠债计算器</a>：这一周到底欠了多少睡眠</li>
         <li><a href="/sleep-need">睡眠需求计算器</a>：按年龄查看每天该睡多久</li>
       </ul>
-    </div>
+    </div>{% if is_hant %}
+
+    <div class="tool-card">
+      <h2 class="h6">台湾的午休：一小时里怎么排出 20 分钟</h2>
+      <p class="text-muted">
+        很多台湾人从国小就习惯午休趴睡，进了职场也常见中午熄灯休息。《劳动基准法》第 35 条规定，劳工连续工作 4 小时，至少应有 30 分钟休息
+        （轮班制或工作有连续性、紧急性者，雇主可以在工作时间内另行调配），不少公司把它排在中午。食药署的好眠建议则是午睡不超过 30 分钟，
+        和本工具的 20 分钟短午睡方向一致。用“我想几点醒来”模式排几个常见情境：
+      </p>
+      <div class="table-responsive">
+        <table class="table table-sm table-bordered align-middle text-center">
+          <thead class="table-light">
+            <tr><th>情境</th><th>想几点醒</th><th>工具建议躺下</th><th>说明</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>公司午休 12:00–13:00，先买便当吃完</td><td>12:55</td><td>12:35（短午睡）</td><td>留 5 分钟洗脸、走动再回座位</td></tr>
+            <tr><td>只有 12:00–12:30 休息，先花 10 分钟吃饭</td><td>12:30</td><td>12:10（短午睡）</td><td>睡不着也闭眼休息，到点就起来</td></tr>
+            <tr><td>周末在家，前一晚只睡 5 小时</td><td>14:30</td><td>13:00（完整周期）</td><td>在下午 3 点前醒来，晚上照常时间上床</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="text-muted">
+        趴睡容易压迫手臂、眼睛和颈部，可以用午睡枕把头垫高，或靠在椅背上睡；时间一长，醒来更容易颈肩僵硬、头昏，这也是不建议在办公桌上睡到 1 小时的原因。
+        午餐如果吃了大份量的便当或含糖手摇饮，饭后会更想睡，下午也更容易昏沉，午餐吃七八分饱、饮料选无糖，午睡后会比较清醒。
+      </p>
+      <p class="text-muted mb-0">
+        开车、骑车族要特别注意：下午犯困时，与其硬撑，不如先停在安全的地方小睡 15–20 分钟再上路。
+        如果每天中午都非得睡上一个小时，或者开会、开车时会控制不住地睡着，通常代表夜间睡眠不够或有睡眠呼吸中止等问题，建议到睡眠门诊或家庭医学科评估。
+      </p>
+    </div>{% endif %}
 
     <div class="tool-card">
       <h2 class="h6">常见问题</h2>
@@ -216,7 +245,9 @@
       <ul class="small text-muted ps-3">
         <li class="mb-1">Brooks A, Lack L. A brief afternoon nap following nocturnal sleep restriction: which nap duration is most recuperative? Sleep, 2006.</li>
         <li class="mb-1">Tassi P, Muzet A. Sleep inertia. Sleep Medicine Reviews, 2000.</li>
-        <li class="mb-0">Lovato N, Lack L. The effects of napping on cognitive functioning. Progress in Brain Research, 2010.</li>
+        <li class="mb-0">Lovato N, Lack L. The effects of napping on cognitive functioning. Progress in Brain Research, 2010.</li>{% if is_hant %}
+        <li class="mb-1">《劳动基准法》第 35 条（继续工作 4 小时至少应有 30 分钟休息），2024 年 7 月 31 日修正。</li>
+        <li class="mb-0">卫生福利部食品药物管理署：“夜夜好眠”（午睡不超过 30 分钟等好眠建议）。</li>{% endif %}
       </ul>
 
       <hr class="my-4">

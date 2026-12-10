@@ -17,7 +17,7 @@
         </div>
 
         <div class="col-12">
-          <label class="form-label">外卖 / 餐馆餐数</label>
+          <label class="form-label">{% if is_hant %}外食餐数（便当、自助餐、面店、小吃）{% else %}外卖 / 餐馆餐数{% endif %}</label>
           <input name="takeout_meals" class="form-control" inputmode="numeric" required value="{{ takeout_in }}" placeholder="例如 1">
         </div>
 
@@ -27,7 +27,7 @@
         </div>
 
         <div class="col-12">
-          <label class="form-label">加工食品份数（火腿、香肠、腌制品等）</label>
+          <label class="form-label">{% if is_hant %}加工食品份数（火腿、香肠、贡丸、腌渍菜等）{% else %}加工食品份数（火腿、香肠、腌制品等）{% endif %}</label>
           <input name="processed_servings" class="form-control" inputmode="numeric" required value="{{ processed_in }}" placeholder="例如 1">
         </div>
 
@@ -187,8 +187,9 @@
       </div>
       {% if is_hant %}
       <p class="text-muted">
-        台湾国民健康署建议成年人每日钠摄取量不超过 2400 mg，约等于 6 g 盐。本工具的 5 g 分界线采用的是更严格的 WHO 建议，
-        所以结果在 5–6 g 之间时，按台湾的标准仍未超标，但已经接近上限。
+        台湾第八版《国人膳食营养素参考摄取量》建议 10 岁以上每天钠不超过 <b>2,300 mg</b>，约合 5.8 g 盐，一般说成“约 6 g 盐”
+        （不少卫教资料仍写 2,400 mg，同样约 6 g）。本工具的 5 g 分界线采用的是更严格的世界卫生组织（WHO）建议：钠低于 2,000 mg、约 5 g 盐。
+        所以结果在 5.1–6 g 之间、显示“略高”时，按台湾的标准仍在上限内，只是已经接近；超过 6 g 才算超过台湾的建议量。
       </p>
       {% else %}
       <p class="text-muted">
@@ -216,7 +217,42 @@
         想要更准确的数字，需要连续记录饮食或做 24 小时尿钠检测。另外，低钠盐用钾替代了部分钠，
         适合多数人，但肾功能不全或正在服用保钾类药物的人不宜自行使用，应先咨询医生。
       </p>
-    </div>
+    </div>{% if is_hant %}
+
+    <div class="tool-card">
+      <h2 class="h6">在台湾：外食怎么填、台湾人平均吃多咸</h2>
+      <p class="text-muted">
+        台湾人吃得偏咸是长期的问题。国民健康署历次“国民营养健康状况变迁调查”中，2005–2008 年 19–64 岁男性每天钠约 4,580 mg、女性约 3,568 mg；
+        2017–2020 年 19 岁以上民众平均仍超过 3,000 mg，换算约 7.6 g 盐以上，比 2,300 mg 的建议多出三成以上。
+        也就是说，如果本工具算出 7 g 以上，你大概就是台湾的“平均值”，而平均值本身就已经超标。
+      </p>
+      <p class="text-muted mb-2">台湾常见的餐点可以这样对应到工具的栏位：</p>
+      <div class="table-responsive">
+        <table class="table table-sm table-bordered align-middle text-center">
+          <thead class="table-light"><tr><th>吃了什么</th><th>怎么填</th><th>估算盐量</th></tr></thead>
+          <tbody>
+            <tr><td>便当、自助餐、早餐店一餐</td><td>外食 1</td><td>3.0 g</td></tr>
+            <tr><td>牛肉面、贡丸汤面（汤喝掉一半以上）</td><td>外食 1 + 汤 1</td><td>4.5 g</td></tr>
+            <tr><td>卤味、盐酥鸡当宵夜</td><td>外食 1；加了香肠、火锅料再加加工食品 1</td><td>3.0–4.2 g</td></tr>
+            <tr><td>泡面（调味包全放）</td><td>加工食品 1 + 汤 1，偏保守</td><td>2.7 g 以上</td></tr>
+            <tr><td>一包洋芋片或一小包坚果零食</td><td>咸味零食 1</td><td>0.8 g</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="text-muted">
+        泡面这一项工具可能低估：先看包装上整碗的钠含量，用“钠（mg）× 2.54 ÷ 1000”换成盐，如果明显超过 2.7 g，就把加工食品多填一两份。
+        卫福部也举过速食的例子：早餐起司蛋堡加一杯浓汤约 1,939 mg 钠，约 4.9 g 盐，一顿就用掉八成额度。
+      </p>
+      <p class="text-muted">
+        <b>看包装标示时：</b>台湾的营养标示标的是“钠”。若用“每日参考值百分比”的格式，钠的 100% 是 2,000 mg，比 DRIs 的 2,300 mg 更严一些；
+        一份标示 30% 的食物，就差不多用掉一天额度的三成。也要留意“每一份量”和“本包装含几份”，很多零食一包不只一份。
+      </p>
+      <p class="text-muted mb-0">
+        <b>结果长期偏高、又担心血压时：</b>国健署建议用“722 原则”在家量血压——连续 7 天、每天早上起床后和晚上睡前各量 1 次、每次量 2 遍取平均，
+        比在诊间量一次更接近平时的血压。量出来偏高，可以带着记录到家庭医学科或心脏内科讨论；已经在吃降血压药或有肾脏病的人，限盐目标请依医师指示。
+        更多台湾的减盐做法见 <a href="/guide/sugar-salt-limit">每天吃多少糖和盐算超标</a>。
+      </p>
+    </div>{% endif %}
 
     <div class="tool-card">
       <h2 class="h6">常见问题</h2>
@@ -244,14 +280,23 @@
       <h3 class="h6 mt-3 mb-1">出汗多的时候需要多吃盐吗？</h3>
       <p class="text-muted">
         日常出汗一般不需要特意加盐，正常饮食里的钠已经足够。长时间高温劳动或耐力运动、大量出汗时，可以通过含钠的运动饮料补充。
-      </p>
+      </p>{% if is_hant %}
+
+      <h3 class="h6 mt-3 mb-1">三餐外食，怎么吃得比较不咸？</h3>
+      <p class="text-muted">
+        点餐时请店家“少盐、少酱”，酱汁另外放；便当的卤汁、肉燥不要淋满饭；面店的汤喝几口就好，火锅汤底少喝；
+        卤味、盐酥鸡少加胡椒盐。光是“汤不喝完”这一项，按本工具的估算每碗就能少约 1.5 g 盐。
+      </p>{% endif %}
 
       <hr class="my-4">
       <h2 class="h6">参考资料</h2>
       <ul class="small text-muted ps-3">
         <li class="mb-1">World Health Organization. Guideline: Sodium intake for adults and children. 2012</li>
         {% if is_hant %}
-        <li class="mb-0">台湾卫生福利部国民健康署，每日钠摄取量建议相关卫教资料</li>
+        <li class="mb-1">卫生福利部国民健康署《国人膳食营养素参考摄取量》第八版（钠：10 岁以上每日 2,300 mg）</li>
+        <li class="mb-1">卫生福利部国民健康署，国民营养健康状况变迁调查（2005–2008 年、2017–2020 年）钠摄取结果</li>
+        <li class="mb-1">卫生福利部《包装食品营养标示应遵行事项》（钠每日参考值 2,000 mg）</li>
+        <li class="mb-0">卫生福利部国民健康署，居家量血压“722 原则”新闻稿，2025 年 7 月</li>
         {% else %}
         <li class="mb-0">中国营养学会《中国居民膳食指南（2022）》</li>
         {% endif %}

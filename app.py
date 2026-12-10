@@ -1008,9 +1008,10 @@ def inject_global_nav():
         "is_hant": is_hant(),
         "lang_urls": lang_urls(request.path),
         # 搜索标题 / 描述覆盖（见 seo_meta.py）
+        # 繁体版优先用 "hant"；只写了 "hant" 的条目不影响简体版
         "seo_override": (
             (SEO_OVERRIDES.get(request.path) or {}).get("hant") if is_hant() else None
-        ) or SEO_OVERRIDES.get(request.path),
+        ) or ((SEO_OVERRIDES.get(request.path) or {}).get("title") and SEO_OVERRIDES.get(request.path)) or None,
         # 工具页底部“相关阅读”：哪些文章把当前页列为相关工具
         "page_articles": (
             [a for a in JA_ARTICLES if request.path in a.get("related_tools", [])] if is_ja() else
@@ -1714,12 +1715,12 @@ def protein_grams(weight_kg: float, goal: str) -> tuple[float, str]:
 def carbs_energy_check(grams: float, kcal: float) -> dict:
     """碳水克数占每日总热量的比例，并与膳食参考范围对照。
 
-    推荐范围：中国居民膳食营养素参考摄入量 50%–65%；繁体版按台湾国人膳食营养素参考摄取量 50%–60%。
+    推荐范围：中国居民膳食营养素参考摄入量 50%–65%；台湾国人膳食营养素参考摄取量第八版同为 50%–65%。
     低碳水饮食通常指 < 26% 或每天 < 130 g（Feinman 2015）。
     """
     if kcal < 800 or kcal > 6000:
         raise ValueError("请输入合理的每日总热量（800–6000 kcal）。")
-    lo, hi = (50, 60) if is_hant() else (50, 65)
+    lo, hi = 50, 65
     pct = grams * 4 / kcal * 100
     bands = [
         {"label": "低碳水饮食", "lo": None, "hi": 26, "color": "#93c5fd"},
@@ -1892,6 +1893,13 @@ def salt_estimate(
     if total_salt <= 5:
         level = "大致在常见控制范围内"
         progress = 45
+    elif is_hant() and total_salt <= 5.8:
+        # 台湾 DRIs 第八版：钠上限 2,300 mg ≈ 盐 5.8 g
+        level = "接近台湾建议上限（钠 2,300 mg，约盐 5.8 g）"
+        progress = 60
+    elif is_hant() and total_salt <= 7:
+        level = "已超过台湾建议上限（钠 2,300 mg，约盐 5.8 g）"
+        progress = 72
     elif total_salt <= 7:
         level = "略高，值得注意"
         progress = 70
@@ -2003,6 +2011,15 @@ def caffeine_intake_estimate(
         level = "常见范围"
         note = "属于很多人日常比较常见的咖啡因摄入水平。"
         progress = 48
+    elif is_hant() and total_mg <= 300:
+        # 台湾食药署建议成人每天咖啡因不超过 300 mg
+        level = "偏高，但仍在台湾建议量内"
+        note = "接近食药署建议的每天 300 mg，更值得关注摄入时间、睡眠和个体敏感度。"
+        progress = 65
+    elif is_hant() and total_mg <= 400:
+        level = "已超过台湾建议量（300 mg）"
+        note = "超过食药署建议的每天 300 mg，建议减少一杯含咖啡因饮料，并避开下午后段饮用。"
+        progress = 78
     elif total_mg <= 400:
         level = "偏高但常见"
         note = "已经进入较高摄入区间，更值得关注摄入时间、睡眠和个体敏感度。"

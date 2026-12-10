@@ -1,5 +1,5 @@
 {% extends "article.html" %}
-{% block article_body %}
+{% block article_body %}{% if is_hant %}{% include "guide/_carbs-fat-fiber-tw.html" %}{% else %}
 
 <h2 id="answer">先说结论</h2>
 <div class="callout">
@@ -172,4 +172,4 @@
 
 <a class="tool-cta" href="/glycemic-load">→ 输入 GI 和碳水克数，算出一份食物的血糖负荷：GL 计算工具</a>
 
-{% endblock %}
+{% endif %}{% endblock %}

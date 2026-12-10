@@ -1,5 +1,5 @@
 {% extends "article.html" %}
-{% block article_body %}
+{% block article_body %}{% if is_hant %}{% include "guide/_sugar-salt-limit-tw.html" %}{% else %}
 
 <h2 id="answer">先说结论</h2>
 <div class="callout">
@@ -141,4 +141,4 @@
 
 <a class="tool-cta" href="/glycemic-load">→ 想知道一份甜食或主食对血糖的影响有多大？试试血糖负荷（GL）计算工具</a>
 
-{% endblock %}
+{% endif %}{% endblock %}

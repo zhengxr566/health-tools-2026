@@ -10,7 +10,7 @@
       <p class="text-muted mb-3">
         输入每日总热量并选择目标，快速估算蛋白质、碳水化合物和脂肪的建议分配，适合作为减脂、维持或增肌饮食的参考起点。
       </p>
-      <div class="alert alert-success small mb-3" role="note"><b>快速答案：</b>以每天 2,000 kcal、维持期（蛋白质 25%、碳水 45%、脂肪 30%）为例：蛋白质 125 g、碳水 225 g、脂肪 67 g。蛋白质和碳水每克 4 kcal，脂肪每克 9 kcal。</div>
+      <div class="alert alert-success small mb-3" role="note"><b>快速答案：</b>以每天 2,000 kcal、维持期（蛋白质 25%、碳水 45%、脂肪 30%）为例：蛋白质 125 g、碳水 225 g、脂肪 67 g。蛋白质和碳水每克 4 kcal，脂肪每克 9 kcal。{% if is_hant %}台湾国健署 DRIs 第八版建议成人碳水 50–65%、脂肪 20–30%，下文附《每日饮食指南》换算出的比例对照。{% endif %}</div>
 
       <form method="post" class="row g-3">
         <div class="col-12">
@@ -177,7 +177,7 @@
     <div class="tool-card">
       <h2 class="h6">和膳食指南的推荐范围对照</h2>
       <p class="text-muted">
-        {% if is_hant %}台湾《国人膳食营养素参考摄取量》（第八版）建议成年人碳水占总热量的 50%–60%、脂肪 20%–30%。{% else %}《中国居民膳食营养素参考摄入量（2023 版）》建议成年人碳水占总热量的 50%–65%、脂肪 20%–30%。{% endif %}
+        {% if is_hant %}台湾国健署《国人膳食营养素参考摄取量》第八版建议成年人碳水占总热量的 50%–65%、脂肪 20%–30%，并建议饱和脂肪低于 10%、碳水每天至少 130 g。{% else %}《中国居民膳食营养素参考摄入量（2023 版）》建议成年人碳水占总热量的 50%–65%、脂肪 20%–30%。{% endif %}
         对照本工具的比例：
       </p>
       <ul class="text-muted">
@@ -188,7 +188,38 @@
         <b>用体重检查一下蛋白质：</b>按比例算出的蛋白质克数会随热量变化。把它除以体重，如果超过每公斤约 2 g，多出的部分对保肌帮助不大，
         可以换成碳水。国际运动营养学会认为，大多数有运动习惯的人每天每公斤 1.4–2.0 g 已经足够。也可以直接用 <a href="/protein">蛋白质需求</a> 按体重计算。
       </p>
+    </div>{% if is_hant %}
+
+    <div class="tool-card">
+      <h2 class="h6">台湾《每日饮食指南》换算成三大营养素是多少？</h2>
+      <p class="text-muted">
+        国健署的饮食建议用的是六大类食物的“份数”，没有直接写比例。把 2,000 大卡那一栏，按《食物代换表》（2019 年版）每份的营养素加起来，就能和本工具对照：
+      </p>
+      <div class="table-responsive">
+        <table class="table table-sm table-bordered align-middle text-center">
+          <thead class="table-light"><tr><th>类别（2,000 大卡建议量）</th><th>每份：蛋白质 / 脂肪 / 碳水</th><th>小计（g）</th></tr></thead>
+          <tbody>
+            <tr><td>全谷杂粮 3 碗（12 份）</td><td>2 / 微量 / 15</td><td>24 / 0 / 180</td></tr>
+            <tr><td>豆鱼蛋肉 6 份（以中脂计）</td><td>7 / 5 / 微量</td><td>42 / 30 / 0</td></tr>
+            <tr><td>乳品 1.5 杯（全脂）</td><td>8 / 8 / 12</td><td>12 / 12 / 18</td></tr>
+            <tr><td>蔬菜 4 份</td><td>1 / 0 / 5</td><td>4 / 0 / 20</td></tr>
+            <tr><td>水果 3 份</td><td>0 / 0 / 15</td><td>0 / 0 / 45</td></tr>
+            <tr><td>油脂与坚果种子 6 份</td><td>0 / 5 / 0</td><td>0 / 30 / 0</td></tr>
+            <tr class="table-light"><td><b>合计</b></td><td></td><td><b>82 / 72 / 263</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="text-muted">
+        合计约 2,030 大卡，换成比例是<b>蛋白质约 16%、脂肪约 32%、碳水约 52%</b>；乳品改选低脂（每杯脂肪 4 g）时，脂肪约降到 30%、碳水约 53%。
+        和本工具相比，维持期 25% / 45% / 30% 的蛋白质明显较高（2,000 大卡时 125 g 对 82 g）、碳水较低，这是面向健身和体重管理的取向。
+      </p>
+      <p class="text-muted mb-0">
+        <b>怎么选：</b>不运动、只想吃得均衡的人，直接照《每日饮食指南》的份数吃，比例自然会落在台湾的建议范围里；
+        有在重量训练、正在减脂的人，再用本工具把蛋白质拉高到每公斤 1.6–1.8 g，多出来的蛋白质从饭量和油脂里换出来。
+        台湾外食常见的情况是饭和油偏多、乳品几乎没有，对照上表就知道该补哪一类。
+      </p>
     </div>
+{% endif %}
 
     <div class="tool-card">
       <h2 class="h6">宏量营养素比例一定要很精确吗？</h2>
@@ -201,7 +232,7 @@
       <ul class="text-muted mb-0">
         <li><a href="/protein">蛋白质需求</a>：先单独看蛋白质建议值</li>
         <li><a href="/sugar-intake">糖摄入计算器</a>：把糖放回整体碳水和热量结构里看</li>
-        <li><a href="/glycemic-load">GI/GL 估算器</a>：把碳水质量放回整体宏量营养结构里看</li>
+        <li><a href="/glycemic-load">GI/GL 估算器</a>：把碳水{% if is_hant %}品质{% else %}质量{% endif %}放回整体宏量营养结构里看</li>
         <li><a href="/maintenance-calories">维持体重热量计算器</a>：先确定总热量，再分配三大营养素</li>
         <li><a href="/water">每日饮水量</a>：补充看基础摄入</li>
         <li><a href="/calorie">每日热量需求 TDEE</a>：先估算总热量</li>
@@ -231,7 +262,13 @@
       <h3 class="h6 mt-3 mb-1">每天差个 10–20 g 要紧吗？</h3>
       <p class="text-muted">
         不要紧。看一周的平均值更有意义。蛋白质尽量每天吃够，碳水和脂肪之间可以互相调整，只要总热量大致不变即可。蛋白质经常不够的话，可以每餐加一份鸡蛋、豆腐、牛奶或瘦肉。
-      </p>
+      </p>{% if is_hant %}
+
+      <h3 class="h6 mt-3 mb-1">克数怎么换成台湾营养师说的“份”？</h3>
+      <p class="text-muted">
+        大致记法：碳水 15 g ≈ 1 份全谷杂粮或水果（1 碗饭 = 4 份）；蛋白质 7 g ≈ 1 份豆鱼蛋肉（1 颗蛋）；脂肪 5 g ≈ 1 份油脂（1 茶匙油）。
+        例如维持期 2,000 kcal 的碳水 225 g，约 15 份，等于饭 3 碗再加 3 份水果的碳水。
+      </p>{% endif %}
 
       <h3 class="h6 mt-3 mb-1">这个工具适合健身新手吗？</h3>
       <p class="text-muted">
@@ -240,7 +277,7 @@
 
       <hr class="my-4">
       <p class="small text-muted mb-0">
-        参考：{% if is_hant %}卫生福利部国民健康署《国人膳食营养素参考摄取量》第八版{% else %}中国营养学会《中国居民膳食营养素参考摄入量（2023 版）》{% endif %}；
+        参考：{% if is_hant %}卫生福利部国民健康署《国人膳食营养素参考摄取量》第八版；国民健康署《每日饮食指南》（2018 年版）；国民健康署《食物代换表》（2019 年版）{% else %}中国营养学会《中国居民膳食营养素参考摄入量（2023 版）》{% endif %}；
         Jäger R, et al. International Society of Sports Nutrition Position Stand: protein and exercise. J Int Soc Sports Nutr, 2017。
         本页面仅用于一般科普参考，不构成医疗建议。
       </p>

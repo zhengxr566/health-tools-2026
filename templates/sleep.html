@@ -219,7 +219,36 @@
         更实用的做法是：按结果连续试一周，固定起床时间。如果总在闹钟响时昏沉，就把闹钟前后挪 10–15 分钟再观察。
         饮酒、熬夜后补觉、倒班或跨时区时，周期规律会被打乱，结果参考价值更低。
       </p>
-    </div>
+    </div>{% if is_hant %}
+
+    <div class="tool-card">
+      <h2 class="h6">在台湾用睡眠周期排作息：光线、手摇饮与失眠</h2>
+      <p class="text-muted">
+        算出几点睡、几点起只是第一步，能不能真的在那个时间睡着、醒来，和白天的光线、咖啡因关系更大。放到台湾的生活里，有三件事值得注意：
+      </p>
+      <ul class="text-muted ps-3">
+        <li class="mb-2">
+          <b>冬天起床时天还没亮。</b>依中央气象署 2026 年台北市日出日没时刻表，6 月台北清晨约 5:04 日出，1 月要到 6:40 左右。
+          例如目标 6:30 起床、按 5 个周期 22:45 上床，夏天一起床就有阳光帮你清醒；冬天则要自己把室内灯全部打开，通勤时多走户外、坐靠窗位置，生物钟才不会越拖越晚。
+        </li>
+        <li class="mb-2">
+          <b>下午的手摇饮会把入睡时间往后推。</b>台湾连锁饮料店、便利商店和速食店的现场调制饮料要用颜色标示咖啡因：
+          红色每杯 201 毫克以上、黄色 101–200 毫克、绿色 100 毫克以下。想按工具算出的时间入睡，下午尽量选绿标或无咖啡因饮品，一般建议睡前 6 小时以上不再喝。
+        </li>
+        <li class="mb-0">
+          <b>午休别睡太久。</b>食药署的好眠建议提到午睡不超过 30 分钟；中午一睡就是一两个小时，晚上往往更难在预定时间睡着。
+          想算午睡几点起，可以用 <a href="/nap-time">午睡时间计算器</a>。
+        </li>
+      </ul>
+      <p class="text-muted">
+        还要提醒：睡眠周期表只适合“躺下就睡得着”的人。卫福部食品药物管理署引用台湾睡眠医学学会 2019 年的调查，全台慢性失眠症盛行率约 10.7%，
+        大约每 10 人就有 1 人。如果你常常躺超过 30 分钟才睡着、半夜醒来就睡不回去，按表格提早上床只会躺更久，问题不在周期没算准。
+      </p>
+      <p class="text-muted mb-0">
+        这种情况持续数周以上、白天也受影响，可以先看家庭医学科或身心科（精神科）；若伴随大声打鼾、睡觉时呼吸暂停，
+        可以到设有睡眠中心的医院评估。安眠药请依医师处方和药袋指示使用，不要自行加量或和酒一起服用。
+      </p>
+    </div>{% endif %}
 
     <div class="tool-card">
       <h2 class="h6">常见问题</h2>
@@ -254,7 +283,10 @@
       <ul class="small text-muted ps-3">
         <li class="mb-1">Carskadon MA, Dement WC. Normal human sleep: an overview. In: Principles and Practice of Sleep Medicine.</li>
         <li class="mb-1">Watson NF, et al. Recommended Amount of Sleep for a Healthy Adult (AASM/SRS). Sleep, 2015.</li>
-        <li class="mb-0">Hirshkowitz M, et al. National Sleep Foundation's sleep time duration recommendations. Sleep Health, 2015.</li>
+        <li class="mb-0">Hirshkowitz M, et al. National Sleep Foundation's sleep time duration recommendations. Sleep Health, 2015.</li>{% if is_hant %}
+        <li class="mb-1">交通部中央气象署：2026 年台北市日出日没时刻表。</li>
+        <li class="mb-1">卫生福利部食品药物管理署：药物食品安全周报第 990 期（2024；现场调制饮料咖啡因红黄绿标示）。</li>
+        <li class="mb-0">卫生福利部食品药物管理署：“夜夜好眠”（引用台湾睡眠医学学会 2019 年调查，慢性失眠症盛行率 10.7%；午睡不超过 30 分钟等好眠建议）。</li>{% endif %}
       </ul>
 
       <hr class="my-4">

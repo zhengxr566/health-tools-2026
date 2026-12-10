@@ -158,7 +158,53 @@
         美国 AHA/ACC/TOS 2013 年肥胖管理指南给出的减重饮食参考是女性每天 1,200–1,500 kcal、男性 1,500–1,800 kcal；再往下吃，很难吃够蛋白质和各种营养素。
         TDEE 本来就低的人，更适合通过多走路、增加活动来扩大缺口。
       </p>
+    </div>{% if is_hant %}
+
+    <div class="tool-card">
+      <h2 class="h6">台湾国健署的减重建议，和这个工具怎么对照</h2>
+      <p class="text-muted">
+        依 2017–2020 年“国民营养健康状况变迁调查”，台湾 18 岁以上男性约 30.3% 过重（BMI 24 至未满 27）、28.1% 肥胖（BMI ≥ 27），
+        女性分别约 23.0% 和 19.6%。卫生福利部国民健康署对想减重的成人，给的原则和本工具的设定几乎一致：
+      </p>
+      <div class="table-responsive">
+        <table class="table table-sm table-bordered align-middle mb-2">
+          <thead class="table-light"><tr><th>国健署的建议</th><th>本工具对应的地方</th></tr></thead>
+          <tbody>
+            <tr><td>每天少 500 大卡，可以“少吃 300 + 多动 200”，约每周减 0.5 公斤</td><td>“较快减脂”−500 kcal；只想少吃 300 就选“温和减脂”，再用步数补上 200</td></tr>
+            <tr><td>每天热量不要低于 1,200 大卡</td><td>结果最低显示 1,200 kcal</td></tr>
+            <tr><td>单靠生活型态调整，一年约减体重的 3–5%</td><td>“每周预计变化”是理想值，几个月后会变慢，要用新体重重算</td></tr>
+            <tr><td>成人每周至少 150 分钟中等强度身体活动</td><td>活动量提高后，回到 <a href="/calorie">TDEE 计算器</a> 换一档活动水平</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="text-muted mb-0">
+        以 80 公斤的人为例，一年减 3–5% 是 2.4–4 公斤，比“每周 0.5 公斤 × 52 周”少得多，但这才是多数人能维持下来的速度。
+        BMI 已达 27，或腰围男性 ≥ 90 cm、女性 ≥ 80 cm（国健署的腹部肥胖切点），又合并高血压、血糖或血脂异常时，
+        可以到医院的家庭医学科、新陈代谢科门诊或营养门诊，请医师和营养师一起订减重计划。
+      </p>
     </div>
+
+    <div class="tool-card">
+      <h2 class="h6">台湾外食族：300–500 大卡的缺口从哪里来</h2>
+      <p class="text-muted">按国健署《食物代换表》，全谷杂粮类 1 份约 70 大卡（白饭 1/4 碗）、油脂 1 份约 45 大卡（1 茶匙油）。几个常见的调整：</p>
+      <div class="table-responsive">
+        <table class="table table-sm table-bordered align-middle">
+          <thead class="table-light"><tr><th>调整</th><th class="text-center">约少多少</th></tr></thead>
+          <tbody>
+            <tr><td>便当、自助餐的白饭从 1 碗改成半碗</td><td class="text-center">140 大卡</td></tr>
+            <tr><td>700 ml 全糖珍珠奶茶改成无糖茶（国健署：添加糖超过 60 g）</td><td class="text-center">光是糖就约 240 大卡</td></tr>
+            <tr><td>烫青菜不淋肉燥、炒青菜请店家少油，少 1–2 茶匙油</td><td class="text-center">45–90 大卡</td></tr>
+            <tr><td>炸排骨、炸鸡腿便当改成卤或烤的主菜，并去皮</td><td class="text-center">通常是一餐里最大的一项</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="text-muted mb-0">
+        “饭减半 + 手摇饮改无糖”两项加起来约 380 大卡，已经接近本工具的“温和减脂”到“较快减脂”。
+        另外要注意单位：台湾 1 斤是 600 g。“一周瘦 1 斤”等于每周 0.6 公斤，按 7,700 大卡/公斤换算，每天要少约 660 大卡，
+        比国健署建议的 500 大卡更积极，TDEE 不高的人很难长期做到。完整做法见 <a href="/guide/calorie-deficit-fat-loss">热量缺口怎么算</a>。
+      </p>
+    </div>
+{% endif %}
 
     <div class="tool-card">
       <h2 class="h6">预计速度为什么会越来越慢？</h2>
@@ -213,11 +259,17 @@
       <h3 class="h6 mt-3 mb-1">增肌时是不是吃越多越好？</h3>
       <p class="text-muted">
         不是。热量过高不一定让肌肉长得更快，反而可能只是增加脂肪。温和盈余通常更适合大多数人。
-      </p>
+      </p>{% if is_hant %}
+
+      <h3 class="h6 mt-3 mb-1">台湾的食物热量去哪里查？</h3>
+      <p class="text-muted">
+        包装食品看营养标示上的热量，并留意“每一份量”和“本包装含几份”；小吃、自助餐菜色可以查卫生福利部食品药物管理署的“食品营养成分资料库”，
+        或用国健署《食物代换表》按份数估算，例如白饭 1 碗约 4 份全谷杂粮、约 280 大卡。
+      </p>{% endif %}
 
       <hr class="my-4">
       <p class="small text-muted mb-0">
-        参考：Jensen MD, et al. 2013 AHA/ACC/TOS Guideline for the Management of Overweight and Obesity in Adults. Circulation, 2014；
+        参考：{% if is_hant %}卫生福利部国民健康署：成人肥胖定义、健康体重管理与减重建议；国民健康署“国民营养健康状况变迁调查”2017–2020 年成果报告；国民健康署《食物代换表》（2019 年版）；{% endif %}Jensen MD, et al. 2013 AHA/ACC/TOS Guideline for the Management of Overweight and Obesity in Adults. Circulation, 2014；
         Hall KD, et al. Quantification of the effect of energy imbalance on bodyweight. Lancet, 2011。
         免责声明：本页面与计算结果仅供参考，不构成医疗建议。
       </p>

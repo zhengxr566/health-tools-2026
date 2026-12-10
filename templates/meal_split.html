@@ -179,7 +179,47 @@
       <p class="text-muted mb-0">
         {% if is_hant %}一般建议早餐不要省略，三餐的能量都不宜过度集中在晚上。三餐规律，比较容易控制饥饿感，也能减少下午和夜间的零食。如果你习惯晚餐较重，可以把它当作阶段性安排，并尽量把晚餐时间提早。{% else %}《中国居民膳食指南》建议早餐提供的能量占全天的 25%–30%，午餐 30%–40%，晚餐 30%–35%。“均衡三餐”和“晚餐较轻”都在这个范围内；“晚餐较重”的晚餐占 45%，适合作为阶段性安排。{% endif %}
       </p>
+    </div>{% if is_hant %}
+
+    <div class="tool-card">
+      <h2 class="h6">台湾的每餐怎么配：国健署“我的餐盘”六口诀</h2>
+      <p class="text-muted">
+        国健署在 2018 年公布“我的餐盘”，把《每日饮食指南》落实到每一餐，并用六句口诀让人用拳头和手掌估份量：
+      </p>
+      <ol class="text-muted">
+        <li><b>每天早晚一杯奶：</b>早晚各约 240 ml 乳品，也可以换成无糖优酪乳、起司。</li>
+        <li><b>每餐水果拳头大：</b>一份水果约一个拳头大，一天至少两份。</li>
+        <li><b>菜比水果多一点：</b>蔬菜的量要比水果多，其中深色蔬菜至少 1/3。</li>
+        <li><b>饭跟蔬菜一样多：</b>全谷杂粮和蔬菜的体积差不多，且最好有一部分是未精制的。</li>
+        <li><b>豆鱼蛋肉一掌心：</b>每餐一个手掌心大小的豆鱼蛋肉。</li>
+        <li><b>坚果种子一茶匙：</b>每餐约一茶匙的坚果种子。</li>
+      </ol>
+      <p class="text-muted mb-0">
+        用本工具算出每餐的热量和蛋白质后，口诀就是“这一餐该放哪些东西”的检查表：只要每餐都有掌心大的豆鱼蛋肉，蛋白质就很难分配得太不平均。
+      </p>
     </div>
+
+    <div class="tool-card">
+      <h2 class="h6">台湾外食示范：1,800 大卡怎么分到三餐</h2>
+      <p class="text-muted">按“均衡三餐”（30% / 35% / 35%），早餐约 540、午餐和晚餐各约 630 大卡。下面用国健署《食物代换表》的份数估算一天的台湾常见吃法：</p>
+      <div class="table-responsive">
+        <table class="table table-sm table-bordered align-middle">
+          <thead class="table-light"><tr><th>餐次</th><th>吃什么</th><th class="text-center">热量（约）</th><th class="text-center">蛋白质（约）</th></tr></thead>
+          <tbody>
+            <tr><td>早餐（便利商店）</td><td>鲜乳 1 杯、茶叶蛋 1 颗、全麦吐司 2 片、香蕉 1 小根、无调味坚果一小把</td><td class="text-center">470 大卡</td><td class="text-center">19 g</td></tr>
+            <tr><td>午餐（自助餐）</td><td>五谷饭 3/4 碗、卤鸡腿去皮约 70 g、卤豆干 1 份、两样青菜</td><td class="text-center">575 大卡</td><td class="text-center">29 g</td></tr>
+            <tr><td>晚餐（家常）</td><td>白饭 3/4 碗、煎鱼约 70 g、番茄炒蛋、烫青菜、饭后水果 1 份</td><td class="text-center">635 大卡</td><td class="text-center">29 g</td></tr>
+            <tr><td>睡前</td><td>鲜乳 1 杯（“早晚一杯奶”的晚上那杯）</td><td class="text-center">150 大卡</td><td class="text-center">8 g</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small text-muted">炒菜用油以午、晚餐各 2 茶匙估算；乳品以全脂计。实际热量依店家做法会有出入。</p>
+      <p class="text-muted mb-0">
+        合计约 1,830 大卡、蛋白质约 85 g，和工具结果很接近。最常见的落差在早餐：早餐店的蛋饼配奶茶，热量不一定少，蛋白质却通常只有一颗蛋左右，
+        奶茶多半还含糖。如果你的早餐常常这样，可以把奶茶换成无糖豆浆或鲜乳，或选“晚餐较轻”模式，把蛋白质挪到午餐。
+      </p>
+    </div>
+{% endif %}
 
     <div class="tool-card">
       <h2 class="h6">三餐一定要平均分吗？</h2>
@@ -253,7 +293,7 @@
 
       <hr class="my-4">
       <p class="small text-muted mb-0">
-        参考：{% if not is_hant %}中国营养学会《中国居民膳食指南（2022）》；{% endif %}Schoenfeld BJ, Aragon AA. How much protein can the body use in a single meal for muscle-building? Implications for daily protein distribution. J Int Soc Sports Nutr, 2018。
+        参考：{% if not is_hant %}中国营养学会《中国居民膳食指南（2022）》；{% endif %}{% if is_hant %}卫生福利部国民健康署《每日饮食指南》与“我的餐盘”（2018 年）；国民健康署《食物代换表》（2019 年版）；{% endif %}Schoenfeld BJ, Aragon AA. How much protein can the body use in a single meal for muscle-building? Implications for daily protein distribution. J Int Soc Sports Nutr, 2018。
         本页面仅用于一般科普参考，不构成医疗建议。
       </p>
     </div>

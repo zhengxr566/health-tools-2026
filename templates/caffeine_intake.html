@@ -259,7 +259,42 @@
         有心律失常、焦虑障碍、胃食管反流或正在服用某些药物（例如部分抗抑郁药、茶碱类药物）的人，耐受量可能更低，
         具体可以问医生或药师。
       </p>
-    </div>
+    </div>{% if is_hant %}
+
+    <div class="tool-card">
+      <h2 class="h6">在台湾：用 300 mg 和杯子上的颜色来看结果</h2>
+      <p class="text-muted">
+        本工具的分档以 EFSA 的 400 mg 为上限，但卫福部食品药物管理署建议成人每天咖啡因以 <b>300 mg 以下</b>为宜。
+        在台湾使用时，可以把结果这样重新解读：
+      </p>
+      <div class="table-responsive">
+        <table class="table table-sm table-bordered align-middle text-center">
+          <thead class="table-light"><tr><th>工具结果</th><th>工具提示</th><th>按食药署 300 mg 来看</th></tr></thead>
+          <tbody>
+            <tr><td>0–200 mg</td><td>较低 / 常见范围</td><td>在建议量内</td></tr>
+            <tr><td>201–300 mg</td><td>偏高但常见</td><td>仍在建议量内，但已接近</td></tr>
+            <tr><td>301–400 mg</td><td>偏高但常见</td><td><b>超过台湾的建议量</b>，建议减一杯</td></tr>
+            <tr><td>401 mg 以上</td><td>较高</td><td>超过台湾与 EFSA 两种建议</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="text-muted">
+        <b>买现调饮料时，直接看颜色。</b>自 2023 年 1 月 1 日起，连锁饮料店、连锁便利商店和连锁速食店的含咖啡因现调饮料，
+        必须用最高值或红、黄、绿颜色标示每杯总咖啡因：<b>红色 201 mg 以上、黄色 101–200 mg、绿色 100 mg 以下</b>。
+        食药署建议一天以“红标不超过 1 杯，或绿标不超过 3 杯”为宜。填工具时，标示有最高值就直接加进总量；只有颜色时，
+        可以保守地把红标当作约 200 mg 以上、黄标约 150 mg、绿标约 100 mg 来估。
+      </p>
+      <p class="text-muted">
+        <b>一个台湾上班族的例子：</b>早上便利商店大杯拿铁、午餐后 700 ml 大杯红茶、下午开会再一杯美式。假设店家分别标示黄标、绿标、黄标，
+        按 150、100、150 mg 估算，合计约 400 mg。工具会显示“偏高但常见”，但已经超过 300 mg 的建议量；
+        把下午那杯换成无咖啡因饮料或麦茶，就回到约 250 mg。手摇饮的茶类和奶茶也含咖啡因，这是很多人漏算的部分。
+      </p>
+      <p class="text-muted mb-0">
+        <b>瓶装、罐装饮料：</b>每 100 ml 含咖啡因 20 mg 以上要标示实际毫克数，低于 20 mg 可写“20mg/100mL 以下”。
+        记得乘以整瓶容量：一瓶 600 ml 标示“20mg/100mL 以下”的茶，整瓶最多可能接近 120 mg。
+        学生族群要更小心，EFSA 对儿童和青少年的参考是每天约每公斤体重 3 mg，40 kg 约 120 mg，一杯黄标饮料就可能超过。
+      </p>
+    </div>{% endif %}
 
     <div class="tool-card">
       <h2 class="h6">常见问题</h2>
@@ -294,14 +329,22 @@
       <p class="text-muted">
         常见的是心跳加快、手抖、紧张焦虑、胃部不适和入睡困难。出现这些情况时，先把当天剩下的咖啡因停掉，多喝水；
         如果出现胸痛、明显心律不齐或意识异常，应及时就医。高浓度咖啡因粉末和片剂很容易过量，不建议自行使用。
-      </p>
+      </p>{% if is_hant %}
+
+      <h3 class="h6 mt-3 mb-1">哪些人食药署建议少喝或避免？</h3>
+      <p class="text-muted">
+        食药署提醒，心血管疾病、心律不整、肠胃病、长期失眠的患者，以及孕妇和孩童，最好避免或减少含咖啡因的饮品。
+        孕期和哺乳期的安全量请与妇产科医师讨论；正在服药的人，可以把常喝的饮料告诉药师，请药师确认有没有交互作用。
+      </p>{% endif %}
 
       <hr class="my-4">
       <h2 class="h6">参考资料</h2>
       <ul class="small text-muted ps-3">
         <li class="mb-1">EFSA Panel on Dietetic Products, Nutrition and Allergies. Scientific Opinion on the safety of caffeine. EFSA Journal, 2015</li>
         {% if is_hant %}
-        <li class="mb-1">台湾卫生福利部食品药物管理署，咖啡因摄取相关说明</li>
+        <li class="mb-1">卫生福利部食品药物管理署，咖啡因摄取建议（成人每日 300 mg 以下）与现调饮料咖啡因红黄绿标示说明</li>
+        <li class="mb-1">卫生福利部“连锁饮料便利商店及速食业之现场调制饮料标示规定”，2022 年 6 月修正、2023 年 1 月 1 日施行</li>
+        <li class="mb-1">卫生福利部，市售包装含咖啡因饮料标示规定</li>
         {% endif %}
         <li class="mb-0">U.S. FDA. Spilling the Beans: How Much Caffeine is Too Much?</li>
       </ul>
@@ -320,7 +363,12 @@
 
       <p class="text-muted mb-0">
         很多人以为“我喝完还是能睡着”，但真正受影响的，不一定只是“能不能睡着”，还可能包括入睡速度、夜里是否更容易醒、以及第二天精神状态。
-      </p>
+      </p>{% if is_hant %}
+
+      <p class="text-muted mt-3 mb-0">
+        在台湾，睡不好的人并不少：卫福部网站引述台湾睡眠医学学会 2019 年的调查，全台慢性失眠症盛行率为 10.7%。
+        失眠的人先检查下午和晚上的咖啡、手摇茶饮，是成本最低的第一步；调整 2–4 周仍然睡不好，可以到身心科、精神科、神经内科或医院的睡眠中心就诊。
+      </p>{% endif %}
     </div>
 
     <div class="tool-card">
@@ -449,7 +497,8 @@
       <hr class="my-4">
       <h2 class="h6">参考资料（咖啡因与睡眠）</h2>
       <ul class="small text-muted ps-3">
-        <li class="mb-1">Drake C, Roehrs T, Shambroom J, Roth T. Caffeine effects on sleep taken 0, 3, or 6 hours before going to bed. J Clin Sleep Med, 2013</li>
+        <li class="mb-1">Drake C, Roehrs T, Shambroom J, Roth T. Caffeine effects on sleep taken 0, 3, or 6 hours before going to bed. J Clin Sleep Med, 2013</li>{% if is_hant %}
+        <li class="mb-1">卫生福利部网站引述台湾睡眠医学学会 2019 年全台失眠盛行率调查</li>{% endif %}
         <li class="mb-1">EFSA Panel on Dietetic Products, Nutrition and Allergies. Scientific Opinion on the safety of caffeine. EFSA Journal, 2015</li>
         <li class="mb-0">U.S. FDA. Spilling the Beans: How Much Caffeine is Too Much?</li>
       </ul>

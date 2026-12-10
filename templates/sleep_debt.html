@@ -232,7 +232,37 @@
             <li class="mb-0">规律睡眠通常比周末一次性猛补更稳妥。</li>
           </ul>
         </div>
-      </div>
+      </div>{% if is_hant %}
+
+      <div class="tool-card">
+        <h2 class="h6">轮班族的睡眠债：从换班间隔算起</h2>
+        <p class="text-muted">
+          在台湾，最容易欠下大笔睡眠债的是轮班工作者，例如医护、工厂、保全、客服和交通运输业。
+          台湾睡眠医学学会 2019 年对 600 名上班族的调查发现：轮班者的慢性失眠率为 <b>23.3%</b>，约是固定白班（10.7%）的 2 倍；
+          一周内就要换班的人更高达 35.4%；约 25.3% 的轮班者曾因睡眠问题发生交通事故或工作意外，固定白班者约 2.7%。
+        </p>
+        <p class="text-muted">
+          《劳动基准法》第 34 条规定，更换班次时至少要有<b>连续 11 小时</b>的休息时间；因工作特性经主管机关公告的行业，可以缩短，但不得少于连续 8 小时。
+          这 11 小时并不全是睡眠时间，可以这样估算：
+        </p>
+        <div class="table-responsive">
+          <table class="table table-sm table-bordered align-middle text-center">
+            <thead class="table-light">
+              <tr><th>换班间隔</th><th>扣掉通勤 1 小时、吃饭洗澡 1 小时、入睡 30 分钟</th><th>以目标 7.5 小时、连续 5 天计的睡眠债</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>11 小时</td><td>最多约 8.5 小时可睡</td><td>能睡满就不欠，但只要拖延 1 小时就会开始累积</td></tr>
+              <tr><td>8 小时</td><td>最多约 5.5 小时可睡</td><td>每天缺 2 小时，5 天约 10 小时，工具显示“明显睡眠不足”</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="small text-muted">表中扣除的时间为举例，由本站计算，请按自己的通勤和生活情况调整后再输入工具。</p>
+        <p class="text-muted mb-0">
+          轮班族还债的方式也和一般上班族不同：下大夜班后先在遮光、安静的房间睡主要的一觉，不要硬撑到晚上；
+          上夜班前可以先小睡一段；下班后开车或骑车前若很困，先在安全的地方小睡再上路。
+          如果排班长期让你每天都缺 2 小时以上，补觉表已经还不完，比较实际的做法是和主管讨论固定班别或减少换班频率，并到家庭医学科或职业医学科咨询。
+        </p>
+      </div>{% endif %}
 
       <div class="tool-card">
         <h2 class="h6">常见问题</h2>
@@ -269,7 +299,9 @@
           <li class="mb-1">Van Dongen HPA, Maislin G, Mullington JM, Dinges DF. The cumulative cost of additional wakefulness. Sleep, 2003.</li>
           <li class="mb-1">Banks S, Van Dongen HPA, Maislin G, Dinges DF. Neurobehavioral dynamics following chronic sleep restriction: dose-response effects of one night for recovery. Sleep, 2010.</li>
           <li class="mb-1">Depner CM, et al. Ad libitum weekend recovery sleep fails to prevent metabolic dysregulation during a repeating pattern of insufficient sleep and weekend recovery sleep. Current Biology, 2019.</li>
-          <li class="mb-0">Watson NF, et al. Recommended Amount of Sleep for a Healthy Adult (AASM/SRS). Sleep, 2015.</li>
+          <li class="mb-0">Watson NF, et al. Recommended Amount of Sleep for a Healthy Adult (AASM/SRS). Sleep, 2015.</li>{% if is_hant %}
+          <li class="mb-1">台湾睡眠医学学会：轮班工作者慢性失眠盛行率及睡眠问题大调查（2019）。</li>
+          <li class="mb-0">《劳动基准法》第 34 条（更换班次至少连续 11 小时休息，经公告者不少于 8 小时），2024 年 7 月 31 日修正。</li>{% endif %}
         </ul>
 
         <hr class="my-4">

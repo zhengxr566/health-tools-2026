@@ -187,8 +187,24 @@
       <h2 class="h6">和官方建议对照</h2>
       {% if is_hant %}
       <p class="text-muted">
-        台湾国民健康署建议成年人每天摄取膳食纤维 25–35 g，《每日饮食指南》也建议全谷杂粮类至少三分之一来自未精制的全谷杂粮。
-        本工具的结果大多落在这个区间内。
+        台湾国健署《国人膳食营养素参考摄取量》第八版同样采用“每 1,000 大卡约 14 g”订膳食纤维的足够摄取量（AI），所以建议量随年龄、性别和活动量而变：
+      </p>
+      <div class="table-responsive">
+        <table class="table table-sm table-bordered align-middle text-center">
+          <thead class="table-light"><tr><th>年龄</th><th>活动量低</th><th>稍低</th><th>适度</th><th>高</th></tr></thead>
+          <tbody>
+            <tr><td>19–30 岁男性</td><td>26 g</td><td>30 g</td><td>34 g</td><td>38 g</td></tr>
+            <tr><td>19–30 岁女性</td><td>20 g</td><td>23 g</td><td>27 g</td><td>29 g</td></tr>
+            <tr><td>31–50 岁男性</td><td>25 g</td><td>29 g</td><td>34 g</td><td>37 g</td></tr>
+            <tr><td>31–50 岁女性</td><td>20 g</td><td>23 g</td><td>27 g</td><td>29 g</td></tr>
+            <tr><td>51–70 岁男性</td><td>24 g</td><td>27 g</td><td>32 g</td><td>35 g</td></tr>
+            <tr><td>51–70 岁女性</td><td>20 g</td><td>22 g</td><td>25 g</td><td>28 g</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="text-muted">
+        和本工具对照：两者的系数相同，差别在本工具多设了下限（男 30 g、女 25 g）。所以活动量低的人，本工具的结果会比国健署表格高 3–6 g；
+        活动量适度以上时两者几乎一样。卫福部 2023 年的宣导则以每天 1,800 大卡为例，取 25 g 作为一般人的目标，可以当成最简单的记法。
       </p>
       {% else %}
       <p class="text-muted">
@@ -200,7 +216,35 @@
         <b>不适合直接套用的人：</b>儿童（下限按成人设定，偏高）、有炎症性肠病或肠道狭窄、近期做过肠道手术的人，
         以及需要限制钾或磷的肾病患者（豆类、全谷物含量较高）。这些情况请按医生或营养师的建议调整。
       </p>
+    </div>{% if is_hant %}
+
+    <div class="tool-card">
+      <h2 class="h6">台湾人的纤维缺口有多大？从换主食开始补</h2>
+      <p class="text-muted">
+        卫福部 2023 年 10 月引用 2017–2020 年“国民营养健康状况变迁调查”指出：<b>各年龄层的膳食纤维平均摄取量都没有达到建议量</b>，
+        其中青少年最不足，只有建议量的 33%–38%。成人也一样：国健署分析 2013–2016 年的调查，19–64 岁成人约 86% 蔬菜吃不够、86% 水果吃不够。
+      </p>
+      <p class="text-muted">
+        卫福部给的第一步很具体：<b>把三餐里的精制淀粉换成糙米、地瓜、南瓜等全谷和未精制杂粮，大约可以多吃到 7.9 g 纤维</b>，
+        约是一天建议量的 30%。以本工具女性 25 g 的结果为例，可以这样拆：
+      </p>
+      <div class="table-responsive">
+        <table class="table table-sm table-bordered align-middle">
+          <thead class="table-light"><tr><th>时段</th><th>调整</th><th class="text-center">纤维（约）</th></tr></thead>
+          <tbody>
+            <tr><td>早餐</td><td>白吐司换成全麦吐司 2 片，或改吃燕麦片 40 g</td><td class="text-center">4 g</td></tr>
+            <tr><td>午餐</td><td>便当白饭换成五谷饭或糙米饭，多夹两样青菜（约 200 g）</td><td class="text-center">5–7 g</td></tr>
+            <tr><td>点心</td><td>手摇饮换成一份水果，例如中型苹果 1 颗</td><td class="text-center">5 g</td></tr>
+            <tr><td>晚餐</td><td>半碗饭换成地瓜 200 g，再加一盘青花菜或地瓜叶</td><td class="text-center">9–11 g</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="text-muted mb-0">
+        合计约 23–27 g。台湾包装食品的营养标示里，膳食纤维属于“自愿标示”项目，有标的话会列在碳水化合物底下、糖的后面；
+        没标示的食品，可以查卫福部食品药物管理署的“食品营养成分资料库”。加量时每周多几克、同时多喝水，比一次吃很多舒服。
+      </p>
     </div>
+{% endif %}
 
     <div class="tool-card">
       <h2 class="h6">常见问题</h2>
@@ -237,7 +281,10 @@
         <li class="mb-1">Institute of Medicine. Dietary Reference Intakes for Energy, Carbohydrate, Fiber, Fat, Fatty Acids, Cholesterol, Protein, and Amino Acids. 2002/2005</li>
         <li class="mb-1">U.S. Department of Agriculture and U.S. Department of Health and Human Services. Dietary Guidelines for Americans, 2020–2025</li>
         {% if is_hant %}
-        <li class="mb-0">台湾卫生福利部国民健康署《每日饮食指南》</li>
+        <li class="mb-1">卫生福利部国民健康署《国人膳食营养素参考摄取量》第八版（膳食纤维）</li>
+        <li class="mb-1">卫生福利部：您今天膳食纤维吃够了吗？（2023 年 10 月，引用 2017–2020 年国民营养健康状况变迁调查）</li>
+        <li class="mb-1">卫生福利部食品药物管理署：包装食品营养标示应遵行事项</li>
+        <li class="mb-0">台湾卫生福利部国民健康署《每日饮食指南》（2018 年版）</li>
         {% else %}
         <li class="mb-0">中国营养学会《中国居民膳食指南（2022）》</li>
         {% endif %}

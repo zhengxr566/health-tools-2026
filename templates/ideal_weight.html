@@ -195,7 +195,44 @@
         <li class="mb-2"><b>老年人</b>：公式没有考虑年龄。老年人体重过低带来的风险同样需要重视，不建议为了接近公式结果而刻意减重。</li>
         <li class="mb-0"><b>孕期、未成年人和有慢性病的人</b>：不适用这些公式，应遵循医生或营养师的个体化建议。</li>
       </ul>
-    </div>
+    </div>{% if is_hant %}
+
+    <div class="tool-card">
+      <h2 class="h6">台湾常用的理想体重：BMI 22 × 身高²</h2>
+      <p class="text-muted">
+        上面四个公式来自欧美的药物剂量研究。在台湾，医院卫教更常见的做法是直接用 BMI 反推：
+        例如台北市立联合医院的糖尿病饮食卫教单张，就以 <b>理想体重 = 22 × 身高（m）²</b> 估算，再用它计算每日热量。
+        22 大约落在国健署健康体重范围（18.5 ≤ BMI &lt; 24）的中间。
+      </p>
+      <div class="table-responsive">
+        <table class="table table-sm table-bordered align-middle text-center mb-2">
+          <thead class="table-light">
+            <tr><th>身高</th><th>健康体重范围<br>（BMI 18.5 至未满 24）</th><th>BMI 22 理想体重</th><th>本工具平均值<br>（女 / 男）</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>155 cm</td><td>44.4 – 57.7 kg</td><td>52.9 kg</td><td>50.2 / 53.7 kg</td></tr>
+            <tr><td>160 cm</td><td>47.4 – 61.4 kg</td><td>56.3 kg</td><td>53.9 / 57.8 kg</td></tr>
+            <tr><td>165 cm</td><td>50.4 – 65.3 kg</td><td>59.9 kg</td><td>57.7 / 61.9 kg</td></tr>
+            <tr><td>170 cm</td><td>53.5 – 69.4 kg</td><td>63.6 kg</td><td>61.4 / 65.9 kg</td></tr>
+            <tr><td>175 cm</td><td>56.7 – 73.5 kg</td><td>67.4 kg</td><td>65.1 / 70.0 kg</td></tr>
+            <tr><td>180 cm</td><td>59.9 – 77.8 kg</td><td>71.3 kg</td><td>68.8 / 74.1 kg</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small text-muted">
+        健康体重上限是 BMI 24 对应的体重（不含）；“本工具平均值”是 Devine、Robinson、Miller、Hamwi 四个公式的平均。
+      </p>
+      <p class="text-muted">从表里可以看出几件事：</p>
+      <ul class="text-muted ps-3">
+        <li class="mb-2"><b>女性的公式平均值比 BMI 22 低约 2–3 kg</b>，男性则高约 1–3 kg。如果你是女性，公式结果已经偏向健康范围的中下段，不必再往下压。</li>
+        <li class="mb-2"><b>不同的“理想体重”都落在健康范围里</b>，差距只有几公斤。与其纠结哪个数字最准，不如确认自己是否在 18.5–24 之间、腰围是否低于男性 90 cm、女性 80 cm。</li>
+        <li class="mb-0"><b>国健署的参考身材本来就接近 BMI 22</b>：《国人膳食营养素参考摄取量》第八版以 19–30 岁男性 171 cm、64 kg（BMI 约 21.9），女性 159 cm、52 kg（BMI 约 20.6）作为参考体位。</li>
+      </ul>
+      <p class="text-muted mb-0">
+        如果你有糖尿病、肾脏病等需要饮食控制的疾病，营养师给的理想体重和热量会依病情调整，请以个别卫教为准。
+        想知道减到理想体重大约要多久，可以用 <a href="/goal-time">目标体重所需时间</a> 估算。
+      </p>
+    </div>{% endif %}
 
     <div class="tool-card">
       <h2 class="h6">相关工具推荐</h2>
@@ -241,14 +278,23 @@
       <p class="text-muted">
         不必一步到位。可以先以减少当前体重的 5%–10% 作为第一阶段目标，再用
         <a href="/goal-time">目标体重所需时间</a> 估算周期，达到后再评估是否继续。
-      </p>
+      </p>{% if is_hant %}
+
+      <h3 class="h6 mt-3 mb-1">台湾健检报告上的“标准体重”是怎么来的？</h3>
+      <p class="text-muted">
+        国健署正式使用的是 BMI 区间：18.5 至未满 24 为健康体重，24 起过重、27 起肥胖，并没有规定单一的“标准体重”数字。
+        报告或卫教单张上若列出一个标准体重，多半是用 BMI 22 × 身高² 推算的参考点；落在 18.5–24 的范围内就不必刻意追求那个数字。
+      </p>{% endif %}
 
       <h4 class="h6 mt-4 mb-1">参考资料</h4>
       <ul class="small text-muted ps-3">
         <li class="mb-1">Devine BJ. Gentamicin therapy. Drug Intelligence and Clinical Pharmacy, 1974.</li>
         <li class="mb-1">Robinson JD, et al. Determination of ideal body weight for drug dosage calculations. American Journal of Hospital Pharmacy, 1983.</li>
         <li class="mb-1">Miller DR, et al. American Journal of Hospital Pharmacy, 1983.</li>
-        <li class="mb-0">Hamwi GJ. Therapy: changing dietary concepts. In: Diabetes Mellitus: Diagnosis and Treatment, 1964.</li>
+        <li class="mb-0">Hamwi GJ. Therapy: changing dietary concepts. In: Diabetes Mellitus: Diagnosis and Treatment, 1964.</li>{% if is_hant %}
+        <li class="mb-1">卫生福利部国民健康署：成人肥胖定义（BMI 与腰围切点）。</li>
+        <li class="mb-1">卫生福利部国民健康署：《国人膳食营养素参考摄取量》第八版，参考身高体重。</li>
+        <li class="mb-0">台北市立联合医院：糖尿病饮食卫教单张（理想体重 = 22 × 身高²），2024 年。</li>{% endif %}
       </ul>
 
       <hr class="my-4">

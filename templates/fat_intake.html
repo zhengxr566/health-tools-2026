@@ -10,7 +10,7 @@
       <p class="text-muted mb-3">
         输入体重并选择目标，快速估算每天建议摄入多少脂肪，适合作为减脂、维持或增肌饮食安排的参考起点。
       </p>
-      <div class="alert alert-success small mb-3" role="note"><b>快速答案：</b>按每公斤体重 0.8–1.1 g 估算：体重 60 kg 的人，减脂期约 48 g、维持期约 60 g、增肌期约 66 g；一般建议脂肪占总热量的 20–30%，并少吃饱和脂肪和反式脂肪。</div>
+      <div class="alert alert-success small mb-3" role="note"><b>快速答案：</b>按每公斤体重 0.8–1.1 g 估算：体重 60 kg 的人，减脂期约 48 g、维持期约 60 g、增肌期约 66 g；一般建议脂肪占总热量的 20–30%，并少吃饱和脂肪和反式脂肪。{% if is_hant %}台湾国健署 DRIs 第八版也订为脂肪 20–30%、饱和脂肪低于 10%、反式脂肪低于 1%。{% endif %}</div>
 
       <form method="post" class="row g-3">
         <div class="col-12">
@@ -54,7 +54,8 @@
 
       <div class="bg-light rounded-3 p-3 mb-3">
         <div class="fw-semibold mb-1">简化参考系数</div>
-        <div class="small text-muted">{{ result.gpk }} g/kg 体重</div>
+        <div class="small text-muted">{{ result.gpk }} g/kg 体重</div>{% if is_hant %}
+        <div class="small text-muted mt-1">{{ result.grams }} g 脂肪约等于 {{ '%.0f'|format(result.grams / 5) }} 份“油脂”（1 份 = 1 茶匙油，约 5 g），但其中一半左右会来自豆鱼蛋肉、乳品和坚果，真正能用来炒菜的油比这少。</div>{% endif %}
       </div>
 
       <div class="bg-light rounded-3 p-3">
@@ -156,7 +157,40 @@
       <p class="text-muted mb-0">
         {% if is_hant %}炒菜用油、坚果、肉类和奶类里的脂肪都要算进全天总量。外食时油脂往往比家里多，记录饮食时容易漏算。{% else %}《中国居民膳食指南（2022）》建议成年人每天烹调油 25–30 g。炒菜用油、坚果、肉类和奶类里的脂肪都要算进全天总量，外食时油脂往往比家里多，记录饮食时容易漏算。{% endif %}
       </p>
+    </div>{% if is_hant %}
+
+    <div class="tool-card">
+      <h2 class="h6">台湾的算法：一天几茶匙油？看得见的油只占一半</h2>
+      <p class="text-muted">
+        国健署《每日饮食指南》不用克数，而是用“份”：油脂与坚果种子类 1 份含脂肪约 5 g、约 45 大卡，相当于 1 茶匙（5 ml）烹调油。
+        以示范用的每天 2,000 大卡为例，按《食物代换表》估算一天的脂肪从哪里来：
+      </p>
+      <div class="table-responsive">
+        <table class="table table-sm table-bordered align-middle text-center">
+          <thead class="table-light"><tr><th>来源</th><th>2,000 大卡的建议量</th><th>脂肪（约）</th></tr></thead>
+          <tbody>
+            <tr><td>烹调用油</td><td>5 茶匙</td><td>25 g</td></tr>
+            <tr><td>坚果种子</td><td>1 份（一小把）</td><td>5 g</td></tr>
+            <tr><td>豆鱼蛋肉类（以中脂计）</td><td>6 份</td><td>30 g</td></tr>
+            <tr><td>乳品类</td><td>1.5 杯</td><td>6 g（低脂）– 12 g（全脂）</td></tr>
+            <tr class="table-light"><td><b>合计</b></td><td></td><td><b>约 66–72 g（约占 30%）</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="text-muted">
+        也就是说，肉、蛋、乳品里“看不见的油”和炒菜的油差不多多，加起来已经碰到 30% 的上限。本工具算出 60 kg 维持期约 60 g，
+        如果主菜常选五花肉、炸排骨或香肠，光是豆鱼蛋肉类就可能超过 30 g，炒菜的油就得更省。
+      </p>
+      <p class="text-muted">
+        <b>实际情况：</b>国健署引用 2013–2016 年国民营养调查指出，19–64 岁成人约 39% 油脂吃超过建议量；外食的炒、炸、勾芡和酱汁，是最容易多吃油的地方。
+        自助餐夹菜时让汤汁滴干再放进餐盒、炸物去皮、烫青菜请店家不淋肉燥或油葱，都是不必改变菜色就能省下几茶匙油的方法。
+      </p>
+      <p class="text-muted mb-0">
+        <b>反式脂肪：</b>台湾自 2018 年 7 月 1 日起（以制造日期为准）禁止在食品中使用不完全氢化油（部分氢化油），人工反式脂肪的主要来源已经退场，
+        但起酥类糕点、炸物的饱和脂肪仍高。包装食品若列出“每日参考值百分比”，脂肪以 60 g、饱和脂肪以 18 g 为 100% 计算，可以用来快速判断一份点心占掉多少额度。
+      </p>
     </div>
+{% endif %}
 
     <div class="tool-card">
       <h2 class="h6">减脂期为什么也不能把脂肪压得太低？</h2>
@@ -223,7 +257,7 @@
 
       <h3 class="h6 mt-3 mb-1">坚果很健康，可以多吃吗？</h3>
       <p class="text-muted">
-        坚果的脂肪以不饱和脂肪为主，但热量高，一小把就有不少脂肪。可以把它当作全天脂肪的一部分来吃，而不是额外加上去。
+        坚果的脂肪以不饱和脂肪为主，但热量高，一小把就有不少脂肪。可以把它当作全天脂肪的一部分来吃，而不是额外加上去。{% if is_hant %}国健署“我的餐盘”的口诀是“坚果种子一茶匙”，《每日饮食指南》建议每天约 1 份，并算在油脂类里，用来取代一部分烹调油。{% endif %}
       </p>
 
       <h3 class="h6 mt-3 mb-1">这个工具适合健身和体重管理人群吗？</h3>
@@ -233,7 +267,7 @@
 
       <hr class="my-4">
       <p class="small text-muted mb-0">
-        参考：{% if is_hant %}卫生福利部国民健康署《国人膳食营养素参考摄取量》第八版{% else %}中国营养学会《中国居民膳食营养素参考摄入量（2023 版）》；中国营养学会《中国居民膳食指南（2022）》{% endif %}；
+        参考：{% if is_hant %}卫生福利部国民健康署《国人膳食营养素参考摄取量》第八版；国民健康署《每日饮食指南》（2018 年版）与《食物代换表》（2019 年版）；卫生福利部食品药物管理署：食品中不得使用不完全氢化油（2018 年 7 月 1 日起实施）{% else %}中国营养学会《中国居民膳食营养素参考摄入量（2023 版）》；中国营养学会《中国居民膳食指南（2022）》{% endif %}；
         World Health Organization. Saturated fatty acid and trans-fatty acid intake for adults and children: WHO guideline, 2023。
         本页面仅用于一般科普参考，不构成医疗建议。
       </p>

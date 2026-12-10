@@ -225,7 +225,36 @@
         <p class="text-muted mb-0">
           很多手机和手表也允许手动填写步幅，填入实测值后，它们显示的距离通常会更接近实际。
         </p>
-      </div>
+      </div>{% if is_hant %}
+
+      <div class="tool-card">
+        <h2 class="h6">在台湾：以国人参考身高来看，10000 步是几公里</h2>
+        <p class="text-muted">
+          国健署《国人膳食营养素参考摄取量》第八版为各年龄层订了“参考身高”。把这些身高代入本工具的步幅公式，
+          可以得到台湾成年人比较有代表性的换算结果：
+        </p>
+        <div class="table-responsive">
+          <table class="table table-sm table-bordered align-middle text-center">
+            <thead class="table-light"><tr><th>年龄</th><th>参考身高（男；女）</th><th>步幅（男；女）</th><th>10000 步（男；女）</th><th>1 公里约几步（男；女）</th></tr></thead>
+            <tbody>
+              <tr><td>19–30 岁</td><td>171；159 cm</td><td>71.0；65.7 cm</td><td>7.1；6.6 km</td><td>1,410；1,520 步</td></tr>
+              <tr><td>31–50 岁</td><td>170；157 cm</td><td>70.5；64.8 cm</td><td>7.1；6.5 km</td><td>1,420；1,540 步</td></tr>
+              <tr><td>51–70 岁</td><td>165；153 cm</td><td>68.5；63.2 cm</td><td>6.8；6.3 km</td><td>1,460；1,580 步</td></tr>
+              <tr><td>71 岁以上</td><td>163；150 cm</td><td>67.6；62.0 cm</td><td>6.8；6.2 km</td><td>1,480；1,610 步</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="text-muted">
+          所以在台湾，“一万步约 6–7 公里”是比较贴近的说法：年轻男性约 7 公里，年长女性约 6 公里出头。
+          长辈走路速度慢、步幅通常也比身高系数估的更小，实际距离可能还要再少一些，用学校操场一圈 400 米实测一次步幅会更准。
+        </p>
+        <p class="text-muted mb-0">
+          <b>规划步行路线时：</b>搭捷运或公车提早一站下车，多走的距离视站距而定，出门前用手机地图看一下步行距离，
+          再用本工具反推步数，就知道这一段大概贡献多少。夏天户外步行，国健署提醒尽量避开上午 10 点到下午 2 点的高温时段，改在清晨或傍晚，并随身带水；
+          梅雨季和台风天可以改走捷运地下街、百货商场或运动中心的室内跑道。更多台湾的步数场景可参考 <a href="/guide/10000-steps-km">一万步是多少公里</a>。
+        </p>
+        <p class="small text-muted mb-0 mt-2">台湾资料来源：卫生福利部国民健康署《国人膳食营养素参考摄取量》第八版（参考身高）；国民健康署预防热伤害卫教资料。</p>
+      </div>{% endif %}
 
       <div class="tool-card">
         <h2 class="h6">哪些情况下结果会偏差较大？</h2>

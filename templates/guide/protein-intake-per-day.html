@@ -1,5 +1,5 @@
 {% extends "article.html" %}
-{% block article_body %}
+{% block article_body %}{% if is_hant %}{% include "guide/_protein-intake-per-day-tw.html" %}{% else %}
 
 <h2 id="answer">先说结论</h2>
 <div class="callout">
@@ -138,4 +138,4 @@
   <li><b>需要咨询医生的情况：</b>有肾脏疾病、肝脏疾病、痛风等慢性病，未成年人，或有进食障碍经历的人，请在医生或注册营养师指导下确定蛋白质摄入量。</li>
 </ul>
 
-{% endblock %}
+{% endif %}{% endblock %}

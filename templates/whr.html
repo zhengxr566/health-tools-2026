@@ -195,7 +195,40 @@
         工具显示两位小数，但分级用的是未四舍五入的原始比值。所以结果正好在界值附近时（例如显示 0.90，实际是 0.898），
         提示可能落在下面一档，这是正常的。
       </p>
-    </div>
+    </div>{% if is_hant %}
+
+    <div class="tool-card">
+      <h2 class="h6">台湾不用腰臀比判定，而是看腰围和代谢症候群</h2>
+      <p class="text-muted">
+        WHO 的 0.90 / 0.85 是国际通用的腰臀比界值，但卫福部国民健康署并没有采用腰臀比。台湾判断腹部肥胖只看腰围：
+        男性 ≥ 90 cm、女性 ≥ 80 cm；腰围也是“代谢症候群”五项判定指标的第一项。下列五项中符合三项以上，即为代谢症候群：
+      </p>
+      <div class="table-responsive">
+        <table class="table table-sm table-bordered align-middle text-center mb-2">
+          <thead class="table-light"><tr><th>项目</th><th>异常的标准</th><th>在哪里量</th></tr></thead>
+          <tbody>
+            <tr><td>腰围</td><td>男性 ≥ 90 cm、女性 ≥ 80 cm</td><td>自己用皮尺</td></tr>
+            <tr><td>血压</td><td>收缩压 ≥ 130 或舒张压 ≥ 85 mmHg</td><td>家用血压计、药局、健检</td></tr>
+            <tr><td>空腹血糖</td><td>≥ 100 mg/dL</td><td>抽血</td></tr>
+            <tr><td>三酸甘油酯</td><td>≥ 150 mg/dL</td><td>抽血</td></tr>
+            <tr><td>高密度脂蛋白胆固醇</td><td>男性 &lt; 40、女性 &lt; 50 mg/dL</td><td>抽血</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small text-muted">
+        正在服药控制血压、血糖或血脂的人，判定方式请以医师说明为准。
+      </p>
+      <p class="text-muted">
+        回到上面的例子：腰围 80 cm、臀围 96 cm 的女性，腰臀比 0.83，本工具提示“需要注意”，还没到 WHO 界值；
+        但她的腰围已经达到台湾女性 80 cm 的切点，五项中先占了一项。所以在台湾，算完腰臀比后，
+        记得再单独看一次腰围本身。
+      </p>
+      <p class="text-muted mb-0">
+        剩下四项都要靠量血压和抽血。国健署提供 30–39 岁每 5 年 1 次、40–64 岁每 3 年 1 次、65 岁以上每年 1 次的免费成人预防保健服务，
+        包含血压、血糖和血脂检查，可以一次把五项都对齐。若有三项以上异常，可以先到家庭医学科或新陈代谢科就诊。
+        腰围的量法和腰围身高比见 <a href="/waist">腰围风险（WHtR）</a>。
+      </p>
+    </div>{% endif %}
 
     <div class="tool-card">
       <h2 class="h6">腰臀比的局限</h2>
@@ -240,7 +273,9 @@
 
       <h4 class="h6 mt-4 mb-1">参考资料</h4>
       <ul class="small text-muted ps-3">
-        <li class="mb-0">World Health Organization. Waist circumference and waist–hip ratio: report of a WHO expert consultation, Geneva, 8–11 December 2008.</li>
+        <li class="mb-0">World Health Organization. Waist circumference and waist–hip ratio: report of a WHO expert consultation, Geneva, 8–11 December 2008.</li>{% if is_hant %}
+        <li class="mb-1">卫生福利部国民健康署：代谢症候群判定标准（五项指标符合三项以上）。</li>
+        <li class="mb-0">卫生福利部国民健康署：成人预防保健服务（30–39 岁每 5 年 1 次、40–64 岁每 3 年 1 次、65 岁以上每年 1 次），2026 年新闻稿。</li>{% endif %}
       </ul>
 
       <hr class="my-4">

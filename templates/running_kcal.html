@@ -221,7 +221,44 @@
         <li class="mb-2">跑步机：没有风阻，同样速度下消耗可能略低于户外。</li>
         <li class="mb-0">个体差异：跑步经济性不同的两个人，同体重、同速度下的实际消耗也可能有明显差异。</li>
       </ul>
-    </div>
+    </div>{% if is_hant %}
+
+    <div class="tool-card">
+      <h2 class="h6">在台湾：跑步消耗换成一碗饭、一杯珍奶是多少？</h2>
+      <p class="text-muted">
+        把结果换成熟悉的食物，比只看大卡数字更有感。下面用国民健康署卫教资料里的热量，按本工具“常见配速”（MET 9.8）反推大约要跑多久：
+      </p>
+      <div class="table-responsive">
+        <table class="table table-sm table-bordered align-middle text-center">
+          <thead class="table-light">
+            <tr><th>食物（国健署数据）</th><th>约多少大卡</th><th>60 公斤要跑</th><th>70 公斤要跑</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>全谷杂粮类 1 份（例如 1/4 碗饭）</td><td>70</td><td>约 7 分钟</td><td>约 6 分钟</td></tr>
+            <tr><td>白饭 1 碗（约 4 份全谷杂粮）</td><td>280</td><td>约 29 分钟</td><td>约 24 分钟</td></tr>
+            <tr><td>珍珠奶茶 1 杯（700 毫升）</td><td>550</td><td>约 56 分钟</td><td>约 48 分钟</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small text-muted">
+        跑步时间 = 食物热量 ÷（9.8 × 体重 ÷ 60），由本站计算；这里用的是包含基础代谢的总消耗，若只算“额外”消耗，时间还要再多一成左右。
+        如果选“轻松跑”（MET 8.3），60 公斤的人要跑约 66 分钟才抵得掉一杯 700 毫升珍奶。
+      </p>
+      <p class="text-muted">
+        换句话说，一次 30 分钟的常见配速跑，大约抵一碗白饭；想靠跑步“抵消”一杯全糖手摇饮，需要接近一小时。
+        对减重来说，改喝无糖茶或换小杯，往往比多跑一小时更容易做到。
+      </p>
+      <p class="text-muted">
+        跑步本身是很有效率的运动。国健署引用世界卫生组织的建议：成人每周累积 150 分钟中度身体活动，或 75 分钟费力身体活动。
+        按 MET 分级，6 MET 以上属于费力活动，本工具三档跑步（8.3–11.0 MET）都在这个范围，所以每周跑 3 次、每次 25 分钟，
+        就已达到 75 分钟的建议下限。不过运动部《2025 年运动现况调查》显示，符合“每周 3 次、每次 30 分钟、会喘会流汗”的规律运动人口只有 35.6%，
+        多数人的问题不是跑得不够快，而是没有规律地动起来。
+      </p>
+      <p class="text-muted mb-0">
+        台湾夏季湿热，国健署提醒预防热伤害要避免在上午 10 点到下午 2 点或天气炎热时外出。夏天跑步可以改在清晨或傍晚，
+        或利用各地运动中心的跑步机；热天心率会偏高，配速放慢一些，总消耗按时间算其实差不多。
+      </p>
+    </div>{% endif %}
 
     <div class="tool-card">
       <h2 class="h6">常见问题</h2>
@@ -255,11 +292,21 @@
       <h3 class="h6 mt-3 mb-1">跑步时间应该填总时长还是只填跑的部分？</h3>
       <p class="text-muted">
         只填真正在跑的时间。热身走路、等红绿灯和拉伸的时间不要算进去，否则结果会偏高。
-      </p>
+      </p>{% if is_hant %}
+
+      <h3 class="h6 mt-3 mb-1">在河滨或操场跑一圈，大概消耗多少？</h3>
+      <p class="text-muted">
+        用“每公里约体重（kg）× 1 大卡”估算即可：60 公斤的人在 400 公尺操场跑 5 圈（2 公里）约 120 大卡，在河滨自行车道旁跑 5 公里约 300 大卡。
+        各地河滨步道的距离标示不一定精确，以手表或已知距离的路线为准。
+      </p>{% endif %}
 
       <h3 class="h6 mt-3 mb-1">参考资料</h3>
       <ul class="small text-muted ps-3">
-        <li class="mb-0">Ainsworth BE, et al. 2011 Compendium of Physical Activities: a second update of codes and MET values. Medicine &amp; Science in Sports &amp; Exercise, 2011.</li>
+        <li class="mb-0">Ainsworth BE, et al. 2011 Compendium of Physical Activities: a second update of codes and MET values. Medicine &amp; Science in Sports &amp; Exercise, 2011.</li>{% if is_hant %}
+        <li class="mb-1">卫生福利部国民健康署：食物代换表（全谷杂粮类每份约 70 大卡）。</li>
+        <li class="mb-1">卫生福利部国民健康署：“多喝白开水 消暑无负担”新闻稿（2013-08-02；700 毫升珍珠奶茶热量约 550 大卡）。</li>
+        <li class="mb-1">卫生福利部国民健康署：成人每周累积 150 分钟中度或 75 分钟费力身体活动（引用 WHO 建议）；预防热伤害宣导。</li>
+        <li class="mb-0">运动部：2025 年运动现况调查（规律运动人口 35.6%，“7333”定义）。</li>{% endif %}
       </ul>
 
       <hr class="my-4">

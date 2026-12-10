@@ -10,7 +10,7 @@
       <p class="text-muted mb-3">
         按体重与目标估算每日蛋白质建议（g/天，仅供参考），适合日常维持、减脂期与增肌期使用。
       </p>
-      <div class="alert alert-success small mb-3" role="note"><b>快速答案：</b>体重 60 kg 的人：日常约 72 g（1.2 g/kg）、减脂期约 96 g（1.6 g/kg）、增肌期约 108 g（1.8 g/kg）。膳食推荐量（成人约每公斤 1 g 左右）是避免缺乏的参考量，有运动习惯的人通常需要更多。</div>
+      <div class="alert alert-success small mb-3" role="note"><b>快速答案：</b>体重 60 kg 的人：日常约 72 g（1.2 g/kg）、减脂期约 96 g（1.6 g/kg）、增肌期约 108 g（1.8 g/kg）。{% if is_hant %}台湾国健署 DRIs 第八版的成人建议摄取量是男性 70 g、女性 60 g（约每公斤 1.1 g），有运动习惯的人通常需要更多。{% else %}膳食推荐量（成人约每公斤 1 g 左右）是避免缺乏的参考量，有运动习惯的人通常需要更多。{% endif %}</div>
 
       <form method="post" class="row g-3">
         <div class="col-12">
@@ -55,7 +55,11 @@
       <div class="small text-muted">
         这是按体重和目标做出的简化估算值，适合作为起点参考。
         后续可以结合训练量、饱腹感、恢复情况和总热量安排做微调。
-      </div>
+      </div>{% if is_hant %}
+      <div class="small text-muted mt-2">
+        换成台湾的“份”：豆鱼蛋肉类 1 份约 7 g 蛋白质（1 颗蛋、35 g 瘦肉或鱼、3 格传统豆腐），{{ grams }} g 约等于 <b>{{ '%.0f'|format(grams / 7) }} 份</b>。
+        实际上饭、鲜乳、蔬菜也提供一部分，所以豆鱼蛋肉不必全部吃满这个份数。
+      </div>{% endif %}
 
       <hr class="my-3">
 
@@ -115,7 +119,55 @@
           <li class="mb-0">最终都要结合总热量和生活方式一起看。</li>
         </ul>
       </div>
+    </div>{% if is_hant %}
+
+    <div class="tool-card">
+      <h2 class="h6">台湾的建议量：成人男性 70 g、女性 60 g</h2>
+      <p class="text-muted">
+        卫生福利部国民健康署《国人膳食营养素参考摄取量》第八版，把 19 岁以上的蛋白质建议摄取量（RDA）订为<b>男性 70 g、女性 60 g</b>，
+        比第七版（19–30 岁男性 60 g、女性 50 g）各提高了 10 g，而且 71 岁以上也不降低。它是按国人参考体重订的，和本工具“日常维持 1.2 g/kg”对照：
+      </p>
+      <div class="table-responsive">
+        <table class="table table-sm table-bordered align-middle text-center">
+          <thead class="table-light"><tr><th>年龄</th><th>参考体重（男 / 女）</th><th>国健署建议量</th><th>本工具“日常维持”</th></tr></thead>
+          <tbody>
+            <tr><td>19–30 岁</td><td>64 / 52 kg</td><td>70 / 60 g</td><td>77 / 62 g</td></tr>
+            <tr><td>51–70 岁</td><td>60 / 52 kg</td><td>70 / 60 g</td><td>72 / 62 g</td></tr>
+            <tr><td>71 岁以上</td><td>58 / 50 kg</td><td>70 / 60 g</td><td>70 / 60 g</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="text-muted mb-0">
+        可以看出两者很接近：台湾的建议量本身就约每公斤 1.1–1.2 g，比美国用来防止缺乏的 0.8 g/kg 高，长者换算后甚至更高，目的是减缓肌肉流失。
+        所以不运动的一般成人选“日常维持”即可；规律重量训练或减脂时再用 1.6–1.8 g/kg。<b>有慢性肾脏病或健检肾功能异常的人，不要自行提高蛋白质</b>，请先问肾脏科医师或营养师。
+      </p>
     </div>
+
+    <div class="tool-card">
+      <h2 class="h6">台湾人缺的不是肉，而是豆、奶和早餐那一份</h2>
+      <p class="text-muted">
+        国健署 2018 年公布《每日饮食指南》时引用 2013–2016 年国民营养调查：19–64 岁成人有 <b>53% 豆鱼蛋肉类吃超过</b>建议量，
+        乳品每天不到 1.5 杯的却高达 <b>99.8%</b>。也就是说，多数人蛋白质总量不缺，问题是来源偏向肉类、早餐太少、晚餐太多。
+        指南因此把这一类改名为“豆鱼蛋肉类”，建议优先顺序是 <b>豆类 → 鱼类 → 蛋类 → 肉类</b>。
+      </p>
+      <p class="text-muted mb-1">以 60 kg、减脂期的结果 96 g 为例，用国健署《食物代换表》的份数凑一天：</p>
+      <div class="table-responsive">
+        <table class="table table-sm table-bordered align-middle">
+          <thead class="table-light"><tr><th>来源</th><th class="text-center">份量</th><th class="text-center">蛋白质（约）</th></tr></thead>
+          <tbody>
+            <tr><td>豆鱼蛋肉类：早餐茶叶蛋、午餐卤豆干和鱼、晚餐鸡腿肉等</td><td class="text-center">8 份</td><td class="text-center">56 g</td></tr>
+            <tr><td>乳品类：鲜乳或无糖优酪乳，早晚各一杯</td><td class="text-center">2 杯</td><td class="text-center">16 g</td></tr>
+            <tr><td>全谷杂粮类：三餐的饭、地瓜、燕麦（1 碗饭 = 4 份，每份约 2 g）</td><td class="text-center">2.5 碗</td><td class="text-center">20 g</td></tr>
+            <tr><td>蔬菜类：每份约 1 g</td><td class="text-center">4 份</td><td class="text-center">4 g</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="text-muted mb-0">
+        合计约 96 g。最容易补的是早餐：早餐店的蛋饼配奶茶蛋白质很少，改成蛋饼加一杯无糖豆浆（约 7 g），或在便利商店买茶叶蛋加鲜乳，一餐就多了约 15 g。
+        素食者可以多用传统豆腐、豆干、毛豆和豆浆。更多份量换算见 <a href="/guide/protein-intake-per-day">一天要吃多少蛋白质</a>。
+      </p>
+    </div>
+{% endif %}
 
     <div class="tool-card">
       <h2 class="h6">如何更容易达到目标？</h2>
@@ -175,11 +227,16 @@
       <h3 class="h6 mt-3 mb-1">减脂时蛋白质不够会怎样？</h3>
       <p class="text-muted">
         对一些人来说，蛋白质不足可能让饱腹感更差，也更不利于在热量缺口下维持肌肉量和恢复状态。
-      </p>
+      </p>{% if is_hant %}
+
+      <h3 class="h6 mt-3 mb-1">长辈牙口不好，蛋白质怎么吃够？</h3>
+      <p class="text-muted">
+        国健署对 71 岁以上的建议量仍是男性 70 g、女性 60 g。可以多用蒸蛋、嫩豆腐、鱼肉、豆浆和鲜乳这类软的食物，三餐各放一份，比集中在晚餐吃大块肉容易做到。
+      </p>{% endif %}
 
       <hr class="my-4">
       <p class="small text-muted mb-0">
-        免责声明：本页面与计算结果仅供参考，不构成医疗建议。
+        {% if is_hant %}参考：卫生福利部国民健康署《国人膳食营养素参考摄取量》第八版（蛋白质）；国民健康署《每日饮食指南》（2018 年版）与 2013–2016 年国民营养健康状况变迁调查；国民健康署《食物代换表》（2019 年版）；Jäger R, et al. ISSN Position Stand: Protein and Exercise. J Int Soc Sports Nutr, 2017。<br>{% endif %}免责声明：本页面与计算结果仅供参考，不构成医疗建议。
       </p>
     </div>
   </div>

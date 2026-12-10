@@ -142,7 +142,38 @@
         反过来，西瓜常被列为高 GI 食物，但一份 120 g 的西瓜可利用碳水不到 10 g，即使按 GI 75 计算，GL 也不到 75 × 10 ÷ 100 = 7.5，属于低 GL。
         这就是只看 GI 容易误判的原因。
       </p>
+    </div>{% if is_hant %}
+
+    <div class="tool-card">
+      <h2 class="h6">在台湾怎么用：把“醣类份数”直接换成 GL</h2>
+      <p class="text-muted">
+        台湾的营养师和糖尿病卫教多用国健署《食物代换表》（2019 年版）的“份”：<b>全谷杂粮类或水果 1 份都含约 15 g 醣类</b>，
+        饭 1/4 碗（40 g）、地瓜约 55 g、玉米 2/3 根都是 1 份，所以一碗饭（约 160 g）约 4 份、60 g。只要知道份数，就可以把“份数 × 15”填进本工具的碳水栏：
+      </p>
+      <div class="table-responsive">
+        <table class="table table-sm table-bordered align-middle text-center">
+          <thead class="table-light"><tr><th>台湾常见份量</th><th>份数</th><th>碳水填</th><th>GI（国际表）</th><th>GL</th></tr></thead>
+          <tbody>
+            <tr><td>便当白饭 1 碗</td><td>4</td><td>60 g</td><td>73</td><td>约 44（高）</td></tr>
+            <tr><td>白饭减成半碗</td><td>2</td><td>30 g</td><td>73</td><td>约 22（高）</td></tr>
+            <tr><td>地瓜 1 小条（约 110 g）</td><td>2</td><td>30 g</td><td>63</td><td>约 19（中）</td></tr>
+            <tr><td>玉米 2/3 根</td><td>1</td><td>15 g</td><td>52</td><td>约 8（低）</td></tr>
+            <tr><td>香蕉 1 小根</td><td>1</td><td>15 g</td><td>51</td><td>约 8（低）</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small text-muted">代换表的份数是方便计算的近似值，已含少量纤维，纤维栏可以填 0；GI 取自国际 GI 值表，不是台湾品种实测。</p>
+      <p class="text-muted">
+        表里最明显的是：<b>决定 GL 的主要是饭量</b>。便当一整碗白饭的 GL 约是一根香蕉的 5 倍，把饭减到半碗，比把水果换成低 GI 的更有效。
+        手摇饮也是同样道理：国健署指出 700 ml 全糖珍珠奶茶的添加糖超过 60 g，以蔗糖 GI 约 65 估算，一杯的 GL 接近 40，和一碗白饭差不多，珍珠本身的醣类还没算进去。
+      </p>
+      <p class="text-muted mb-0">
+        依 2017–2020 年“国民营养健康状况变迁调查”，台湾 18 岁以上男性约 12.4%、女性约 9.7% 血糖过高（空腹血糖 ≥ 126 mg/dL 或服用降血糖药）。
+        健检发现空腹血糖偏高或糖化血色素异常时，可以挂新陈代谢科（内分泌科）或家庭医学科，并请医院营养师或糖尿病卫教师帮你订每餐的醣类份数，
+        再用本工具比较同样份数下哪种主食比较平稳。更多食物见 <a href="/guide/glycemic-index-food-list">GI 值对照表</a>。
+      </p>
     </div>
+{% endif %}
 
     <div class="tool-card">
       <h2 class="h6">GI 数据的局限</h2>
@@ -157,7 +188,7 @@
     <div class="tool-card">
       <h2 class="h6">什么时候这个工具最有用？</h2>
       <p class="text-muted">
-        如果你正在关注控糖、饮食质量、餐后波动，或者只是想更清楚地理解“碳水质量”，这个工具会很有帮助。
+        如果你正在关注控糖、饮食质量、餐后波动，或者只是想更清楚地理解“碳水{% if is_hant %}品质{% else %}质量{% endif %}”，这个工具会很有帮助。
         它特别适合和 <a href="/sugar-intake">糖摄入计算器</a>、<a href="/fiber">膳食纤维计算器</a>、
         <a href="/carbs">碳水化合物需求计算器</a> 一起看。
       </p>
@@ -175,7 +206,7 @@
       <ul class="text-muted mb-0">
         <li><a href="/sugar-intake">糖摄入计算器</a>：一起理解甜味来源和整体饮食质量</li>
         <li><a href="/fiber">膳食纤维计算器</a>：纤维通常会影响可利用碳水和饱腹感</li>
-        <li><a href="/carbs">碳水化合物需求计算器</a>：把食物质量放回总碳水目标里看</li>
+        <li><a href="/carbs">碳水化合物需求计算器</a>：把食物{% if is_hant %}品质{% else %}质量{% endif %}放回总碳水目标里看</li>
         <li><a href="/macro">宏量营养素计算器</a>：把 GL 放回整体饮食结构里理解</li>
         <li><a href="/meal-split">餐次分配计算器</a>：从整天饮食安排角度看碳水摄入</li>
         <li><a href="/guide/glycemic-index-food-list">GI 值对照表</a>：查常见食物的 GI 参考值</li>
@@ -203,7 +234,9 @@
 
       <h3 class="h6 mt-3 mb-1">总碳水和膳食纤维从哪里看？</h3>
       <p class="text-muted">
-        包装食品看营养成分表，按你实际吃的克数换算。如果表上没有单独列出膳食纤维，纤维一栏填 0，结果会略微偏高。
+        {% if is_hant %}台湾包装食品看营养标示：“碳水化合物”是总碳水（糖已包含在内），膳食纤维属于自愿标示，有标的话列在碳水化合物下方、糖的后面。
+        注意标示是“每一份量”还是“每 100 公克”，再按你实际吃的量换算；没有标纤维就填 0，结果会略微偏高。
+        小吃和生鲜食材可以查卫生福利部食品药物管理署的“食品营养成分资料库”。{% else %}包装食品看营养成分表，按你实际吃的克数换算。如果表上没有单独列出膳食纤维，纤维一栏填 0，结果会略微偏高。{% endif %}
       </p>
 
       <h3 class="h6 mt-3 mb-1">糖尿病患者可以用 GL 来安排饮食吗？</h3>
@@ -218,7 +251,7 @@
 
       <hr class="my-4">
       <p class="small text-muted mb-0">
-        参考：Atkinson FS, Foster-Powell K, Brand-Miller JC. International tables of glycemic index and glycemic load values: 2008. Diabetes Care, 2008；
+        参考：{% if is_hant %}卫生福利部国民健康署《食物代换表》（2019 年版）；国民健康署“国民营养健康状况变迁调查”2017–2020 年成果；卫生福利部食品药物管理署：包装食品营养标示应遵行事项；{% endif %}Atkinson FS, Foster-Powell K, Brand-Miller JC. International tables of glycemic index and glycemic load values: 2008. Diabetes Care, 2008；
         Atkinson FS, et al. International tables of glycemic index and glycemic load values 2021: a systematic review. Am J Clin Nutr, 2021；
         ISO 26642:2010 Food products — Determination of the glycaemic index (GI) and recommendation for food classification；
         Zeevi D, et al. Personalized nutrition by prediction of glycemic responses. Cell, 2015。
