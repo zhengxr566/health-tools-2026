@@ -47,6 +47,41 @@
   </div>
 </div>
 
+<div class="bg-white rounded-4 shadow-sm p-4 mb-4">
+  <h2 class="h5 mb-2">{% if is_hant %}常用数值速查（台湾成人标准）{% else %}常用数值速查（中国成人标准）{% endif %}</h2>
+  <p class="small text-muted">最常被问到的几个“正常范围”和“每天多少”。每一项都可以点进对应工具，按自己的身高、体重和年龄算出个人的数值。</p>
+  <div class="table-responsive">
+    <table class="table table-sm align-middle mb-2">
+      <thead class="table-light"><tr><th>项目</th><th>参考值</th><th>依据</th><th>工具</th></tr></thead>
+      <tbody>
+        {% if is_hant %}
+        <tr><td>BMI 正常范围</td><td>18.5 ≤ BMI &lt; 24（24–27 过重，≥ 27 肥胖）</td><td class="small text-muted">国民健康署</td><td><a href="/bmi">BMI</a></td></tr>
+        <tr><td>腰围</td><td>男 &lt; 90 cm，女 &lt; 80 cm</td><td class="small text-muted">国民健康署</td><td><a href="/waist">腰围身高比</a></td></tr>
+        <tr><td>蛋白质</td><td>男 70 g，女 60 g（19 岁以上）</td><td class="small text-muted">DRIs 第八版</td><td><a href="/protein">蛋白质</a></td></tr>
+        <tr><td>钠</td><td>≤ 2,300 mg（约盐 5.8 g）</td><td class="small text-muted">DRIs 第八版</td><td><a href="/salt">盐摄入</a></td></tr>
+        <tr><td>咖啡因</td><td>≤ 300 mg</td><td class="small text-muted">食品药物管理署</td><td><a href="/caffeine-intake">咖啡因</a></td></tr>
+        {% else %}
+        <tr><td>BMI 正常范围</td><td>18.5–23.9（24.0–27.9 超重，≥ 28 肥胖）</td><td class="small text-muted">WS/T 428—2013</td><td><a href="/bmi">BMI</a></td></tr>
+        <tr><td>腰围</td><td>男 &lt; 90 cm，女 &lt; 85 cm</td><td class="small text-muted">WS/T 428—2013</td><td><a href="/waist">腰围身高比</a></td></tr>
+        <tr><td>蛋白质</td><td>男 65 g，女 55 g</td><td class="small text-muted">膳食营养素参考摄入量（2023）</td><td><a href="/protein">蛋白质</a></td></tr>
+        <tr><td>食盐</td><td>&lt; 5 g</td><td class="small text-muted">中国居民膳食指南（2022）</td><td><a href="/salt">盐摄入</a></td></tr>
+        <tr><td>添加糖</td><td>&lt; 50 g，最好 &lt; 25 g</td><td class="small text-muted">中国居民膳食指南（2022）</td><td><a href="/sugar-intake">糖摄入</a></td></tr>
+        {% endif %}
+        <tr><td>运动</td><td>每周中等强度 150–300 分钟，力量训练 ≥ 2 天</td><td class="small text-muted">WHO 2020</td><td><a href="/step-goal">步数目标</a></td></tr>
+        <tr><td>睡眠</td><td>成年人 7–9 小时</td><td class="small text-muted">美国国家睡眠基金会</td><td><a href="/sleep">睡眠周期</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small text-muted mb-0">以上是一般健康成年人的参考值；孕期、儿童、老人和有慢性病的人请以医生的建议为准。</p>
+</div>
+
+<div class="bg-white rounded-4 shadow-sm p-4 mb-4">
+  <h2 class="h5 mb-3">这些工具是怎么做的</h2>
+  <p class="text-muted"><b>公式：</b>同一个指标往往有好几个公式。我们优先用验证研究多、误差范围清楚的那一个，例如基础代谢用 Mifflin-St Jeor 公式（多数人误差在 ±10% 左右），体脂率用只需要软尺的美国海军围度法，并在每个工具页写明公式、适用人群和局限。</p>
+  <p class="text-muted"><b>按地区判断：</b>同一个计算结果，在不同地区的标准下结论可能不同。比如 BMI 24.5，按中国标准是“超重”，按台湾标准是“过重”，按日本肥满学会的标准仍是“普通体重”（18.5–25）。所以简体中文版、繁体中文版和日语版分别采用中国、台湾和日本的官方标准，而不是一套数字翻译成三种语言。</p>
+  <p class="text-muted mb-0"><b>更新和纠错：</b>参考的指南或标准改版时，我们会修订对应的工具和文章，并在文章上标注更新日期。如果发现计算结果或说明有错误，欢迎通过<a href="/contact">联系页面</a>告诉我们；网站的运营方式和编辑方针见<a href="/about">关于本站</a>。</p>
+</div>
+
 {% if featured_tools %}
 <div class="bg-white rounded-4 shadow-sm p-4 mb-4">
   <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
@@ -78,6 +113,21 @@
     </div>
     {% endfor %}
   </div>
+</div>
+{% endif %}
+
+{% if recent_articles %}
+<div class="bg-white rounded-4 shadow-sm p-4 mb-4">
+  <h2 class="h5 mb-3">最近更新</h2>
+  <ul class="list-unstyled mb-0">
+    {% for a in recent_articles %}
+    <li class="{% if not loop.last %}mb-3 pb-3 border-bottom{% endif %}">
+      <a class="fw-semibold text-decoration-none" href="/guide/{{ a.slug }}">{{ a.h1 }}</a>
+      <span class="small text-muted ms-1">{{ a.updated }}</span>
+      <div class="small text-muted mt-1">{{ a.description }}</div>
+    </li>
+    {% endfor %}
+  </ul>
 </div>
 {% endif %}
 

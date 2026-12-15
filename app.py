@@ -3785,6 +3785,10 @@ def index():
                 "10000-steps-km", "running-pace-chart", "sleep-cycle-90-minutes",
             ) if s in ARTICLES_BY_SLUG
         ],
+        recent_articles=sorted(
+            (local_article(a) for a in ARTICLES),
+            key=lambda a: a.get("updated", ""), reverse=True,
+        )[:5],
         tools=TOOLS,
         page_kind="home",
     )

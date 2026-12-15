@@ -92,6 +92,33 @@
   </div>
 </div>
 
+{% set ref = (guide.reference_hant if is_hant and guide.reference_hant else guide.reference) %}
+{% if ref %}
+<div class="bg-white rounded-4 shadow-sm p-4 mb-4">
+  <h2 class="h5 mb-3">{{ ref.title }}</h2>
+  <div class="table-responsive">
+    <table class="table table-sm align-middle mb-2">
+      <thead class="table-light"><tr>{% for h in ref.head %}<th>{{ h }}</th>{% endfor %}</tr></thead>
+      <tbody>
+        {% for row in ref.rows %}
+        <tr><td style="min-width:7em">{{ row[0] }}</td><td>{{ row[1] }}</td><td class="small text-muted">{{ row[2] }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <p class="small text-muted mb-0">{{ ref.note }}</p>
+</div>
+{% endif %}
+
+{% if guide.example %}
+<div class="bg-white rounded-4 shadow-sm p-4 mb-4">
+  <h2 class="h5 mb-3">{{ guide.example.title }}</h2>
+  {% for p in (guide.example.paras_hant if is_hant and guide.example.paras_hant else guide.example.paras) %}
+  <p class="text-muted{% if loop.last %} mb-0{% endif %}">{{ p }}</p>
+  {% endfor %}
+</div>
+{% endif %}
+
 <div class="bg-white rounded-4 shadow-sm p-4 mb-4">
   <h2 class="h5 mb-3">使用前先了解</h2>
   <ul class="text-muted mb-0 ps-3">
