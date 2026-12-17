@@ -3860,7 +3860,10 @@ def about():
         "关于 CalmyHealth：独立运营的免费健身与生活方式计算器网站，说明编辑方针、各工具使用的公式与参考来源及免责声明。",
         "/about",
     )
-    return render_template("about.html", meta=meta)
+    return render_template(
+        "about.html", meta=meta,
+        tool_count=len(TOOLS), article_count=len(ARTICLES),
+    )
 
 
 @app.get("/privacy")
