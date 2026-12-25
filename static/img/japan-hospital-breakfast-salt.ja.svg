@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 372" width="760" height="372" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic','Meiryo',sans-serif" role="img">
+<title>朝食がごはんの日とパンの日、1日の食塩の差</title>
+<desc>朝食がごはんの日とパンの日、1日の食塩の差</desc>
+<rect width="760" height="372" fill="#ffffff"/>
+<text x="24" y="40" font-size="21" fill="#1f2937" text-anchor="start" font-weight="bold">朝食がごはんの日とパンの日、1日の食塩の差</text>
+<text x="24" y="64" font-size="12.5" fill="#6b7280" text-anchor="start" font-weight="normal">岩手県立南光病院の常食1800。昼食と夕食は同じ（1日の食塩相当量、g）</text>
+<rect x="96" y="80" width="14" height="12" rx="2" fill="#198754"/><text x="116" y="91" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">朝食ごはん</text>
+<rect x="216" y="80" width="14" height="12" rx="2" fill="#e8833a"/><text x="236" y="91" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">朝食パン</text>
+<line x1="96" y1="104" x2="96" y2="326" stroke="#e5e7eb"/>
+<text x="96" y="342" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="normal">0</text>
+<line x1="212" y1="104" x2="212" y2="326" stroke="#e5e7eb"/>
+<text x="212" y="342" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="normal">2</text>
+<line x1="328" y1="104" x2="328" y2="326" stroke="#e5e7eb"/>
+<text x="328" y="342" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="normal">4</text>
+<line x1="444" y1="104" x2="444" y2="326" stroke="#e5e7eb"/>
+<text x="444" y="342" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="normal">6</text>
+<line x1="560" y1="104" x2="560" y2="326" stroke="#e5e7eb"/>
+<text x="560" y="342" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="normal">8</text>
+<line x1="676" y1="104" x2="676" y2="326" stroke="#e5e7eb"/>
+<text x="676" y="342" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="normal">10</text>
+<text x="86" y="132" font-size="13" fill="#1f2937" text-anchor="end" font-weight="normal">8/21</text>
+<rect x="96" y="112" width="388.6" height="14" rx="3" fill="#198754"/>
+<text x="490.6" y="123" font-size="11.5" fill="#1f2937" text-anchor="start" font-weight="normal">6.7</text>
+<rect x="96" y="128" width="522.0" height="14" rx="3" fill="#e8833a"/>
+<text x="624.0" y="139" font-size="11.5" fill="#1f2937" text-anchor="start" font-weight="normal">9.0</text>
+<text x="86" y="175" font-size="13" fill="#1f2937" text-anchor="end" font-weight="normal">8/22</text>
+<rect x="96" y="155" width="377.0" height="14" rx="3" fill="#198754"/>
+<text x="479.0" y="166" font-size="11.5" fill="#1f2937" text-anchor="start" font-weight="normal">6.5</text>
+<rect x="96" y="171" width="493.0" height="14" rx="3" fill="#e8833a"/>
+<text x="595.0" y="182" font-size="11.5" fill="#1f2937" text-anchor="start" font-weight="normal">8.5</text>
+<text x="86" y="218" font-size="13" fill="#1f2937" text-anchor="end" font-weight="normal">8/23</text>
+<rect x="96" y="198" width="388.6" height="14" rx="3" fill="#198754"/>
+<text x="490.6" y="209" font-size="11.5" fill="#1f2937" text-anchor="start" font-weight="normal">6.7</text>
+<rect x="96" y="214" width="487.2" height="14" rx="3" fill="#e8833a"/>
+<text x="589.2" y="225" font-size="11.5" fill="#1f2937" text-anchor="start" font-weight="normal">8.4</text>
+<text x="86" y="261" font-size="13" fill="#1f2937" text-anchor="end" font-weight="normal">8/24</text>
+<rect x="96" y="241" width="353.8" height="14" rx="3" fill="#198754"/>
+<text x="455.8" y="252" font-size="11.5" fill="#1f2937" text-anchor="start" font-weight="normal">6.1</text>
+<rect x="96" y="257" width="493.0" height="14" rx="3" fill="#e8833a"/>
+<text x="595.0" y="268" font-size="11.5" fill="#1f2937" text-anchor="start" font-weight="normal">8.5</text>
+<text x="86" y="304" font-size="13" fill="#1f2937" text-anchor="end" font-weight="normal">8/25</text>
+<rect x="96" y="284" width="313.2" height="14" rx="3" fill="#198754"/>
+<text x="415.2" y="295" font-size="11.5" fill="#1f2937" text-anchor="start" font-weight="normal">5.4</text>
+<rect x="96" y="300" width="417.6" height="14" rx="3" fill="#e8833a"/>
+<text x="519.6" y="311" font-size="11.5" fill="#1f2937" text-anchor="start" font-weight="normal">7.2</text>
+<text x="744" y="358" text-anchor="end" font-size="12" fill="#9ca3af">calmyhealth.com</text>
+</svg>

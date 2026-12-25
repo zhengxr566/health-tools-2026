@@ -1,0 +1,211 @@
+{% extends "article.html" %}
+{% import "_macros.html" as ui with context %}
+{# 图由 scripts/build_japan_menus.py 生成；菜单数字照各机构公开的 PDF 转录 #}
+{% set salmon = "鲑鱼" if is_hant else "三文鱼" %}
+{% set yogurt = "优酪乳" if is_hant else "酸奶饮料" %}
+{% set cabbage = "高丽菜" if is_hant else "卷心菜" %}
+{% set broccoli = "青花菜" if is_hant else "西兰花" %}
+{% set kiwi = "奇异果" if is_hant else "猕猴桃" %}
+{% set sweetpotato = "地瓜" if is_hant else "红薯" %}
+{% set pasta = "义大利面" if is_hant else "意面" %}
+{% set mince = "绞肉" if is_hant else "肉末" %}
+{% block article_body %}
+
+<h2 id="answer">先说结论</h2>
+<div class="callout">
+  <ul>
+    <li><b>一顿学校午餐约 600 kcal：</b>磐城市和大阪市共 30 顿小学午餐，平均蛋白质 25～27 克、脂肪约 19 克，每顿都有一份牛奶。</li>
+    <li><b>一天的医院普通餐约 1,700～1,800 kcal：</b>蛋白质 72 克左右，三餐都是主食加两三道菜。</li>
+    <li><b>最难控制的是盐：</b>磐城市的 18 顿午餐里，只有 2 顿低于 2 克（日本 8～9 岁学生的每餐标准）。</li>
+    <li><b>早餐很关键：</b>同一家医院，午餐和晚餐完全相同，早餐从米饭套餐换成面包套餐，全天的盐平均多了约 2 克。</li>
+  </ul>
+</div>
+<p>
+  日本很多学校和公立医院会把菜单连同营养数值一起公开。本文读了其中四份：两份小学午餐表、两份医院菜单，
+  看看由营养师设计的一餐实际吃什么、营养怎么分配，以及哪些做法可以搬到自己家里。
+</p>
+
+<h2 id="school">学校午餐：标准和实际菜单</h2>
+<p>日本文部科学省规定了每顿学校午餐的营养标准，2021 年 4 月起的主要数值是：</p>
+<div class="table-responsive">
+  <table class="table table-sm table-bordered align-middle text-center">
+    <thead class="table-light"><tr><th>每餐</th><th>6～7 岁</th><th>8～9 岁</th><th>10～11 岁</th><th>12～14 岁</th></tr></thead>
+    <tbody>
+      <tr><td>热量</td><td>530 kcal</td><td>650 kcal</td><td>780 kcal</td><td>830 kcal</td></tr>
+      <tr><td>蛋白质</td><td colspan="4">占热量的 13～20%</td></tr>
+      <tr><td>脂肪</td><td colspan="4">占热量的 20～30%</td></tr>
+      <tr><td>食盐</td><td>不到 1.5 g</td><td>不到 2 g</td><td>不到 2 g</td><td>不到 2.5 g</td></tr>
+      <tr><td>钙</td><td>290 mg</td><td>350 mg</td><td>360 mg</td><td>450 mg</td></tr>
+      <tr><td>铁</td><td>2 mg</td><td>3 mg</td><td>3.5 mg</td><td>4.5 mg</td></tr>
+      <tr><td>膳食纤维</td><td>4 g 以上</td><td>4.5 g 以上</td><td>5 g 以上</td><td>7 g 以上</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>实际端上桌的是这样（菜名为本站翻译，每顿另有牛奶）：</p>
+<div class="table-responsive">
+  <table class="table table-sm table-bordered align-middle">
+    <thead class="table-light"><tr><th style="min-width:6em">日期</th><th style="min-width:15em">菜单</th><th>热量</th><th>蛋白质</th><th>脂肪</th><th>食盐</th></tr></thead>
+    <tbody>
+      <tr><td>磐城 5/7</td><td>米饭、味噌煮鲭鱼、煮{{ broccoli }}、猪肉蔬菜味噌汤</td><td>581</td><td>26.0</td><td>18.0</td><td>2.0</td></tr>
+      <tr><td>磐城 5/15</td><td>米饭、海苔炸鳕鱼、萝卜干拌菜、海蕴味噌汤、烤{{ sweetpotato }}泥</td><td>585</td><td>23.3</td><td>16.4</td><td>1.8</td></tr>
+      <tr><td>磐城 5/20</td><td>黄油面包卷、蒜香{{ broccoli }}、蛤蜊浓汤、{{ kiwi }}</td><td>629</td><td>27.6</td><td>23.6</td><td>2.2</td></tr>
+      <tr><td>磐城 5/25</td><td>米饭、炸鸡块、辣油拌豆芽、嫩{{ cabbage }}味噌汤</td><td>597</td><td>30.7</td><td>20.6</td><td>2.1</td></tr>
+      <tr><td>磐城 5/27</td><td>吐司配草莓酱、凉拌粉丝、培根煮土豆</td><td>585</td><td>26.3</td><td>16.5</td><td>2.8</td></tr>
+      <tr><td>大阪 7/2</td><td>米饭、猪肉煮蔬菜、羊栖菜黄豆、芝麻味噌烤鸡胸肉{{ cabbage }}</td><td>620</td><td>26.9</td><td>20.4</td><td>—</td></tr>
+      <tr><td>大阪 7/10</td><td>面包配蓝莓酱、炸鸡块、中式炖菜、微辣拌豆芽</td><td>711</td><td>30.8</td><td>31.8</td><td>—</td></tr>
+      <tr><td>大阪 7/15</td><td>米饭、酱油汁烤{{ salmon }}、味噌汤、鸡肉煮冬瓜</td><td>576</td><td>30.7</td><td>14.0</td><td>—</td></tr>
+    </tbody>
+  </table>
+</div>
+<p class="small text-muted">热量单位为 kcal，其余为克。大阪市的数值按中年级计算，没有公布食盐；磐城市的原表没有写明对应哪个年级。</p>
+<p>这 30 顿午餐看起来花样很多，骨架其实很固定：</p>
+<ul>
+  <li><b>米饭为主，面包穿插。</b>磐城 18 顿里 14 顿是米饭、3 顿面包、1 顿乌冬面；大阪 12 顿里 7 顿米饭、5 顿面包。</li>
+  <li><b>几乎每顿有汤。</b>磐城 18 顿里 14 顿另配一碗汤，汤里放的是豆腐、菌菇、根茎和叶菜，等于多了一道蔬菜。</li>
+  <li><b>蛋白质来源天天换。</b>鱼、猪肉、鸡肉、鸡蛋、豆腐和黄豆轮流出现。</li>
+  <li><b>每顿一份牛奶。</b>200 毫升牛奶约含 230 毫克钙，已经是 8～9 岁每餐标准（350 毫克）的六成多。</li>
+</ul>
+
+<h2 id="salt">最难达标的是盐</h2>
+{{ ui.figure("japan-school-lunch-salt") }}
+<p>
+  磐城市 18 顿午餐平均含盐 2.2 克。按 8～9 岁“不到 2 克”的标准，只有 2 顿达标。
+  盐最多的一顿（2.8 克）是吐司、凉拌粉丝和培根煮土豆，最少的一顿（1.8 克）是米饭、炸鳕鱼和海蕴味噌汤。
+  常被认为很咸的味噌汤反而不是主因：<b>配味噌汤的 6 顿平均 2.0 克，其余 12 顿平均 2.4 克</b>，偏高的是红烩饭、咖喱饭、乌冬面，以及吐司配培根煮土豆这几天。
+</p>
+<p>
+  值得学的是它的处理办法：凡是盐达到 2.4 克以上的 6 天，菜单上都印着一句“晚餐请少放盐”。
+  一顿吃咸了，就在同一天的另一顿补回来，这比要求每顿都完美更现实。
+</p>
+<p>
+  {% if is_hant %}成人也一样。国健署建议每天钠不超过 2,300 毫克，约等于 6 克盐；一顿 2.2 克就已经用掉三分之一以上。
+  {% else %}成人也一样。《中国居民膳食指南（2022）》建议每天盐不超过 5 克，一顿 2.2 克就已经用掉四成多。
+  {% endif %}可以用<a href="/salt">盐摄入计算器</a>估算自己一天吃了多少。
+</p>
+
+<h2 id="hospital">医院餐：一天三顿怎么安排</h2>
+<p>岩手县立南光病院公开了普通饮食（目标 1,800 kcal）的菜单，下面是其中两天，早餐为米饭套餐：</p>
+<div class="table-responsive">
+  <table class="table table-sm table-bordered align-middle">
+    <thead class="table-light"><tr><th></th><th style="min-width:14em">8 月 21 日</th><th style="min-width:14em">8 月 23 日</th></tr></thead>
+    <tbody>
+      <tr><td>早</td><td>米饭、味噌汤、虾仁烧卖、拌菜、海苔酱、牛奶</td><td>米饭、味噌汤、鸡肉煮蔬菜、拌芦笋、梅子酱、牛奶</td></tr>
+      <tr><td>午</td><td>米饭、披萨风味烤鸡、煮茄子、{{ pasta }}沙拉、{{ yogurt }}</td><td>什锦饭、塔塔酱烤鱼、炒昆布丝、烫青菜、水果</td></tr>
+      <tr><td>晚</td><td>米饭、味噌汤、炸鱼风味鱼块、{{ mince }}煮萝卜、韩式拌菜</td><td>米饭、味噌汤、松风烧（烤肉饼）、炒莲藕丝、山药泥</td></tr>
+      <tr><td>全天</td><td>1,730 kcal，蛋白质 76 g，脂肪 42.5 g，盐 6.7 g</td><td>1,712 kcal，蛋白质 73 g，脂肪 48 g，盐 6.7 g</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>
+  没有特别的“病号饭”，就是家常菜：每顿一份主食、一道主菜、一两道配菜，奶和水果分散在一天里。
+</p>
+
+<h3>病情不同，数字怎么变</h3>
+<p>山梨县立中央病院公开了各类饮食的每日标准，可以看出调整的方向：</p>
+<div class="table-responsive">
+  <table class="table table-sm table-bordered align-middle text-center">
+    <thead class="table-light"><tr><th>饮食种类</th><th>热量 kcal</th><th>蛋白质 g</th><th>脂肪 g</th><th>糖质 g</th><th>食盐 g</th></tr></thead>
+    <tbody>
+      <tr><td>普通饮食</td><td>1,800～2,000</td><td>75～85</td><td>45～65</td><td>240～320</td><td>&lt; 8</td></tr>
+      <tr><td>高血压饮食</td><td>1,700～1,800</td><td>70～75</td><td>40～50</td><td>220～260</td><td>&lt; 6</td></tr>
+      <tr><td>糖尿病饮食（碳水 60%）</td><td>1,600</td><td>65～75</td><td>35～40</td><td>230～250</td><td>&lt; 8</td></tr>
+      <tr><td>糖尿病饮食（碳水 50%）</td><td>1,600</td><td>75～85</td><td>50～55</td><td>195～215</td><td>&lt; 8</td></tr>
+      <tr><td>肾脏饮食 I 度</td><td>1,800</td><td>40～45</td><td>40～60</td><td>270～320</td><td>&lt; 6</td></tr>
+    </tbody>
+  </table>
+</div>
+<p class="small text-muted">糖质指碳水化合物减去膳食纤维。糖尿病饮食按热量分很多档，这里取 1,600 kcal 一档。</p>
+<p>
+  高血压饮食主要减盐；糖尿病饮食先定总热量，再决定碳水比例；肾脏饮食把蛋白质降到普通饮食的一半左右，热量却不降，由主食等来补足。
+  <b>这些是医院按病情开的饮食，尤其是低蛋白饮食，不要自己照着做，需要由医生和营养师决定。</b>
+</p>
+
+<h2 id="breakfast">早餐换成面包，全天多约 2 克盐</h2>
+{{ ui.figure("japan-hospital-breakfast-salt") }}
+<p>
+  南光病院的早餐可以选米饭套餐或面包套餐，午餐和晚餐完全一样，正好可以比较。
+  5 天平均下来，米饭套餐全天 1,726 kcal、盐 6.3 克；面包套餐 1,811 kcal、盐 8.3 克。5 天里每一天都是面包这边更咸，差 1.7～2.4 克。
+</p>
+<p>原因不只是面包，整套搭配都变了：</p>
+<ul>
+  <li><b>面包本身含盐，米饭没有。</b>日本地方政府的资料里，一片约 60 克的吐司含盐约 0.7 克，白米饭是 0 克。</li>
+  <li><b>配菜更咸。</b>面包套餐配的是香肠、肉丸和玉米浓汤或洋葱汤，米饭套餐多是煮菜、蒸鱼、纳豆或鸡蛋。</li>
+</ul>
+<p>
+  所以喜欢吃面包不必戒掉，把香肠、火腿换成鸡蛋，省掉浓汤，再加一份水果或生菜，盐就能少一截。
+  这只是一家医院 5 天的菜单，差多少会因面包和配菜而不同。
+</p>
+
+<h2 id="low-salt">一天 6 克盐也能吃得丰富</h2>
+<p>京都市立病院为需要限盐的患者整理了一周菜单，全天盐 4.6～5.9 克。其中两天是：</p>
+<div class="table-responsive">
+  <table class="table table-sm table-bordered align-middle">
+    <thead class="table-light"><tr><th></th><th style="min-width:14em">星期一（盐 5.1 g）</th><th style="min-width:14em">星期五（盐 4.6 g）</th></tr></thead>
+    <tbody>
+      <tr><td>早</td><td>番茄酱炒{{ pasta }}、牛奶、橘子</td><td>番茄炒蛋、牛奶、{{ kiwi }}</td></tr>
+      <tr><td>午</td><td>糖醋蟹肉蛋饼、什锦蔬菜、拍黄瓜</td><td>柚庵烤鱼、芝麻拌四季豆鸡肉、白菜煮油豆腐、桃子寒天冻</td></tr>
+      <tr><td>晚</td><td>寿喜烧风味牛肉豆腐、竹轮煮{{ sweetpotato }}、醋拌萝卜丝、橙子</td><td>散寿司、芝麻拌菠菜、橘子罐头、凉拌豆腐</td></tr>
+      <tr><td>热量</td><td>1,664 kcal</td><td>1,565 kcal</td></tr>
+    </tbody>
+  </table>
+</div>
+<p class="small text-muted">另外，每天早餐配无盐吐司 90 克，午餐和晚餐各配米饭 170 克（星期五晚餐是散寿司，不另配米饭）。</p>
+<p>仔细看这一周的菜单，省盐的办法很具体：</p>
+<ul>
+  <li><b>主食不放盐：</b>早餐配的是无盐面包，午晚餐基本是白米饭。</li>
+  <li><b>用酸味、香味代替咸味：</b>醋拌菜、柠檬汁、芝麻、生姜、柴鱼片和高汤反复出现。</li>
+  <li><b>调味料用秤或量勺：</b>食谱里的酱油、味噌都写明克数，多数菜每人份的酱油只有 1～4 克。</li>
+</ul>
+
+<h2 id="compare">四份菜单放在一起看</h2>
+<div class="table-responsive">
+  <table class="table table-sm table-bordered align-middle text-center">
+    <thead class="table-light"><tr><th>菜单</th><th>平均热量</th><th>蛋白质占热量</th><th>脂肪占热量</th><th>食盐</th></tr></thead>
+    <tbody>
+      <tr><td>磐城市小学午餐（18 顿）</td><td>596 kcal / 餐</td><td>17%</td><td>29%</td><td>2.2 g / 餐</td></tr>
+      <tr><td>大阪市小学午餐（12 顿）</td><td>604 kcal / 餐</td><td>18%</td><td>29%</td><td>未公布</td></tr>
+      <tr><td>南光病院，米饭早餐（5 天）</td><td>1,726 kcal / 天</td><td>17%</td><td>23%</td><td>6.3 g / 天</td></tr>
+      <tr><td>南光病院，面包早餐（5 天）</td><td>1,811 kcal / 天</td><td>16%</td><td>26%</td><td>8.3 g / 天</td></tr>
+      <tr><td>京都市立病院限盐菜单（7 天）</td><td>1,628 kcal / 天</td><td>未公布</td><td>未公布</td><td>5.5 g / 天</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>
+  不管是给孩子还是给病人，比例都差不多：<b>蛋白质占热量的六分之一左右，脂肪占四分之一上下，其余来自主食、蔬菜、水果和奶。</b>
+  占比由本站按蛋白质每克 4 kcal、脂肪每克 9 kcal 计算。
+</p>
+
+<h2 id="home">在家照着做：一顿饭的份量</h2>
+<p>
+  以大阪市 7 月 15 日的午餐为例，原表列出了每人份的食材。这一顿 576 kcal、蛋白质 30.7 克，份量按小学中年级计算：
+</p>
+<div class="table-responsive">
+  <table class="table table-sm table-bordered align-middle">
+    <thead class="table-light"><tr><th style="min-width:8em">菜</th><th>每人份食材</th></tr></thead>
+    <tbody>
+      <tr><td>酱油汁烤{{ salmon }}</td><td>{{ salmon }} 50 g，酱油 2 g，糖 1.5 g，油 0.5 g</td></tr>
+      <tr><td>味噌汤</td><td>洋葱 30 g、土豆 20 g、胡萝卜 10 g、金针菇 10 g、葱 5 g、油豆腐 5 g，味噌 14 g</td></tr>
+      <tr><td>鸡肉煮冬瓜</td><td>冬瓜 35 g、鸡肉 15 g，酱油 1.2 g，生姜少许</td></tr>
+      <tr><td>主食和奶</td><td>米饭、牛奶（食材栏没有列出克数）</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>三道菜加起来有 90 克蔬菜（不算土豆）、65 克鱼和肉，没有一样是难买的。成人照着做时可以这样调整：</p>
+<ol>
+  <li><b>先定骨架：</b>一份主食、一道鱼肉蛋豆、一道蔬菜、一碗多料的汤，奶或水果放在餐后或加餐。</li>
+  <li><b>蔬菜加倍：</b>{% if is_hant %}成人每天建议 3～5 份蔬菜（一份约 100 克），一顿最好有 100～200 克。{% else %}成人每天建议 300～500 克蔬菜，一顿最好有 150～200 克。{% endif %}</li>
+  <li><b>主食按需要增减：</b>先用<a href="/calorie">每日总消耗计算器</a>算出一天的热量，午餐大约占三分之一。</li>
+  <li><b>蛋白质分到三餐：</b>每顿 20～30 克比较容易做到，全天需要多少可以用<a href="/protein">蛋白质计算器</a>估算。</li>
+  <li><b>一周换着来：</b>鱼、鸡、猪、蛋、豆腐轮流做主菜，不必每顿都算营养。</li>
+</ol>
+<p>吃完一天后，可以用<a href="/nutrition-check">一日饮食营养分析</a>看看还缺哪些营养素。</p>
+
+<h2 id="limits">局限与注意事项</h2>
+<ul>
+  <li><b>样本很小：</b>只有两个城市各一个月以内的午餐，和两家医院 5～7 天的菜单，不能代表全日本。</li>
+  <li><b>是计划值，不是实测值：</b>数值由各机构按食谱计算，实际供应和吃剩的量会有出入。</li>
+  <li><b>口径不完全相同：</b>大阪市公布的是糖质；京都市立病院只公布热量和盐，其中两天的数值完全一样，原资料可能有误。</li>
+  <li><b>儿童的份量不能直接给成人用，</b>治疗饮食也不能自行套用。有高血压、糖尿病、肾病等情况，请先咨询医生或营养师。</li>
+</ul>
+
+{% endblock %}

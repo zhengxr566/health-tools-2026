@@ -950,8 +950,8 @@ for _key, _fig in TOOL_CHART_FIGURES.items():
     FIGURES[_key] = {k: v for k, v in _fig.items() if k != "page"}
     PAGE_FIGURES.setdefault(_fig["page"], []).append(_key)
 
-# 食材营养性价比、最低成本膳食文章的图（scripts/build_food_value.py、build_cheapest_diet.py 生成）
-for _name in ("food_value_figures.json", "cheapest_diet_figures.json"):
+# 食材营养性价比、最低成本膳食、日本学校和医院餐文章的图（scripts/build_food_value.py、build_cheapest_diet.py、build_japan_menus.py 生成）
+for _name in ("food_value_figures.json", "cheapest_diet_figures.json", "japan_menus_figures.json"):
     for _key, _fig in json.loads((Path(app.root_path) / "data" / _name).read_text(encoding="utf-8")).items():
         FIGURES[_key] = {k: v for k, v in _fig.items() if k != "page"}
         PAGE_FIGURES.setdefault(_fig["page"], []).append(_key)
