@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 490" width="760" height="490" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC','Noto Sans CJK SC',sans-serif" role="img">
+<title>便利店一份食物有多少盐</title>
+<desc>便利店一份食物有多少盐</desc>
+<rect width="760" height="490" fill="#ffffff"/>
+<text x="24" y="40" font-size="21" fill="#1f2937" text-anchor="start" font-weight="bold">便利店一份食物有多少盐</text>
+<text x="24" y="64" font-size="12.5" fill="#6b7280" text-anchor="start" font-weight="normal">LAWSON 253 件单人份商品（食盐，克）。圆点是中位数，横线是最低到最高</text>
+<line x1="190" y1="84" x2="190" y2="416" stroke="#e5e7eb"/>
+<text x="190" y="433" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="normal">0</text>
+<line x1="294" y1="84" x2="294" y2="416" stroke="#e5e7eb"/>
+<text x="294" y="433" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="normal">2</text>
+<line x1="398" y1="84" x2="398" y2="416" stroke="#e5e7eb"/>
+<text x="398" y="433" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="normal">4</text>
+<line x1="502" y1="84" x2="502" y2="416" stroke="#e5e7eb"/>
+<text x="502" y="433" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="normal">6</text>
+<line x1="606" y1="84" x2="606" y2="416" stroke="#e5e7eb"/>
+<text x="606" y="433" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="normal">8</text>
+<line x1="710" y1="84" x2="710" y2="416" stroke="#e5e7eb"/>
+<text x="710" y="433" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="normal">10</text>
+<text x="178" y="104" font-size="12.5" fill="#1f2937" text-anchor="end" font-weight="normal">面条、乌冬、荞麦面</text>
+<line x1="301.3" y1="100" x2="703.2" y2="100" stroke="#e8833a" stroke-width="5" stroke-linecap="round" opacity="0.3"/>
+<circle cx="530.1" cy="100" r="6" fill="#e8833a"/>
+<text x="713.2" y="104" font-size="12" fill="#1f2937" text-anchor="start" font-weight="normal">6.5</text>
+<text x="178" y="131" font-size="12.5" fill="#1f2937" text-anchor="end" font-weight="normal">意大利面</text>
+<line x1="314.3" y1="127" x2="565.4" y2="127" stroke="#e8833a" stroke-width="5" stroke-linecap="round" opacity="0.3"/>
+<circle cx="402.2" cy="127" r="6" fill="#e8833a"/>
+<text x="575.4" y="131" font-size="12" fill="#1f2937" text-anchor="start" font-weight="normal">4.1</text>
+<text x="178" y="158" font-size="12.5" fill="#1f2937" text-anchor="end" font-weight="normal">便当、盖饭</text>
+<line x1="279.4" y1="154" x2="579.0" y2="154" stroke="#e8833a" stroke-width="5" stroke-linecap="round" opacity="0.3"/>
+<circle cx="373.6" cy="154" r="6" fill="#e8833a"/>
+<text x="589.0" y="158" font-size="12" fill="#1f2937" text-anchor="start" font-weight="normal">3.5</text>
+<text x="178" y="185" font-size="12.5" fill="#1f2937" text-anchor="end" font-weight="normal">汤</text>
+<line x1="290.4" y1="181" x2="502.5" y2="181" stroke="#e8833a" stroke-width="5" stroke-linecap="round" opacity="0.3"/>
+<circle cx="351.2" cy="181" r="6" fill="#e8833a"/>
+<text x="512.5" y="185" font-size="12" fill="#1f2937" text-anchor="start" font-weight="normal">3.1</text>
+<text x="178" y="212" font-size="12.5" fill="#1f2937" text-anchor="end" font-weight="normal">焗饭、焗通心粉</text>
+<line x1="278.4" y1="208" x2="366.8" y2="208" stroke="#e8833a" stroke-width="5" stroke-linecap="round" opacity="0.3"/>
+<circle cx="340.8" cy="208" r="6" fill="#e8833a"/>
+<text x="376.8" y="212" font-size="12" fill="#1f2937" text-anchor="start" font-weight="normal">2.9</text>
+<text x="178" y="239" font-size="12.5" fill="#1f2937" text-anchor="end" font-weight="normal">三明治</text>
+<line x1="260.7" y1="235" x2="388.1" y2="235" stroke="#198754" stroke-width="5" stroke-linecap="round" opacity="0.3"/>
+<circle cx="290.6" cy="235" r="6" fill="#198754"/>
+<text x="398.1" y="239" font-size="12" fill="#1f2937" text-anchor="start" font-weight="normal">1.9</text>
+<text x="178" y="266" font-size="12.5" fill="#1f2937" text-anchor="end" font-weight="normal">咸面包</text>
+<line x1="236.8" y1="262" x2="361.6" y2="262" stroke="#198754" stroke-width="5" stroke-linecap="round" opacity="0.3"/>
+<circle cx="278.4" cy="262" r="6" fill="#198754"/>
+<text x="371.6" y="266" font-size="12" fill="#1f2937" text-anchor="start" font-weight="normal">1.7</text>
+<text x="178" y="293" font-size="12.5" fill="#1f2937" text-anchor="end" font-weight="normal">寿司卷、稻荷寿司</text>
+<line x1="259.7" y1="289" x2="369.4" y2="289" stroke="#198754" stroke-width="5" stroke-linecap="round" opacity="0.3"/>
+<circle cx="277.9" cy="289" r="6" fill="#198754"/>
+<text x="379.4" y="293" font-size="12" fill="#1f2937" text-anchor="start" font-weight="normal">1.7</text>
+<text x="178" y="320" font-size="12.5" fill="#1f2937" text-anchor="end" font-weight="normal">沙拉</text>
+<line x1="201.4" y1="316" x2="402.7" y2="316" stroke="#198754" stroke-width="5" stroke-linecap="round" opacity="0.3"/>
+<circle cx="275.5" cy="316" r="6" fill="#198754"/>
+<text x="412.7" y="320" font-size="12" fill="#1f2937" text-anchor="start" font-weight="normal">1.6</text>
+<text x="178" y="347" font-size="12.5" fill="#1f2937" text-anchor="end" font-weight="normal">炸鸡等热食</text>
+<line x1="210.8" y1="343" x2="335.6" y2="343" stroke="#198754" stroke-width="5" stroke-linecap="round" opacity="0.3"/>
+<circle cx="270.6" cy="343" r="6" fill="#198754"/>
+<text x="345.6" y="347" font-size="12" fill="#1f2937" text-anchor="start" font-weight="normal">1.6</text>
+<text x="178" y="374" font-size="12.5" fill="#1f2937" text-anchor="end" font-weight="normal">饭团</text>
+<line x1="223.3" y1="370" x2="344.4" y2="370" stroke="#198754" stroke-width="5" stroke-linecap="round" opacity="0.3"/>
+<circle cx="268.3" cy="370" r="6" fill="#198754"/>
+<text x="354.4" y="374" font-size="12" fill="#1f2937" text-anchor="start" font-weight="normal">1.5</text>
+<text x="178" y="401" font-size="12.5" fill="#1f2937" text-anchor="end" font-weight="normal">甜面包</text>
+<line x1="205.6" y1="397" x2="283.6" y2="397" stroke="#198754" stroke-width="5" stroke-linecap="round" opacity="0.3"/>
+<circle cx="226.4" cy="397" r="6" fill="#198754"/>
+<text x="293.6" y="401" font-size="12" fill="#1f2937" text-anchor="start" font-weight="normal">0.7</text>
+<line x1="320.0" y1="84" x2="320.0" y2="416" stroke="#dc2626" stroke-dasharray="5 4"/>
+<text x="24" y="458" font-size="11" fill="#6b7280" text-anchor="start" font-weight="normal">红色虚线：2.5 克，约为日本成年男性一天目标（不到 7.5 克）的三分之一。右侧数字为中位数。</text>
+<text x="744" y="476" text-anchor="end" font-size="12" fill="#9ca3af">calmyhealth.com</text>
+</svg>

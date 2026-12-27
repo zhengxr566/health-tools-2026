@@ -962,7 +962,40 @@ ARTICLES = [
                  '神奈川县、东京都公开的食品含盐量资料（吐司与米饭）。',
                  '平均值、热量占比和图表由本站根据上述菜单计算（scripts/build_japan_menus.py）。'],
      'related_tools': ['/nutrition-check', '/salt', '/protein', '/calorie'],
-     'related_articles': ['daily-nutrition-check', 'cheapest-balanced-diet', 'sugar-salt-limit', 'protein-intake-per-day']},
+     'related_articles': ['japan-convenience-store-meals', 'daily-nutrition-check', 'cheapest-balanced-diet', 'sugar-salt-limit']},
+    {'slug': 'japan-convenience-store-meals',
+     'title': '日本便利店怎么吃更健康？309 件商品的热量、蛋白质和盐对比',
+     'h1': '日本便利店怎么吃更健康？309 件商品对比',
+     'description': '统计 LAWSON 官网 309 件单人份商品：饭团约 200 kcal、盐 1.5 克，汤面盐 5.4～9.9 克。'
+                    '附各类食物营养对照表、每 100 日元能买到的蛋白质，以及 4 种 600～800 日元的均衡搭配。',
+     'category': '营养摄入',
+     'published': '2026-12-27',
+     'updated': '2026-12-27',
+     'read_minutes': 8,
+     'toc': [('answer', '先说结论'),
+             ('overview', '各类食物的营养对照'),
+             ('salt', '盐：差别最大的一项'),
+             ('protein', '花同样的钱，蛋白质差好几倍'),
+             ('combos', '真实商品配出来的一餐'),
+             ('how', '到店里怎么选'),
+             ('limits', '局限与注意事项'),
+             ('faq', '常见问题')],
+     'faq': [('日本便利店的饭团一个多少热量？',
+              '本文统计的 30 款 LAWSON 饭团，热量 162～366 kcal，中位数 200 kcal；蛋白质中位数 5.1 克，食盐 1.5 克。大号和加蛋黄酱的饭团热量较高。'),
+             ('便利店的拉面盐很多吗？',
+              '很多。9 款汤面每份含盐 5.4～9.9 克，中位数约 7 克，而日本成年男性一天的目标是不到 7.5 克。这个数字包含汤，不喝汤可以少摄入一部分。'),
+             ('在便利店怎么补充蛋白质最划算？',
+              '按 2026 年 12 月的价格，纳豆每 100 日元约有 13.7 克蛋白质，原味即食鸡胸肉约 10.5 克，便当和盖饭的中位数是 3.4 克，饭团只有 2.3 克。'),
+             ('减脂期间在日本便利店吃什么？',
+              '可以选一到两个饭团，加原味鸡胸肉和不带酱的袋装蔬菜，约 507 kcal、蛋白质 39 克、脂肪 5 克。甜面包的热量中位数是 415 kcal，尽量少买。'),
+             ('标着“一天一半蔬菜”的便当更健康吗？',
+              '蔬菜确实更多，但盐不一定少。7 款标明蔬菜量的商品里，有 6 款含盐在 3.3 克以上，购买时仍要看食盐这一栏。')],
+     'sources': ['LAWSON 官网商品页（https://www.lawson.co.jp/recommend/original/），2026 年 12 月 27 日查看，共 449 页；商品名称由本站意译。',
+                 '日本厚生劳动省《日本人的饮食摄取基准（2025 年版）》：食盐目标量。',
+                 '中国营养学会《中国居民膳食指南（2022）》。',
+                 '分类、中位数、搭配和图表由本站计算（scripts/build_konbini.py）。'],
+     'related_tools': ['/salt', '/protein', '/calorie', '/nutrition-check'],
+     'related_articles': ['japan-school-hospital-meals', 'sugar-salt-limit', 'protein-intake-per-day', 'calorie-deficit-fat-loss']},
 ]
 
 ARTICLES_BY_SLUG = {a["slug"]: a for a in ARTICLES}
@@ -971,6 +1004,12 @@ ARTICLES_BY_SLUG = {a["slug"]: a for a in ARTICLES}
 # 繁体版（/zh-hant/）专用的元数据覆盖：用于按台湾标准改写的文章。
 # 用简体书写即可，输出时会自动转繁体。只需写和简体版不同的字段。
 HANT_OVERRIDES = {
+    "japan-convenience-store-meals": {
+        'sources': ['LAWSON 官网商品页（https://www.lawson.co.jp/recommend/original/），2026 年 12 月 27 日查看，共 449 页；商品名称由本站意译。',
+                    '日本厚生劳动省《日本人的饮食摄取基准（2025 年版）》：食盐目标量。',
+                    '卫生福利部国民健康署：每日钠摄取量不超过 2,300 毫克（约 6 克食盐）的建议。',
+                    '分类、中位数、搭配和图表由本站计算（scripts/build_konbini.py）。'],
+    },
     "daily-nutrition-check": {'title': '一天吃够营养了吗？最容易缺的营养素与自查方法（台湾 DRIs 标准）',
      'description': '外食为主的一天，钙、铁、钾、维生素 A 往往只达到参考量的三到六成，钠却超过 2,300 mg '
                     '的上限。本文依台湾国人膳食营养素参考摄取量第八版，对比外食的一天和均衡的一天，列出最常不足的营养素和补充方法。',

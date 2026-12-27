@@ -1,0 +1,133 @@
+{% extends "article.html" %}
+{% import "_macros.html" as ui with context %}
+{# 图由 scripts/build_konbini.py 生成；数字由本站根据 LAWSON 官网商品页统计（2026-12-27） #}
+{% set store = "便利商店" if is_hant else "便利店" %}
+{% set tuna = "鲔鱼" if is_hant else "金枪鱼" %}
+{% set pasta = "义大利面" if is_hant else "意大利面" %}
+{% set ramen = "拉面" %}
+{% set saltday = "6 克（国健署建议）" if is_hant else "5 克（《中国居民膳食指南（2022）》）" %}
+{% block article_body %}
+
+<h2 id="answer">先说结论</h2>
+<div class="callout">
+  <ul>
+    <li><b>最容易超标的是盐，而且集中在汤面：</b>9 款汤面每份含盐 5.4～9.9 克，一碗就可能超过一整天的建议量。</li>
+    <li><b>饭团热量不高，但蛋白质少：</b>30 款饭团的中位数是 200 kcal、蛋白质 5 克、盐 1.5 克，只吃饭团很难吃够蛋白质。</li>
+    <li><b>补蛋白质最划算的是纳豆和即食鸡胸肉：</b>每 100 日元约有 14 克和 10 克，便当只有 3.4 克左右。</li>
+    <li><b>600～800 日元可以配出均衡的一餐：</b>饭团或荞麦面，加一份蛋白质，再加一份蔬菜，盐可以控制在 2.5 克以内。</li>
+  </ul>
+</div>
+<p>
+  日本的{{ store }}会在官网公布每件商品的价格和营养成分。我们在 2026 年 12 月 27 日查看了 LAWSON 官网 17 个食品分类的 449 个商品页，
+  去掉调味料、多件装和纸杯等，整理出 <b>309 件单人份商品</b>，看看哪些值得买、怎么搭配。
+</p>
+
+<h2 id="overview">各类食物的营养对照</h2>
+<p>下表都是中位数，也就是把同类商品从低到高排列后，排在正中间的那个数。</p>
+<div class="table-responsive">
+  <table class="table table-sm table-bordered align-middle text-center">
+    <thead class="table-light"><tr><th style="min-width:8em">类别</th><th>件数</th><th>价格（日元）</th><th>热量 kcal</th><th>蛋白质 g</th><th>脂肪 g</th><th>食盐 g</th></tr></thead>
+    <tbody>
+      <tr><td>饭团</td><td>30</td><td>218</td><td>200</td><td>5.1</td><td>2.0</td><td>1.5</td></tr>
+      <tr><td>三明治</td><td>28</td><td>365</td><td>275</td><td>10.6</td><td>13.6</td><td>1.9</td></tr>
+      <tr><td>咸面包</td><td>24</td><td>186</td><td>294</td><td>7.8</td><td>15.9</td><td>1.7</td></tr>
+      <tr><td>甜面包</td><td>29</td><td>171</td><td>415</td><td>6.6</td><td>19.3</td><td>0.7</td></tr>
+      <tr><td>便当、盖饭</td><td>26</td><td>682</td><td>555</td><td>21.5</td><td>19.6</td><td>3.5</td></tr>
+      <tr><td>面条、乌冬、荞麦面</td><td>17</td><td>599</td><td>453</td><td>23.9</td><td>10.0</td><td>6.5</td></tr>
+      <tr><td>{{ pasta }}</td><td>12</td><td>646</td><td>573</td><td>28.1</td><td>18.8</td><td>4.1</td></tr>
+      <tr><td>沙拉</td><td>24</td><td>346</td><td>156</td><td>7.1</td><td>9.6</td><td>1.6</td></tr>
+      <tr><td>汤</td><td>9</td><td>397</td><td>150</td><td>9.6</td><td>4.9</td><td>3.1</td></tr>
+      <tr><td>炸鸡等热食</td><td>36</td><td>254</td><td>230</td><td>12.9</td><td>15.4</td><td>1.6</td></tr>
+      <tr><td>甜点</td><td>45</td><td>257</td><td>267</td><td>4.0</td><td>15.0</td><td>0.2</td></tr>
+    </tbody>
+  </table>
+</div>
+<p class="small text-muted">价格含 8% 消费税。表里没有列出寿司卷（11 件）、焗饭（7 件）和中式包子（11 件）。</p>
+<p>最容易误判的有两类：</p>
+<ul>
+  <li><b>甜面包的热量是饭团的两倍。</b>29 款里有 16 款在 400 kcal 以上，吃两个就可能超过 1,000 kcal，蛋白质却只有 10 克左右。</li>
+  <li><b>沙拉不一定清淡。</b>带酱汁或面条的沙拉含盐可到 4.1 克，脂肪可到 20 克；不带酱的玉米沙拉和蒸鸡沙拉只有 0.2～0.3 克盐。</li>
+</ul>
+
+<h2 id="salt">盐：差别最大的一项</h2>
+{{ ui.figure("konbini-salt") }}
+<p>
+  日本成年人每天的食盐目标是男性不到 7.5 克、女性不到 6.5 克，平均到一餐约 2.2～2.5 克。
+  26 款便当和盖饭里，有 23 款达到或超过 2.5 克；17 款面条里有 15 款。
+</p>
+<ul>
+  <li><b>汤面最咸：</b>9 款带汤的{{ ramen }}、乌冬和荞麦面，中位数约 7 克。这是连汤一起算的数字，汤留在碗里可以少吃一部分盐。</li>
+  <li><b>同样是荞麦面，差三倍：</b>蘸汁吃的冷荞麦面只有 2.1 克，带汤的炸什锦荞麦面有 7.3 克。</li>
+  <li><b>写着“蔬菜多”也要看盐：</b>7 款标明“一餐份蔬菜”或“半天份蔬菜”的商品，有 6 款含盐在 3.3 克以上，最高接近 7 克。</li>
+  <li><b>沙拉酱也算：</b>小包沙拉酱每包含盐 0.9～2.1 克。最咸的反而是无油的青紫苏口味，热量只有 25 kcal，盐却有 2.1 克。</li>
+</ul>
+<p>
+  {{ "台湾" if is_hant else "中国" }}的建议更严格，每天不超过 {{ saltday }}。一碗汤面就可能把全天的量用完。
+  可以用<a href="/salt">盐摄入计算器</a>估算自己一天吃了多少。
+</p>
+
+<h2 id="protein">花同样的钱，蛋白质差好几倍</h2>
+{{ ui.figure("konbini-protein") }}
+<p>
+  饭团看起来便宜，按蛋白质算却不划算：100 日元只能买到 2.3 克。换成单买蛋白质食物，差别很明显：
+</p>
+<ul>
+  <li><b>纳豆：</b>3 盒 149 日元，每盒蛋白质 6.8 克、盐 0.6 克（含附带的酱汁）。适合有地方坐下来吃的时候。</li>
+  <li><b>即食鸡胸肉（原味）：</b>289 日元，蛋白质 30.3 克、脂肪 2.1 克、盐 0.9 克。其他口味的盐是 1.3～2.1 克，原味最低。</li>
+  <li><b>炸鸡：</b>一份 5 小块约 226 kcal，蛋白质 14.4 克，脂肪 15.4 克。可以当主菜，但不必再配其他油炸食物。</li>
+  <li><b>炭烤鸡肉（去骨）：</b>259 日元，蛋白质 18.6 克，脂肪 10.3 克，比多数炸鸡蛋白质多、油少，不过盐有 2 克。</li>
+</ul>
+
+<h2 id="combos">真实商品配出来的一餐</h2>
+<p>
+  我们用上面的商品试着搭配，条件是热量 400～600 kcal、蛋白质 20 克以上、盐不超过 2.5 克。四种可行的组合：
+</p>
+<div class="table-responsive">
+  <table class="table table-sm table-bordered align-middle">
+    <thead class="table-light"><tr><th style="min-width:13em">搭配</th><th class="text-nowrap">价格</th><th class="text-nowrap">热量</th><th>蛋白质</th><th>膳食纤维</th><th>食盐</th></tr></thead>
+    <tbody>
+      <tr><td><b>A 最便宜：</b>毛豆盐昆布饭团（加麦）、炸鸡排、袋装玉米蔬菜</td><td>596</td><td>465</td><td>20.4</td><td>11.1</td><td>2.2</td></tr>
+      <tr><td><b>B 高蛋白低脂：</b>盐味饭团、毛豆盐昆布饭团（加麦）、原味鸡胸肉、袋装蔬菜</td><td>783</td><td>507</td><td>39.4</td><td>10.8</td><td>2.3</td></tr>
+      <tr><td><b>C 想吃面：</b>冷荞麦面（蘸汁）、蒸鸡沙拉</td><td>748</td><td>404</td><td>28.8</td><td>8.7</td><td>2.4</td></tr>
+      <tr><td><b>D 清淡：</b>盐味饭团 2 个、纳豆、蒸鸡沙拉</td><td>744</td><td>476</td><td>20.2</td><td>7.3</td><td>2.3</td></tr>
+    </tbody>
+  </table>
+</div>
+<p class="small text-muted">价格为日元，热量为 kcal，其余为克。蔬菜都没有加沙拉酱；D 的价格包含 3 盒纳豆，营养只算 1 盒。</p>
+<p>再看三种常见的买法：</p>
+<div class="table-responsive">
+  <table class="table table-sm table-bordered align-middle">
+    <thead class="table-light"><tr><th style="min-width:13em">买法</th><th class="text-nowrap">价格</th><th class="text-nowrap">热量</th><th>蛋白质</th><th>食盐</th><th style="min-width:9em">问题</th></tr></thead>
+    <tbody>
+      <tr><td>大份豚骨{{ ramen }} + 鲑鱼饭团</td><td>956</td><td>870</td><td>42.5</td><td>11.1</td><td>盐超过一天的目标</td></tr>
+      <tr><td>{{ tuna }}蛋黄酱饭团 + 梅子饭团 + 猪肉味噌汤</td><td>752</td><td>499</td><td>17.2</td><td>5.7</td><td>盐偏多，汤占一半</td></tr>
+      <tr><td>奶油可颂 + 炸甜面包</td><td>331</td><td>1,016</td><td>10.4</td><td>1.3</td><td>脂肪 63 克，蛋白质少</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 id="how">到店里怎么选</h2>
+<ol>
+  <li><b>先选主食：</b>一两个饭团，或一份冷荞麦面。包装上写着“もち麦”（糯麦）的饭团，膳食纤维通常更多，30 款里最高的两款超过 8 克。</li>
+  <li><b>再加一份蛋白质：</b>鸡胸肉、纳豆、鸡蛋、烤鸡，目标是一餐 20～30 克。</li>
+  <li><b>加一份不带酱的蔬菜：</b>袋装蔬菜 153～188 日元，比盒装沙拉便宜，盐几乎为零。沙拉酱只用半包。</li>
+  <li><b>想喝汤就换掉咸的主菜：</b>9 款汤的盐中位数是 3.1 克，不要同时配汤面或便当。</li>
+  <li><b>看包装上的三个词：</b>熱量（热量）、たんぱく質（蛋白质）、食塩相当量（食盐）。注意是整包还是一个的数值。</li>
+</ol>
+<p>
+  旅行时偶尔吃一碗{{ ramen }}没关系，当天的另外两餐清淡一些就好。全天需要多少热量和蛋白质，可以用<a href="/calorie">每日总消耗计算器</a>和<a href="/protein">蛋白质计算器</a>估算；
+  想看由营养师设计的一餐是什么样，可以读<a href="/guide/japan-school-hospital-meals">日本学校午餐和医院餐</a>。
+</p>
+
+<h2 id="limits">局限与注意事项</h2>
+<ul>
+  <li><b>只看了一家连锁店：</b>其他{{ store }}的商品和数值不同，结论不能直接套用。</li>
+  <li><b>商品更换很快：</b>数据是 2026 年 12 月 27 日的官网标示，价格、配方和销售地区随时会变，部分商品在有些地区买不到，请以店内包装为准。</li>
+  <li><b>按商品数统计，不是按销量：</b>中位数反映货架上有什么，不代表大家实际买了什么。</li>
+  <li><b>咸面包和甜面包由本站按名称划分，</b>个别商品的归类可能有不同看法。</li>
+  <li><b>没有比较钾、钙、铁和维生素：</b>官网没有公布这些数值。</li>
+  <li>有高血压、肾病、糖尿病或食物过敏的人，请按医生的建议选择，并查看包装上的过敏原标示。</li>
+</ul>
+<p class="small text-muted">本站与 LAWSON 没有合作关系，本文也不是广告。商品名称由本站意译。</p>
+
+{% endblock %}
