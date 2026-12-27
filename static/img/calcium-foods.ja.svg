@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" width="760" height="340" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic','Meiryo',sans-serif" role="img">
+<title>身近な食品のカルシウム量</title>
+<desc>身近な食品のカルシウム量</desc>
+<rect width="760" height="340" fill="#ffffff"/>
+<text x="24" y="40" font-size="21" fill="#1f2937" text-anchor="start" font-weight="bold">身近な食品のカルシウム量</text>
+<text x="24" y="64" font-size="12.5" fill="#6b7280" text-anchor="start" font-weight="normal">可食部、mg。台湾の食品成分データから計算</text>
+<text x="226" y="99" font-size="12.5" fill="#1f2937" text-anchor="end" font-weight="normal">低脂肪牛乳 1杯（240 ml）</text>
+<rect x="236" y="84" width="391.7" height="20" rx="3" fill="#198754"/>
+<text x="635.7" y="99" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">230</text>
+<text x="226" y="128" font-size="12.5" fill="#1f2937" text-anchor="end" font-weight="normal">黒ごま粉 大さじ1（10 g）</text>
+<rect x="236" y="113" width="246.3" height="20" rx="3" fill="#198754"/>
+<text x="490.3" y="128" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">145</text>
+<text x="226" y="157" font-size="12.5" fill="#1f2937" text-anchor="end" font-weight="normal">木綿豆腐（台湾の伝統豆腐） 100 g</text>
+<rect x="236" y="142" width="238.0" height="20" rx="3" fill="#198754"/>
+<text x="482.0" y="157" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">140</text>
+<text x="226" y="186" font-size="12.5" fill="#1f2937" text-anchor="end" font-weight="normal">小白菜（100 g）</text>
+<rect x="236" y="171" width="207.4" height="20" rx="3" fill="#198754"/>
+<text x="451.4" y="186" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">122</text>
+<text x="226" y="215" font-size="12.5" fill="#1f2937" text-anchor="end" font-weight="normal">豆干（押し豆腐） 1枚（35 g）</text>
+<rect x="236" y="200" width="162.4" height="20" rx="3" fill="#198754"/>
+<text x="406.4" y="215" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">96</text>
+<text x="226" y="244" font-size="12.5" fill="#1f2937" text-anchor="end" font-weight="normal">ほうれん草（100 g）</text>
+<rect x="236" y="229" width="137.7" height="20" rx="3" fill="#9ca3af"/>
+<text x="381.7" y="244" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">81</text>
+<text x="226" y="273" font-size="12.5" fill="#1f2937" text-anchor="end" font-weight="normal">無糖豆乳 1杯（250 ml）</text>
+<rect x="236" y="258" width="59.5" height="20" rx="3" fill="#9ca3af"/>
+<text x="303.5" y="273" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">35</text>
+<text x="226" y="302" font-size="12.5" fill="#1f2937" text-anchor="end" font-weight="normal">絹ごし豆腐 半丁（150 g）</text>
+<rect x="236" y="287" width="33.1" height="20" rx="3" fill="#9ca3af"/>
+<text x="277.1" y="302" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">20</text>
+<text x="744" y="326" text-anchor="end" font-size="12" fill="#9ca3af">calmyhealth.com</text>
+</svg>

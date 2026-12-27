@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 418" width="760" height="418" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic','Meiryo',sans-serif" role="img">
+<title>給食60食のカルシウム量</title>
+<desc>給食60食のカルシウム量</desc>
+<rect width="760" height="418" fill="#ffffff"/>
+<text x="24" y="40" font-size="21" fill="#1f2937" text-anchor="start" font-weight="bold">給食60食のカルシウム量</text>
+<text x="24" y="64" font-size="12.5" fill="#6b7280" text-anchor="start" font-weight="normal">台北市の小学校1校、2025年10〜12月、多い順（mg）</text>
+<rect x="24" y="80" width="12" height="12" rx="2" fill="#198754"/>
+<text x="42" y="91" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">牛乳あり（13日）</text>
+<rect x="256" y="80" width="12" height="12" rx="2" fill="#e8833a"/>
+<text x="274" y="91" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">果物あり・牛乳なし（34日）</text>
+<rect x="488" y="80" width="12" height="12" rx="2" fill="#9ca3af"/>
+<text x="506" y="91" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">どちらもなし（13日）</text>
+<line x1="56" y1="372.0" x2="736" y2="372.0" stroke="#e5e7eb"/>
+<text x="48" y="376.0" font-size="11.5" fill="#6b7280" text-anchor="end" font-weight="normal">0</text>
+<line x1="56" y1="307.0" x2="736" y2="307.0" stroke="#e5e7eb"/>
+<text x="48" y="311.0" font-size="11.5" fill="#6b7280" text-anchor="end" font-weight="normal">100</text>
+<line x1="56" y1="242.0" x2="736" y2="242.0" stroke="#e5e7eb"/>
+<text x="48" y="246.0" font-size="11.5" fill="#6b7280" text-anchor="end" font-weight="normal">200</text>
+<line x1="56" y1="177.0" x2="736" y2="177.0" stroke="#e5e7eb"/>
+<text x="48" y="181.0" font-size="11.5" fill="#6b7280" text-anchor="end" font-weight="normal">300</text>
+<rect x="60.0" y="131.0" width="8.6" height="241.0" rx="1.5" fill="#198754"/>
+<rect x="71.3" y="139.7" width="8.6" height="232.3" rx="1.5" fill="#198754"/>
+<rect x="82.6" y="180.8" width="8.6" height="191.2" rx="1.5" fill="#198754"/>
+<rect x="93.9" y="182.8" width="8.6" height="189.2" rx="1.5" fill="#198754"/>
+<rect x="105.2" y="188.0" width="8.6" height="184.0" rx="1.5" fill="#198754"/>
+<rect x="116.5" y="189.2" width="8.6" height="182.8" rx="1.5" fill="#198754"/>
+<rect x="127.8" y="192.7" width="8.6" height="179.3" rx="1.5" fill="#9ca3af"/>
+<rect x="139.1" y="196.8" width="8.6" height="175.2" rx="1.5" fill="#e8833a"/>
+<rect x="150.4" y="197.0" width="8.6" height="175.0" rx="1.5" fill="#198754"/>
+<rect x="161.7" y="197.6" width="8.6" height="174.4" rx="1.5" fill="#198754"/>
+<rect x="173.0" y="204.8" width="8.6" height="167.2" rx="1.5" fill="#198754"/>
+<rect x="184.3" y="208.8" width="8.6" height="163.2" rx="1.5" fill="#e8833a"/>
+<rect x="195.6" y="211.6" width="8.6" height="160.4" rx="1.5" fill="#e8833a"/>
+<rect x="206.9" y="215.7" width="8.6" height="156.3" rx="1.5" fill="#e8833a"/>
+<rect x="218.2" y="217.8" width="8.6" height="154.2" rx="1.5" fill="#e8833a"/>
+<rect x="229.5" y="220.9" width="8.6" height="151.1" rx="1.5" fill="#198754"/>
+<rect x="240.8" y="222.6" width="8.6" height="149.4" rx="1.5" fill="#e8833a"/>
+<rect x="252.1" y="236.6" width="8.6" height="135.4" rx="1.5" fill="#e8833a"/>
+<rect x="263.4" y="237.6" width="8.6" height="134.4" rx="1.5" fill="#e8833a"/>
+<rect x="274.7" y="240.2" width="8.6" height="131.8" rx="1.5" fill="#e8833a"/>
+<rect x="286.0" y="240.7" width="8.6" height="131.3" rx="1.5" fill="#e8833a"/>
+<rect x="297.3" y="244.1" width="8.6" height="127.9" rx="1.5" fill="#e8833a"/>
+<rect x="308.6" y="246.4" width="8.6" height="125.6" rx="1.5" fill="#9ca3af"/>
+<rect x="319.9" y="249.9" width="8.6" height="122.1" rx="1.5" fill="#e8833a"/>
+<rect x="331.2" y="251.4" width="8.6" height="120.6" rx="1.5" fill="#e8833a"/>
+<rect x="342.5" y="252.3" width="8.6" height="119.7" rx="1.5" fill="#e8833a"/>
+<rect x="353.8" y="258.4" width="8.6" height="113.6" rx="1.5" fill="#e8833a"/>
+<rect x="365.1" y="259.8" width="8.6" height="112.2" rx="1.5" fill="#9ca3af"/>
+<rect x="376.4" y="262.9" width="8.6" height="109.1" rx="1.5" fill="#e8833a"/>
+<rect x="387.7" y="267.1" width="8.6" height="104.9" rx="1.5" fill="#e8833a"/>
+<rect x="399.0" y="269.0" width="8.6" height="103.0" rx="1.5" fill="#e8833a"/>
+<rect x="410.3" y="269.0" width="8.6" height="103.0" rx="1.5" fill="#e8833a"/>
+<rect x="421.6" y="269.9" width="8.6" height="102.0" rx="1.5" fill="#198754"/>
+<rect x="432.9" y="270.5" width="8.6" height="101.5" rx="1.5" fill="#e8833a"/>
+<rect x="444.2" y="271.0" width="8.6" height="101.0" rx="1.5" fill="#e8833a"/>
+<rect x="455.5" y="271.9" width="8.6" height="100.1" rx="1.5" fill="#9ca3af"/>
+<rect x="466.8" y="275.3" width="8.6" height="96.7" rx="1.5" fill="#e8833a"/>
+<rect x="478.1" y="275.6" width="8.6" height="96.4" rx="1.5" fill="#198754"/>
+<rect x="489.4" y="277.9" width="8.6" height="94.1" rx="1.5" fill="#9ca3af"/>
+<rect x="500.7" y="278.0" width="8.6" height="94.0" rx="1.5" fill="#9ca3af"/>
+<rect x="512.0" y="278.5" width="8.6" height="93.5" rx="1.5" fill="#e8833a"/>
+<rect x="523.3" y="278.9" width="8.6" height="93.1" rx="1.5" fill="#e8833a"/>
+<rect x="534.6" y="280.9" width="8.6" height="91.1" rx="1.5" fill="#9ca3af"/>
+<rect x="545.9" y="282.6" width="8.6" height="89.4" rx="1.5" fill="#9ca3af"/>
+<rect x="557.2" y="283.1" width="8.6" height="88.9" rx="1.5" fill="#9ca3af"/>
+<rect x="568.5" y="283.7" width="8.6" height="88.3" rx="1.5" fill="#e8833a"/>
+<rect x="579.8" y="284.1" width="8.6" height="87.9" rx="1.5" fill="#e8833a"/>
+<rect x="591.1" y="285.6" width="8.6" height="86.4" rx="1.5" fill="#198754"/>
+<rect x="602.4" y="288.1" width="8.6" height="83.9" rx="1.5" fill="#9ca3af"/>
+<rect x="613.7" y="290.3" width="8.6" height="81.7" rx="1.5" fill="#e8833a"/>
+<rect x="625.0" y="291.3" width="8.6" height="80.7" rx="1.5" fill="#9ca3af"/>
+<rect x="636.3" y="293.0" width="8.6" height="79.0" rx="1.5" fill="#9ca3af"/>
+<rect x="647.6" y="294.3" width="8.6" height="77.7" rx="1.5" fill="#e8833a"/>
+<rect x="658.9" y="296.0" width="8.6" height="76.0" rx="1.5" fill="#e8833a"/>
+<rect x="670.2" y="299.3" width="8.6" height="72.7" rx="1.5" fill="#e8833a"/>
+<rect x="681.5" y="299.5" width="8.6" height="72.5" rx="1.5" fill="#e8833a"/>
+<rect x="692.8" y="302.5" width="8.6" height="69.5" rx="1.5" fill="#9ca3af"/>
+<rect x="704.1" y="304.0" width="8.6" height="68.0" rx="1.5" fill="#e8833a"/>
+<rect x="715.4" y="304.3" width="8.6" height="67.7" rx="1.5" fill="#e8833a"/>
+<rect x="726.7" y="306.0" width="8.6" height="66.0" rx="1.5" fill="#e8833a"/>
+<line x1="56" y1="157.5" x2="736" y2="157.5" stroke="#dc2626" stroke-dasharray="5 4"/>
+<text x="736" y="151.5" font-size="12" fill="#dc2626" text-anchor="end" font-weight="normal">4〜6年生の基準 330</text>
+<line x1="56" y1="196.5" x2="736" y2="196.5" stroke="#dc2626" stroke-dasharray="5 4"/>
+<text x="736" y="190.5" font-size="12" fill="#dc2626" text-anchor="end" font-weight="normal">1〜3年生の基準 270</text>
+<text x="24" y="400" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="normal">棒1本が1日。270 mg以上は7日で、うち6日は牛乳がある日。</text>
+<text x="744" y="404" text-anchor="end" font-size="12" fill="#9ca3af">calmyhealth.com</text>
+</svg>

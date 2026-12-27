@@ -53,7 +53,7 @@
     {% endif %}
 
     {% if article.sources %}
-    <section class="tool-card article-sources">
+    <section class="tool-card article-sources" style="overflow-wrap:anywhere">
       <h2 class="h6">参考来源</h2>
       <ol class="small text-muted mb-0">
         {% for s in article.sources %}<li>{{ s }}</li>{% endfor %}

@@ -1,0 +1,171 @@
+{% extends "article.html" %}
+{% import "_macros.html" as ui with context %}
+{# 图由 scripts/build_taiwan_lunch.py 生成；菜单数字照各校公开的 PDF 转录 #}
+{% set primary = "国小" if is_hant else "小学" %}
+{% set junior = "国中" if is_hant else "初中" %}
+{% set senior = "高中" %}
+{% set milk = "鲜奶" if is_hant else "牛奶" %}
+{% set tofu = "传统豆腐" if is_hant else "老豆腐（北豆腐）" %}
+{% set dtofu = "豆干" if is_hant else "豆腐干" %}
+{% set cabbage = "包心白菜" if is_hant else "大白菜" %}
+{% block article_body %}
+
+<h2 id="answer">先说结论</h2>
+<div class="callout">
+  <ul>
+    <li><b>热量大致够，钙差得最多：</b>台北一所{{ primary }} 60 顿午餐平均 701 kcal，钙平均 185 毫克，而标准是 270～330 毫克。</li>
+    <li><b>有没有{{ milk }}，差别很大：</b>有{{ milk }}的 13 天平均 257 毫克，其余 47 天平均 165 毫克。</li>
+    <li><b>高年级的蔬菜偏少：</b>这 60 天平均 1.5 份，没有一天达到 4～6 年级的 2 份。</li>
+    <li><b>家里最该补的是奶、{{ tofu }}和深绿色蔬菜：</b>没有{{ milk }}的日子，一杯低脂奶（约 230 毫克钙）就能补上差额。</li>
+  </ul>
+</div>
+<p>
+  台湾的学校午餐有全台统一的营养基准，不少学校也会把每天的份数和热量印在菜单上。
+  我们读了台北和台中几所{{ primary }}公开的菜单，其中一所连钙含量也逐日公布，正好可以看看标准和实际差多少。
+</p>
+
+<h2 id="standard">台湾学校午餐的标准</h2>
+<p>目前查得到的正式版本是教育部 2020 年 12 月 28 日修订的《学校午餐食物内容及营养基准》，每顿午餐的建议量如下：</p>
+<div class="table-responsive">
+  <table class="table table-sm table-bordered align-middle text-center">
+    <thead class="table-light"><tr><th>每餐</th><th>{{ primary }} 1～3 年级</th><th>{{ primary }} 4～6 年级</th><th>{{ junior }}</th><th>{{ senior }}男生</th><th>{{ senior }}女生</th></tr></thead>
+    <tbody>
+      <tr><td>热量 kcal</td><td>620～720</td><td>720～830</td><td>800～930</td><td>900～1,050</td><td>680～810</td></tr>
+      <tr><td>蛋白质 g</td><td>27</td><td>31</td><td>34</td><td>39</td><td>30</td></tr>
+      <tr><td>脂肪 g</td><td>22</td><td>26</td><td>29</td><td>32</td><td>25</td></tr>
+      <tr><td>钙 mg</td><td>270</td><td>330</td><td>400</td><td>400</td><td>400</td></tr>
+      <tr><td>钠 mg</td><td>800</td><td>800</td><td>960</td><td>960</td><td>960</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>标准同时规定了食物的份数。{{ primary }}的目标值是：</p>
+<div class="table-responsive">
+  <table class="table table-sm table-bordered align-middle">
+    <thead class="table-light"><tr><th>食物</th><th>1～3 年级</th><th>4～6 年级</th><th style="min-width:14em">一份大约是多少</th></tr></thead>
+    <tbody>
+      <tr><td>全谷杂粮</td><td>3.5～4.5 份</td><td>4.5～5.5 份</td><td>四分之一碗米饭</td></tr>
+      <tr><td>豆鱼蛋肉</td><td>2 份</td><td>2 份</td><td>一个鸡蛋</td></tr>
+      <tr><td>蔬菜</td><td>1.5 份</td><td>2 份</td><td>生重 100 克，煮熟约半碗</td></tr>
+      <tr><td>水果</td><td>1 份</td><td>1 份</td><td>一个拳头大小</td></tr>
+      <tr><td>乳品</td><td colspan="2">每周 3 份</td><td>一杯 240 毫升</td></tr>
+      <tr><td>油脂与坚果</td><td>2 份</td><td>2.5 份</td><td>一茶匙油</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>
+  做不到目标值的学校，可以先按“阶段值”执行：乳品每周 1 份、水果每周 2 份。另外，油炸每周不超过 2 次，
+  丸子、香肠、火腿、鸡块这类半成品每周不超过 1 份。教育部在 2026 年 3 月 2 日预告了修订草案，截至本文写作时，我们没有查到新版正式公布的消息。
+</p>
+
+<h2 id="menus">实际菜单长什么样</h2>
+<p>下面 6 顿来自台北市明德{{ primary }} 2025 年 10～12 月的菜单，按钙含量从高到低排列：</p>
+<div class="table-responsive">
+  <table class="table table-sm table-bordered align-middle">
+    <thead class="table-light"><tr><th class="text-nowrap">日期</th><th style="min-width:15em">菜单</th><th class="text-nowrap">热量 kcal</th><th class="text-nowrap">钙 mg</th></tr></thead>
+    <tbody>
+      <tr><td>12/22</td><td>燕麦饭、泰式炒猪肉、海带丝拌豆芽、青菜、肉骨茶汤、{{ milk }}</td><td>716</td><td>371</td></tr>
+      <tr><td>11/28</td><td>蔬菜炒面、海带结烧肉、豆沙包、青江菜、番茄蛋花汤、{{ milk }}</td><td>722</td><td>294</td></tr>
+      <tr><td>12/17</td><td>红藜饭、豆乳炸鸡、酱烧海茸、小白菜、竹笋豆腐羹</td><td>683</td><td>276</td></tr>
+      <tr><td>10/23</td><td>荞麦饭、卤鸡翅、意式烤蔬菜、菠菜、味噌豆腐汤、水果</td><td>666</td><td>168</td></tr>
+      <tr><td>11/14</td><td>杂粮饭、意式烤鸡腿、豆皮海带丝、青菜、蔬菜汤、水果</td><td>679</td><td>112</td></tr>
+      <tr><td>12/9</td><td>杂粮饭、南瓜炖肉、杏鲍菇蒸蛋、{{ cabbage }}、海带结大骨汤、水果</td><td>726</td><td>102</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>骨架很清楚：一份杂粮饭、一道主菜、一道配菜、一道青菜、一碗汤，再加水果或{{ milk }}。60 天里还能看到几个规律：</p>
+<ul>
+  <li><b>米饭多半加了杂粮。</b>燕麦、红藜、荞麦、紫米、糙米轮流出现。</li>
+  <li><b>水果和{{ milk }}二选一。</b>水果 34 天，{{ milk }} 13 天，没有一天两样都有。</li>
+  <li><b>13 个星期三，水果和{{ milk }}都没有。</b>这几天的钙平均只有 152 毫克，是一周里最低的。</li>
+  <li><b>油炸控制得不错。</b>学校自己统计三个月共 11 次，平均每周不到 1 次；以鱼和海鲜为主菜的有 14 次，大约每周 1 次。</li>
+</ul>
+
+<h2 id="calcium">钙：60 天里只有 7 天达标</h2>
+{{ ui.figure("taiwan-lunch-calcium") }}
+<p>
+  按 1～3 年级的 270 毫克算，60 天里有 7 天达到；按 4～6 年级的 330 毫克算，只有 2 天。
+  {{ milk }}每次按半份计算，三个月合计 6.5 份，平均每周约半份，低于阶段值的每周 1 份。
+</p>
+<ul>
+  <li><b>大骨汤帮不上忙。</b>钙最少的那一天（102 毫克），喝的正是海带结大骨汤。骨头里的钙很难溶进汤里。</li>
+  <li><b>不靠奶也能达标，但不容易。</b>47 个没有{{ milk }}的日子里只有 1 天超过 270 毫克，那天有小白菜、海茸和豆腐羹。</li>
+  <li><b>这不是一所学校的问题。</b>教育部引用全台营养调查指出，男女学生的钙平均摄取量都低于建议量，并把提高钙摄取列为 2026 年学校午餐的重点。</li>
+</ul>
+<p class="small text-muted">
+  各县市另有免费{{ milk }}政策，发放方式不同，有的在校供应，有的到便利店领取。菜单没有列出的部分不在本文的计算里，孩子实际喝到的可能更多。
+</p>
+
+<h2 id="compare">几所学校放在一起看</h2>
+<div class="table-responsive">
+  <table class="table table-sm table-bordered align-middle text-center">
+    <thead class="table-light"><tr><th style="min-width:10em">学校（菜单时间）</th><th>天数</th><th>热量 kcal</th><th>蔬菜（份）</th><th>钙 mg</th></tr></thead>
+    <tbody>
+      <tr><td class="text-start">台北 明德（2025 年 10～12 月）</td><td>60</td><td>701</td><td>1.5</td><td>185</td></tr>
+      <tr><td class="text-start">台北 和平实小（2025 年 11 月）</td><td>11</td><td>663</td><td>1.6</td><td>未公布</td></tr>
+      <tr><td class="text-start">台北 政大实小（2026 年 1～2 月）</td><td>19</td><td>789</td><td>2.0</td><td>未公布</td></tr>
+      <tr><td class="text-start">台中 龙泉（2026 年 1 月）</td><td>15</td><td>低年级 670<br>高年级 758</td><td>1.4</td><td>256</td></tr>
+    </tbody>
+  </table>
+</div>
+<p class="small text-muted">都是每顿午餐的平均值。前三所没有写明数字对应哪个年级。</p>
+<p>
+  热量都落在{{ primary }}的标准范围里，蔬菜只有政大实小平均达到 2 份。钙的数字不能直接比较：龙泉的 15 天里有 11 天集中在 280～286 毫克，
+  另外两天却只有 48 和 89 毫克，和明德的分布很不一样，可能是计算方法不同。
+</p>
+<h3>钠：看数字之前先看附注</h3>
+<p>
+  多数菜单没有公布钠。有公布的两份差别很大：龙泉每顿 120～311 毫克，附注写着“不含调味料”；台中另外两所学校共用的一份 2022 年菜单，每顿是 717～766 毫克。
+  盐和酱油才是钠的主要来源，所以前一组数字不能说明午餐清淡。看到菜单上的钠特别低，先找找有没有这句附注。
+</p>
+
+<h2 id="japan">和日本的学校午餐比</h2>
+<div class="table-responsive">
+  <table class="table table-sm table-bordered align-middle text-center">
+    <thead class="table-light"><tr><th>每餐</th><th>台湾 4～6 年级</th><th>日本 10～11 岁</th></tr></thead>
+    <tbody>
+      <tr><td>热量</td><td>720～830 kcal</td><td>780 kcal</td></tr>
+      <tr><td>钙</td><td>330 mg</td><td>360 mg</td></tr>
+      <tr><td>钠（换算成盐）</td><td>800 mg（约 2 g）</td><td>不到 2 g</td></tr>
+      <tr><td>{{ milk }}</td><td>目标每周 3 份，阶段值每周 1 份</td><td>我们看过的 30 顿每顿都有</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>
+  两边的标准其实很接近，差别在{{ milk }}。日本学校午餐常见的一盒 200 毫升{{ milk }}约含 230 毫克钙，比明德整顿午餐的平均值还多。
+  台湾的午餐则胜在杂粮饭和每天一道青菜。日本的菜单可以看<a href="/guide/japan-school-hospital-meals">日本学校午餐和医院餐</a>。
+</p>
+
+<h2 id="home">家里怎么补</h2>
+{{ ui.figure("calcium-foods") }}
+<p>
+  7～9 岁的孩子一天建议摄取 800 毫克钙，10～12 岁是 1,000 毫克。假设午餐吃到 185 毫克，其余可以这样安排：
+</p>
+<ul>
+  <li><b>早餐：</b>低脂奶一杯，230 毫克。</li>
+  <li><b>点心：</b>再一杯低脂奶，230 毫克。</li>
+  <li><b>晚餐：</b>{{ tofu }} 100 克加小白菜 100 克，约 260 毫克。</li>
+</ul>
+<p>
+  合计约 907 毫克，7～9 岁已经足够；10～12 岁再加一汤匙黑芝麻粉，就到 1,050 毫克左右。
+</p>
+<ol>
+  <li><b>先看当天菜单有没有{{ milk }}。</b>没有的日子，放学后补一杯。</li>
+  <li><b>水果和蔬菜也看菜单。</b>没有水果的日子，晚上补一份；高年级的孩子晚餐多吃半碗青菜。</li>
+  <li><b>不喝奶的孩子选对豆制品。</b>{{ tofu }}和{{ dtofu }}的钙多，嫩豆腐和一般豆浆很少；加钙豆浆要看包装标示。</li>
+  <li><b>中午吃了油炸或加工食品，</b>晚餐就用蒸、煮的鱼、蛋或豆腐。</li>
+</ol>
+<p>
+  成人的营养缺口可以用<a href="/nutrition-check">营养自查工具</a>估算；想控制预算，可以参考<a href="/guide/cheapest-balanced-diet">最低成本的均衡饮食</a>。
+</p>
+
+<h2 id="limits">局限与注意事项</h2>
+<ul>
+  <li><b>只有四所学校的主要数据，</b>而且集中在台北和台中，不能代表全台湾。</li>
+  <li><b>这是预定菜单，不是实测。</b>营养值由供应商或营养师计算，没有化验；孩子剩下多少也不知道。</li>
+  <li><b>钙的逐日分析主要来自一所学校。</b>选它是因为公布得最完整，不表示它比别的学校差。愿意公开数字，家长才有办法补。</li>
+  <li><b>份数的换算是约数，</b>孩子的实际需要随身高、体重和活动量而不同。</li>
+  <li>对奶、大豆或芝麻过敏，或有肾脏病等需要控制饮食的孩子，请先问医生或营养师。</li>
+</ul>
+<p class="small text-muted">本站与文中的学校和供应商没有关系。菜名由本站改写，部分做了简化。</p>
+
+{% endblock %}

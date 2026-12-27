@@ -1,0 +1,152 @@
+{% extends "ja/article.html" %}
+{% import "ja/_macros.html" as ui with context %}
+{# 図は scripts/build_taiwan_lunch.py で生成。献立の数値は各校の公開PDFから #}
+{% block article_body %}
+
+<h2 id="answer">まず結論</h2>
+<div class="callout">
+  <ul>
+    <li><b>エネルギーは足りていて、不足が大きいのはカルシウム：</b>台北市の小学校1校の給食60食は平均701 kcal。カルシウムは平均185 mgで、基準の270〜330 mgに届いていません。</li>
+    <li><b>牛乳の有無で大きく変わる：</b>牛乳がある13日は平均257 mg、ほかの47日は165 mgでした。</li>
+    <li><b>基準そのものは日本とよく似ている：</b>高学年のエネルギー、カルシウム、食塩の基準はほぼ同じ。違うのは牛乳の頻度です。</li>
+    <li><b>日本が参考にできるのは雑穀ごはん：</b>オートミール、キヌア、そばの実、黒米などを日替わりでごはんに混ぜています。</li>
+  </ul>
+</div>
+<p>
+  台湾の学校給食（營養午餐）には全国共通の栄養基準があり、料理ごとの栄養を献立表に載せる学校も少なくありません。
+  この記事では、台北と台中の小学校が公開している献立表を読み、基準と実際の差を調べました。
+</p>
+
+<h2 id="standard">台湾の学校給食の基準</h2>
+<p>確認できた正式な最新版は、教育部が2020年12月28日に改訂した「學校午餐食物內容及營養基準」です。1食あたりの推奨量は次のとおりです。</p>
+<div class="table-responsive">
+  <table class="table table-sm table-bordered align-middle text-center">
+    <thead class="table-light"><tr><th>1食あたり</th><th>小学1〜3年</th><th>小学4〜6年</th><th>中学</th><th>高校男子</th><th>高校女子</th></tr></thead>
+    <tbody>
+      <tr><td>エネルギー kcal</td><td>620〜720</td><td>720〜830</td><td>800〜930</td><td>900〜1,050</td><td>680〜810</td></tr>
+      <tr><td>たんぱく質 g</td><td>27</td><td>31</td><td>34</td><td>39</td><td>30</td></tr>
+      <tr><td>脂質 g</td><td>22</td><td>26</td><td>29</td><td>32</td><td>25</td></tr>
+      <tr><td>カルシウム mg</td><td>270</td><td>330</td><td>400</td><td>400</td><td>400</td></tr>
+      <tr><td>ナトリウム mg</td><td>800</td><td>800</td><td>960</td><td>960</td><td>960</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>食品の量は「份」（サービング）で決められています。小学校の目標値は次のとおりです。</p>
+<div class="table-responsive">
+  <table class="table table-sm table-bordered align-middle">
+    <thead class="table-light"><tr><th style="min-width:8em">食品</th><th>1〜3年</th><th>4〜6年</th><th style="min-width:13em">1份の目安</th></tr></thead>
+    <tbody>
+      <tr><td>穀類・いも類</td><td>3.5〜4.5</td><td>4.5〜5.5</td><td>ごはん茶碗4分の1ほど（70 kcal）</td></tr>
+      <tr><td>豆・魚・卵・肉</td><td>2</td><td>2</td><td>卵1個</td></tr>
+      <tr><td>野菜</td><td>1.5</td><td>2</td><td>生で100 g</td></tr>
+      <tr><td>果物</td><td>1</td><td>1</td><td>こぶし1つ分</td></tr>
+      <tr><td>乳製品</td><td colspan="2">週3</td><td>コップ1杯（240 ml）</td></tr>
+      <tr><td>油脂・ナッツ</td><td>2</td><td>2.5</td><td>油 小さじ1</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>
+  目標に届かない学校向けの「段階値」もあり、小学校では乳製品が週1、果物が週2です。揚げ物は週2回まで、肉団子やソーセージなどの半加工品は週1までとされています。
+  教育部は2026年3月2日に改訂案を予告しましたが、執筆時点で新しい版の正式な公布は確認できませんでした。
+</p>
+
+<h2 id="menus">実際の献立</h2>
+<p>台北市の明徳小学校、2025年10〜12月の献立から6食を選び、カルシウムの多い順に並べました。</p>
+<div class="table-responsive">
+  <table class="table table-sm table-bordered align-middle">
+    <thead class="table-light"><tr><th class="text-nowrap">日付</th><th style="min-width:16em">献立</th><th>エネルギー kcal</th><th>カルシウム mg</th></tr></thead>
+    <tbody>
+      <tr><td>12/22</td><td>オートミール入りごはん、豚ひき肉のタイ風炒め、昆布ともやしの和え物、青菜、肉骨茶（バクテー）、牛乳</td><td>716</td><td>371</td></tr>
+      <tr><td>11/28</td><td>野菜焼きそば、結び昆布と豚肉の煮物、あんまん、チンゲン菜、トマトと卵のスープ、牛乳</td><td>722</td><td>294</td></tr>
+      <tr><td>12/17</td><td>赤キヌアごはん、豆乳風味のから揚げ、海藻の煮物、小白菜、たけのこと豆腐のとろみ汁</td><td>683</td><td>276</td></tr>
+      <tr><td>10/23</td><td>そばの実ごはん、手羽の煮込み、焼き野菜、ほうれん草、豆腐のみそ汁、果物</td><td>666</td><td>168</td></tr>
+      <tr><td>11/14</td><td>雑穀ごはん、鶏もも肉のイタリア風焼き、湯葉と昆布の炒め物、青菜、野菜スープ、果物</td><td>679</td><td>112</td></tr>
+      <tr><td>12/9</td><td>雑穀ごはん、かぼちゃと肉の煮込み、エリンギ入り蒸し卵、白菜、昆布と豚骨のスープ、果物</td><td>726</td><td>102</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>雑穀ごはん、主菜、副菜、青菜、汁物に、果物か牛乳がつくのが基本の形です。60日分を見ると、次のことがわかります。</p>
+<ul>
+  <li><b>果物と牛乳は、どちらか一方。</b>果物は34日、牛乳は13日で、両方そろった日はありませんでした。</li>
+  <li><b>水曜日は13回とも、果物も牛乳もなし。</b>カルシウムの平均は152 mgで、曜日別では最も少なくなっています。</li>
+  <li><b>揚げ物は控えめ。</b>学校の集計では3か月で11回、週1回未満です。魚や海鮮の主菜は14回で、およそ週1回でした。</li>
+</ul>
+
+<h2 id="calcium">カルシウム：基準に届いたのは60日中7日</h2>
+{{ ui.figure("taiwan-lunch-calcium") }}
+<p>
+  1〜3年生の基準（270 mg）に届いたのは7日、4〜6年生の基準（330 mg）では2日だけでした。
+  牛乳は1回0.5份と計算されていて、3か月の合計は6.5份。週に約0.5份で、段階値の週1にも届きません。
+</p>
+<ul>
+  <li><b>骨のスープでは補えない：</b>最も少ない102 mgの日は、豚骨スープの日でした。骨のカルシウムはスープにほとんど溶け出しません。</li>
+  <li><b>牛乳なしで届くのはまれ：</b>牛乳のない47日のうち、270 mgを超えたのは1日だけ。小白菜、海藻、豆腐がそろった日です。</li>
+  <li><b>1校だけの問題ではない：</b>教育部は全国調査をもとに、児童生徒のカルシウム摂取の平均が推奨量を下回るとし、2026年の学校給食の重点に挙げています。</li>
+</ul>
+<p class="small text-muted">自治体ごとに牛乳の無料配布があり、学校で配る地域も、店舗で受け取る地域もあります。献立表にない分は計算に含めていません。</p>
+
+<h2 id="compare">4校を比べる</h2>
+<div class="table-responsive">
+  <table class="table table-sm table-bordered align-middle text-center">
+    <thead class="table-light"><tr><th style="min-width:12em">学校（献立の時期）</th><th>日数</th><th>エネルギー kcal</th><th>野菜（份）</th><th>カルシウム mg</th></tr></thead>
+    <tbody>
+      <tr><td class="text-start">台北 明徳（2025年10〜12月）</td><td>60</td><td>701</td><td>1.5</td><td>185</td></tr>
+      <tr><td class="text-start">台北 和平実験（2025年11月）</td><td>11</td><td>663</td><td>1.6</td><td>記載なし</td></tr>
+      <tr><td class="text-start">台北 政治大学附属（2026年1〜2月）</td><td>19</td><td>789</td><td>2.0</td><td>記載なし</td></tr>
+      <tr><td class="text-start">台中 龍泉（2026年1月）</td><td>15</td><td>低学年 670<br>高学年 758</td><td>1.4</td><td>256</td></tr>
+    </tbody>
+  </table>
+</div>
+<p class="small text-muted">いずれも1食の平均。上の3校は、どの学年の値かを明記していません。</p>
+<p>
+  エネルギーはどこも小学校の基準の範囲内で、野菜が平均2份に届いたのは1校だけでした。カルシウムは単純に比べられません。
+  龍泉では15日中11日が280〜286 mgに集まる一方、48 mgと89 mgの日もあり、計算方法が違う可能性があります。
+</p>
+<p>
+  <b>ナトリウムは注記を確認：</b>龍泉の値は1食120〜311 mgですが、「調味料を含まない」と書かれています。
+  台中の別の2校が使う2022年の献立表では717〜766 mgでした。低い数値だけを見て薄味とは判断できません。
+</p>
+
+<h2 id="japan">日本の学校給食との違い</h2>
+<div class="table-responsive">
+  <table class="table table-sm table-bordered align-middle text-center">
+    <thead class="table-light"><tr><th>1食あたり</th><th>台湾 4〜6年生</th><th>日本 10〜11歳</th></tr></thead>
+    <tbody>
+      <tr><td>エネルギー</td><td>720〜830 kcal</td><td>780 kcal</td></tr>
+      <tr><td>カルシウム</td><td>330 mg</td><td>360 mg</td></tr>
+      <tr><td>食塩相当量</td><td>約2 g（ナトリウム800 mg）</td><td>2 g未満</td></tr>
+      <tr><td>牛乳</td><td>目標は週3份、段階値は週1份</td><td>当サイトが調べた30食すべてにあり</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>
+  給食の牛乳1本（200 ml）のカルシウムは約230 mg。これだけで、明徳小学校の給食1食分の平均（185 mg）を上回ります。
+  日本の献立は<a href="/guide/japan-school-hospital-meals">学校給食と病院食の比較</a>で詳しく紹介しています。
+</p>
+
+<h2 id="home">牛乳がない日の補い方</h2>
+{{ ui.figure("calcium-foods") }}
+<p>
+  日本でも、夏休みや週末など給食のない日は牛乳が抜けやすくなります。台湾の推奨量は7〜9歳が1日800 mg、10〜12歳が1,000 mgです（日本の基準とは年齢の区切りと数値が異なります）。
+  昼食で185 mgとれたとすると、次の組み合わせで合計約907 mgになります。
+</p>
+<ul>
+  <li><b>朝食：</b>低脂肪牛乳1杯（230 mg）</li>
+  <li><b>おやつ：</b>低脂肪牛乳をもう1杯（230 mg）</li>
+  <li><b>夕食：</b>木綿豆腐100 gと小白菜100 g（約260 mg）</li>
+</ul>
+<p>
+  牛乳が苦手なら、木綿豆腐、豆干、青菜、黒ごまを組み合わせます。絹ごし豆腐と豆乳は少なめです。図は台湾の食品の値なので、日本の豆腐とは差があります。
+  1日のたんぱく質の目安は<a href="/protein">たんぱく質計算</a>、栄養の偏りは<a href="/guide/daily-nutrition-check">不足しやすい栄養素の解説</a>で確認できます。
+</p>
+
+<h2 id="limits">限界と注意点</h2>
+<ul>
+  <li><b>主に4校のデータです：</b>台北と台中に限られ、台湾全体を代表するものではありません。</li>
+  <li><b>予定の献立で、実測値ではありません：</b>栄養価は業者や栄養士の計算値で、食べ残しもわかりません。</li>
+  <li><b>カルシウムの日別の分析は1校だけ：</b>最も詳しく公開していたため選びました。ほかの学校より劣るという意味ではありません。</li>
+  <li>牛乳、大豆、ごまのアレルギーや腎臓病などがあるお子さんは、医師や管理栄養士に相談してください。</li>
+</ul>
+<p class="small text-muted">当サイトは記事中の学校や業者と関係ありません。料理名は当サイトの訳で、一部を簡略にしています。</p>
+
+{% endblock %}
