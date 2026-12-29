@@ -1,0 +1,143 @@
+{% extends "article.html" %}
+{% import "_macros.html" as ui with context %}
+{# 图由 scripts/build_cooking_loss.py 生成；数字由本站根据日本食品标准成分表（八订）增补 2023 年计算 #}
+{% set blanch = "汆烫" if is_hant else "焯水" %}
+{% set broccoli = "青花菜" if is_hant else "西兰花" %}
+{% set cauliflower = "花椰菜" if is_hant else "菜花" %}
+{% set cabbage = "高丽菜" if is_hant else "圆白菜（卷心菜）" %}
+{% set bokchoy = "青江菜" if is_hant else "上海青" %}
+{% set carrot = "红萝卜" if is_hant else "胡萝卜" %}
+{% set potato = "马铃薯" if is_hant else "土豆" %}
+{% set snowpea = "豌豆荚" if is_hant else "荷兰豆" %}
+{% set gbean = "四季豆" %}
+{% set whitecab = "大白菜" %}
+{% block article_body %}
+
+<h2 id="answer">先说结论</h2>
+<div class="callout">
+  <ul>
+    <li><b>煮过再倒掉水，维生素 C 大约剩一半：</b>83 组蔬菜的中位数是 47%，叶酸 72%，钾 65%。</li>
+    <li><b>不是所有营养都怕煮：</b>维生素 K、钙和 β-胡萝卜素的中位数都在 93% 以上。</li>
+    <li><b>油炒留下的更多：</b>同样 12 种蔬菜，维生素 C 的中位数是水煮 38%、油炒 80%；钾是 50% 和 99%。</li>
+    <li><b>菠菜是例外：</b>先{{ blanch }}再炒，维生素 C 只剩 35%，和直接煮差不多，因为营养在{{ blanch }}时已经流失了。</li>
+  </ul>
+</div>
+<p>
+  “蔬菜一煮，营养就没了”，这话对了一半。日本文部科学省的食品成分表同时公布了很多蔬菜生的、煮的和炒的数值，还附上烹调前后的重量变化。
+  我们用这些数据算出了每种营养实际剩下多少，看看哪些菜可以放心煮，哪些更适合炒。
+</p>
+
+<h2 id="method">为什么不能直接比较每 100 克</h2>
+<p>营养表都是按每 100 克写的，但蔬菜煮过之后重量会变。以菠菜为例：</p>
+<div class="table-responsive">
+  <table class="table table-sm table-bordered align-middle text-center">
+    <thead class="table-light"><tr><th style="min-width:9em">菠菜</th><th>β-胡萝卜素</th><th>维生素 C</th><th>钾</th></tr></thead>
+    <tbody>
+      <tr><td>生的，每 100 克</td><td>4,200 μg</td><td>35 mg</td><td>690 mg</td></tr>
+      <tr><td>煮熟，每 100 克</td><td>5,400 μg</td><td>19 mg</td><td>490 mg</td></tr>
+      <tr><td>100 克生菠菜煮熟后（剩 70 克）</td><td>3,780 μg</td><td>13 mg</td><td>343 mg</td></tr>
+      <tr><td><b>实际保留</b></td><td><b>90%</b></td><td><b>38%</b></td><td><b>50%</b></td></tr>
+    </tbody>
+  </table>
+</div>
+<p>
+  只看前两行，会以为煮熟的菠菜胡萝卜素更多，其实只是水挤掉了、变浓缩了。把重量算进去，才知道真正剩多少：
+</p>
+<p class="ps-3"><b>保留率 = 煮后每 100 克的含量 × 煮后重量占比 ÷ 生的每 100 克的含量</b></p>
+<p>这也是成分表本身采用的计算方式。{{ broccoli }}则相反，煮后会吸水，100 克变成 111 克。</p>
+
+<h2 id="nutrients">哪些营养怕煮，哪些不怕</h2>
+{{ ui.figure("cooking-loss-median") }}
+<ul>
+  <li><b>最怕水的：</b>维生素 C、维生素 B1 和钾。它们容易溶进水里，维生素 C 还怕热。</li>
+  <li><b>居中的：</b>叶酸和镁，大约剩七成多。</li>
+  <li><b>几乎不受影响的：</b>维生素 K 和 β-胡萝卜素不溶于水，煮完基本还在菜里；大多数蔬菜的钙也是。</li>
+</ul>
+<p>
+  处理方式也有关系。成分表里有 30 组蔬菜（以叶菜为主）煮后要把水挤掉，维生素 C 的中位数只剩 37%，叶酸 49%；
+  其余 53 组多数只是沥干，分别是 64% 和 83%。两组蔬菜种类不同，不能把差距都算在挤水上，但叶菜确实更容易流失。
+</p>
+
+<h2 id="table">18 种常见蔬菜煮后还剩多少</h2>
+<p>都是用清水煮、把水倒掉的结果，按维生素 C 从高到低排列：</p>
+<div class="table-responsive">
+  <table class="table table-sm table-bordered align-middle text-center">
+    <thead class="table-light"><tr><th style="min-width:8em">蔬菜</th><th>维生素 C</th><th>叶酸</th><th>钾</th><th>煮后重量</th></tr></thead>
+    <tbody>
+      <tr><td>芦笋</td><td>100%</td><td>91%</td><td>92%</td><td>96%</td></tr>
+      <tr><td>{{ carrot }}（去皮）</td><td>87%</td><td>72%</td><td>70%</td><td>87%</td></tr>
+      <tr><td>南瓜</td><td>73%</td><td>89%</td><td>77%</td><td>98%</td></tr>
+      <tr><td>{{ snowpea }}</td><td>72%</td><td>75%</td><td>78%</td><td>98%</td></tr>
+      <tr><td>{{ gbean }}</td><td>70%</td><td>100%</td><td>98%</td><td>94%</td></tr>
+      <tr><td>白萝卜（去皮）</td><td>70%</td><td>86%</td><td>79%</td><td>86%</td></tr>
+      <tr><td>{{ cauliflower }}</td><td>65%</td><td>93%</td><td>53%</td><td>99%</td></tr>
+      <tr><td>洋葱</td><td>64%</td><td>65%</td><td>65%</td><td>89%</td></tr>
+      <tr><td>秋葵</td><td>62%</td><td>97%</td><td>97%</td><td>97%</td></tr>
+      <tr><td>小松菜</td><td>47%</td><td>69%</td><td>25%</td><td>88%</td></tr>
+      <tr><td>{{ bokchoy }}</td><td>44%</td><td>57%</td><td>68%</td><td>71%</td></tr>
+      <tr><td>{{ broccoli }}</td><td>44%</td><td>61%</td><td>51%</td><td>111%</td></tr>
+      <tr><td>{{ cabbage }}</td><td>40%</td><td>65%</td><td>43%</td><td>89%</td></tr>
+      <tr><td>菠菜</td><td>38%</td><td>37%</td><td>50%</td><td>70%</td></tr>
+      <tr><td>{{ whitecab }}</td><td>38%</td><td>50%</td><td>52%</td><td>72%</td></tr>
+      <tr><td>韭菜</td><td>36%</td><td>49%</td><td>49%</td><td>63%</td></tr>
+      <tr><td>莲藕</td><td>34%</td><td>52%</td><td>50%</td><td>91%</td></tr>
+      <tr><td>绿豆芽</td><td>24%</td><td>77%</td><td>26%</td><td>84%</td></tr>
+    </tbody>
+  </table>
+</div>
+<p class="small text-muted">超过 100% 的按 100% 处理。成分表的数值有四舍五入，含量低的营养素（如{{ carrot }}的维生素 C）误差较大。</p>
+<p>
+  整条或整荚下锅的芦笋、秋葵和{{ gbean }}流失较少；叶菜、豆芽和切片的莲藕流失最多。
+  叶片薄、切口多，和水接触的面积就大，营养也更容易跑掉。
+</p>
+
+<h2 id="methods">同一种菜，换个做法差多少</h2>
+{{ ui.figure("cooking-boil-vs-fry") }}
+<p>
+  12 种蔬菜里，10 种用油炒能留下更多维生素 C。炒的时候没有大量的水把营养带走，这是最主要的差别。
+  其中做法最多的是{{ broccoli }}：
+</p>
+<div class="table-responsive">
+  <table class="table table-sm table-bordered align-middle text-center">
+    <thead class="table-light"><tr><th style="min-width:6em">做法</th><th>维生素 C 剩余</th><th>100 克生重还有</th><th>叶酸</th><th>钾</th></tr></thead>
+    <tbody>
+      <tr><td>生</td><td>—</td><td>140 mg</td><td>—</td><td>—</td></tr>
+      <tr><td>微波炉加热</td><td>91%</td><td>127 mg</td><td>66%</td><td>99%</td></tr>
+      <tr><td>油炒</td><td>71%</td><td>99 mg</td><td>100%</td><td>97%</td></tr>
+      <tr><td>烤</td><td>59%</td><td>83 mg</td><td>100%</td><td>98%</td></tr>
+      <tr><td>水煮</td><td>44%</td><td>61 mg</td><td>61%</td><td>51%</td></tr>
+    </tbody>
+  </table>
+</div>
+<ul>
+  <li><b>保留率低，不代表含量低。</b>{{ broccoli }}煮过只剩 44%，但 100 克仍有约 61 毫克维生素 C，超过成人一天建议量（100 毫克）的一半。</li>
+  <li><b>微波不一定总是最好。</b>去皮{{ potato }}微波后维生素 C 剩 76%，水煮 62%，蒸 37%；带皮微波却只有 46%。时间和块的大小都会影响结果。</li>
+  <li><b>炒菜要把油算进去。</b>成分表的炒法用油约为菜重的 5%：100 克菜配 5 克油，大约多 45 kcal。</li>
+</ul>
+
+<h2 id="how">厨房里怎么做</h2>
+<ol>
+  <li><b>水溶性营养高的菜，优先快炒或微波。</b>{{ broccoli }}、{{ cabbage }}、韭菜、豆芽都适合；彩椒炒过之后维生素 C 几乎没有减少。</li>
+  <li><b>要煮就整棵下锅，煮好再切。</b>水少一点，时间短一点，切口越少流失越少。</li>
+  <li><b>菠菜还是建议先{{ blanch }}。</b>菠菜的草酸较多，{{ blanch }}可以去掉一部分。损失的维生素 C 用水果或彩椒补就好。</li>
+  <li><b>煮汤就把汤喝掉。</b>溶进水里的钾和一部分维生素还在汤里。不过汤要做得淡，否则盐会超标。</li>
+  <li><b>{{ carrot }}、南瓜不用担心煮。</b>胡萝卜素很稳定，和含油的菜一起吃更容易吸收。</li>
+</ol>
+<p>
+  需要限制钾的肾病患者情况正好相反：煮过再倒掉水，可以减少蔬菜里的钾。具体怎么吃，请听医生或营养师的安排。
+</p>
+<p>
+  比起做法，吃够量更重要。煮过的青菜多吃一些，再配一份水果，就能补上大部分差额。可以用<a href="/nutrition-check">营养自查工具</a>看看一天够不够，
+  或者从<a href="/guide/food-nutrient-map">食材营养地图</a>找出维生素 C 和叶酸高的食物。
+</p>
+
+<h2 id="limits">局限与注意事项</h2>
+<ul>
+  <li><b>这是标准条件下的数值。</b>水量多为菜重的 2～5 倍，煮多久、切多大、火力多大都会改变结果，家里做的不会完全一样。</li>
+  <li><b>油炒的对照只有 12 种菜，</b>微波和蒸的数据更少，不能推广到所有蔬菜。</li>
+  <li><b>先煮后炒的菜没有放进油炒比较。</b>菠菜和{{ bokchoy }}在成分表里是先{{ blanch }}再炒的。</li>
+  <li><b>没有计算汤里剩多少。</b>成分表把煮菜的水倒掉了，所以“流失”包括溶进水里的和被热破坏的两部分。</li>
+  <li><b>用的是日本的蔬菜，</b>品种和产地不同，含量会有差别；保留率的大致规律仍可参考。</li>
+</ul>
+
+{% endblock %}

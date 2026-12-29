@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 490" width="760" height="490" font-family="'PingFang TC','Microsoft JhengHei','Noto Sans TC','Noto Sans CJK TC',sans-serif" role="img">
+<title>維生素 C：水煮和油炒差多少</title>
+<desc>維生素 C：水煮和油炒差多少</desc>
+<rect width="760" height="490" fill="#ffffff"/>
+<text x="24" y="40" font-size="21" fill="#1f2937" text-anchor="start" font-weight="bold">維生素 C：水煮和油炒差多少</text>
+<text x="24" y="64" font-size="12.5" fill="#6b7280" text-anchor="start" font-weight="normal">以生的時候為 100%，烹調後還剩的比例</text>
+<circle cx="30" cy="86" r="6" fill="#e8833a"/>
+<text x="42" y="91" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">水煮（倒掉水）</text>
+<circle cx="226" cy="86" r="6" fill="#198754"/>
+<text x="238" y="91" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">油炒</text>
+<line x1="178.0" y1="110" x2="178.0" y2="436" stroke="#e5e7eb"/>
+<text x="178.0" y="453" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="normal">0%</text>
+<line x1="305.5" y1="110" x2="305.5" y2="436" stroke="#e5e7eb"/>
+<text x="305.5" y="453" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="normal">25%</text>
+<line x1="433.0" y1="110" x2="433.0" y2="436" stroke="#e5e7eb"/>
+<text x="433.0" y="453" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="normal">50%</text>
+<line x1="560.5" y1="110" x2="560.5" y2="436" stroke="#e5e7eb"/>
+<text x="560.5" y="453" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="normal">75%</text>
+<line x1="688.0" y1="110" x2="688.0" y2="436" stroke="#e5e7eb"/>
+<text x="688.0" y="453" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="normal">100%</text>
+<text x="166" y="127" font-size="12.5" fill="#1f2937" text-anchor="end" font-weight="normal">高麗菜</text>
+<line x1="382.0" y1="123" x2="682.9" y2="123" stroke="#cbd5e1" stroke-width="4"/>
+<circle cx="382.0" cy="123" r="6" fill="#e8833a"/>
+<circle cx="682.9" cy="123" r="6" fill="#198754"/>
+<text x="372.0" y="127" font-size="11.5" fill="#6b7280" text-anchor="end" font-weight="normal">40</text>
+<text x="692.9" y="127" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="normal">99</text>
+<text x="166" y="154" font-size="12.5" fill="#1f2937" text-anchor="end" font-weight="normal">韭菜</text>
+<line x1="361.6" y1="150" x2="647.2" y2="150" stroke="#cbd5e1" stroke-width="4"/>
+<circle cx="361.6" cy="150" r="6" fill="#e8833a"/>
+<circle cx="647.2" cy="150" r="6" fill="#198754"/>
+<text x="351.6" y="154" font-size="11.5" fill="#6b7280" text-anchor="end" font-weight="normal">36</text>
+<text x="657.2" y="154" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="normal">92</text>
+<text x="166" y="181" font-size="12.5" fill="#1f2937" text-anchor="end" font-weight="normal">綠豆芽</text>
+<line x1="300.4" y1="177" x2="565.6" y2="177" stroke="#cbd5e1" stroke-width="4"/>
+<circle cx="300.4" cy="177" r="6" fill="#e8833a"/>
+<circle cx="565.6" cy="177" r="6" fill="#198754"/>
+<text x="290.4" y="181" font-size="11.5" fill="#6b7280" text-anchor="end" font-weight="normal">24</text>
+<text x="575.6" y="181" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="normal">76</text>
+<text x="166" y="208" font-size="12.5" fill="#1f2937" text-anchor="end" font-weight="normal">黑豆芽（黑吉豆）</text>
+<line x1="264.7" y1="204" x2="509.5" y2="204" stroke="#cbd5e1" stroke-width="4"/>
+<circle cx="264.7" cy="204" r="6" fill="#e8833a"/>
+<circle cx="509.5" cy="204" r="6" fill="#198754"/>
+<text x="254.7" y="208" font-size="11.5" fill="#6b7280" text-anchor="end" font-weight="normal">17</text>
+<text x="519.5" y="208" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="normal">65</text>
+<text x="166" y="235" font-size="12.5" fill="#1f2937" text-anchor="end" font-weight="normal">大蔥（蔥白）</text>
+<line x1="540.1" y1="231" x2="688.0" y2="231" stroke="#cbd5e1" stroke-width="4"/>
+<circle cx="540.1" cy="231" r="6" fill="#e8833a"/>
+<circle cx="688.0" cy="231" r="6" fill="#198754"/>
+<text x="530.1" y="235" font-size="11.5" fill="#6b7280" text-anchor="end" font-weight="normal">71</text>
+<text x="698.0" y="235" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="normal">100</text>
+<text x="166" y="262" font-size="12.5" fill="#1f2937" text-anchor="end" font-weight="normal">豆苗</text>
+<line x1="285.1" y1="258" x2="433.0" y2="258" stroke="#cbd5e1" stroke-width="4"/>
+<circle cx="285.1" cy="258" r="6" fill="#e8833a"/>
+<circle cx="433.0" cy="258" r="6" fill="#198754"/>
+<text x="275.1" y="262" font-size="11.5" fill="#6b7280" text-anchor="end" font-weight="normal">21</text>
+<text x="443.0" y="262" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="normal">50</text>
+<text x="166" y="289" font-size="12.5" fill="#1f2937" text-anchor="end" font-weight="normal">青花菜</text>
+<line x1="402.4" y1="285" x2="540.1" y2="285" stroke="#cbd5e1" stroke-width="4"/>
+<circle cx="402.4" cy="285" r="6" fill="#e8833a"/>
+<circle cx="540.1" cy="285" r="6" fill="#198754"/>
+<text x="392.4" y="289" font-size="11.5" fill="#6b7280" text-anchor="end" font-weight="normal">44</text>
+<text x="550.1" y="289" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="normal">71</text>
+<text x="166" y="316" font-size="12.5" fill="#1f2937" text-anchor="end" font-weight="normal">洋蔥</text>
+<line x1="504.4" y1="312" x2="637.0" y2="312" stroke="#cbd5e1" stroke-width="4"/>
+<circle cx="504.4" cy="312" r="6" fill="#e8833a"/>
+<circle cx="637.0" cy="312" r="6" fill="#198754"/>
+<text x="494.4" y="316" font-size="11.5" fill="#6b7280" text-anchor="end" font-weight="normal">64</text>
+<text x="647.0" y="316" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="normal">90</text>
+<text x="166" y="343" font-size="12.5" fill="#1f2937" text-anchor="end" font-weight="normal">黃豆芽</text>
+<line x1="285.1" y1="339" x2="412.6" y2="339" stroke="#cbd5e1" stroke-width="4"/>
+<circle cx="285.1" cy="339" r="6" fill="#e8833a"/>
+<circle cx="412.6" cy="339" r="6" fill="#198754"/>
+<text x="275.1" y="343" font-size="11.5" fill="#6b7280" text-anchor="end" font-weight="normal">21</text>
+<text x="422.6" y="343" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="normal">46</text>
+<text x="166" y="370" font-size="12.5" fill="#1f2937" text-anchor="end" font-weight="normal">茄子</text>
+<line x1="305.5" y1="366" x2="371.8" y2="366" stroke="#cbd5e1" stroke-width="4"/>
+<circle cx="305.5" cy="366" r="6" fill="#e8833a"/>
+<circle cx="371.8" cy="366" r="6" fill="#198754"/>
+<text x="295.5" y="370" font-size="11.5" fill="#6b7280" text-anchor="end" font-weight="normal">25</text>
+<text x="381.8" y="370" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="normal">38</text>
+<text x="166" y="397" font-size="12.5" fill="#1f2937" text-anchor="end" font-weight="normal">紅蘿蔔（去皮）</text>
+<line x1="621.7" y1="393" x2="616.6" y2="393" stroke="#cbd5e1" stroke-width="4"/>
+<circle cx="621.7" cy="393" r="6" fill="#e8833a"/>
+<circle cx="616.6" cy="393" r="6" fill="#198754"/>
+<text x="606.6" y="397" font-size="11.5" fill="#6b7280" text-anchor="end" font-weight="normal">86</text>
+<text x="631.7" y="397" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="normal">87</text>
+<text x="166" y="424" font-size="12.5" fill="#1f2937" text-anchor="end" font-weight="normal">蘆筍</text>
+<line x1="688.0" y1="420" x2="606.4" y2="420" stroke="#cbd5e1" stroke-width="4"/>
+<circle cx="688.0" cy="420" r="6" fill="#e8833a"/>
+<circle cx="606.4" cy="420" r="6" fill="#198754"/>
+<text x="596.4" y="424" font-size="11.5" fill="#6b7280" text-anchor="end" font-weight="normal">84</text>
+<text x="698.0" y="424" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="normal">100</text>
+<text x="744" y="476" text-anchor="end" font-size="12" fill="#9ca3af">calmyhealth.com</text>
+</svg>
