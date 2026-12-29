@@ -1,0 +1,218 @@
+{% extends "article.html" %}
+{% import "_macros.html" as ui with context %}
+{# 图和表格数字由 scripts/build_sleep_age.py 生成；数据来自日本《社会生活基本调查》 #}
+{% block article_body %}
+
+<h2 id="answer">先说结论</h2>
+<div class="callout">
+  <ul>
+    <li><b>50 多岁睡得最少：</b>55–59 岁平均每天 7 小时 17 分，其中男性 7 小时 27 分，女性 7 小时 7 分。</li>
+    <li><b>45 岁以后女性睡得更短：</b>到 84 岁为止，每个年龄段都比男性少约 20 分钟。</li>
+    <li><b>平日睡不到 7 小时的人：</b>25–29 岁约四分之一，50–54 岁超过四成。</li>
+    <li><b>15–19 岁平日和周日差得最多：</b>平日 7 小时 32 分，周日 9 小时 9 分，相差 97 分钟。</li>
+  </ul>
+</div>
+<p>
+  别人都睡几个小时？只问“你平时睡多久”，得到的往往是凭印象的回答。日本每五年做一次的《社会生活基本调查》用的是另一种办法：请 10 岁以上的约 19 万人，
+  以 15 分钟为单位记下连续两天做了什么。我们用 2021 年的这份记录，整理出各年龄段的睡眠时间、分布和作息时刻。这里的睡眠包括午睡和打盹。
+</p>
+
+<h2 id="average">各年龄段平均睡多久</h2>
+{{ ui.figure("sleep-age-mean") }}
+<div class="table-responsive">
+  <table class="table table-sm table-bordered align-middle text-center">
+    <thead class="table-light"><tr><th style="min-width:6em">年龄</th><th>男性<br><span class="fw-normal small">一周平均</span></th><th>女性<br><span class="fw-normal small">一周平均</span></th><th>平日</th><th>周六</th><th>周日</th></tr></thead>
+    <tbody>
+      <tr><td>10–14 岁</td><td>8:45</td><td>8:45</td><td>8:27</td><td>9:15</td><td>9:43</td></tr>
+      <tr><td>15–19 岁</td><td>7:56</td><td>7:57</td><td>7:32</td><td>8:43</td><td>9:09</td></tr>
+      <tr><td>20–24 岁</td><td>8:24</td><td>8:20</td><td>8:07</td><td>8:47</td><td>9:12</td></tr>
+      <tr><td>25–29 岁</td><td>8:00</td><td>8:15</td><td>7:51</td><td>8:36</td><td>9:00</td></tr>
+      <tr><td>30–34 岁</td><td>8:00</td><td>8:07</td><td>7:48</td><td>8:31</td><td>8:53</td></tr>
+      <tr><td>35–39 岁</td><td>7:52</td><td>7:51</td><td>7:35</td><td>8:16</td><td>8:46</td></tr>
+      <tr><td>40–44 岁</td><td>7:42</td><td>7:35</td><td>7:23</td><td>8:08</td><td>8:27</td></tr>
+      <tr><td>45–49 岁</td><td>7:37</td><td>7:18</td><td>7:13</td><td>7:49</td><td>8:19</td></tr>
+      <tr><td>50–54 岁</td><td>7:33</td><td>7:08</td><td>7:06</td><td>7:45</td><td>8:06</td></tr>
+      <tr><td>55–59 岁</td><td>7:27</td><td>7:07</td><td>7:06</td><td>7:32</td><td>7:53</td></tr>
+      <tr><td>60–64 岁</td><td>7:32</td><td>7:14</td><td>7:15</td><td>7:35</td><td>7:52</td></tr>
+      <tr><td>65–69 岁</td><td>7:46</td><td>7:24</td><td>7:30</td><td>7:42</td><td>7:55</td></tr>
+      <tr><td>70–74 岁</td><td>8:06</td><td>7:43</td><td>7:50</td><td>7:59</td><td>8:06</td></tr>
+      <tr><td>75–79 岁</td><td>8:25</td><td>8:02</td><td>8:10</td><td>8:15</td><td>8:22</td></tr>
+      <tr><td>80–84 岁</td><td>8:48</td><td>8:28</td><td>8:36</td><td>8:33</td><td>8:41</td></tr>
+      <tr><td>85 岁以上</td><td>9:25</td><td>9:17</td><td>9:17</td><td>9:25</td><td>9:30</td></tr>
+    </tbody>
+  </table>
+</div>
+<p class="small text-muted">单位为“小时:分”。平日、周六、周日三列是男女合计。</p>
+<ul>
+  <li><b>先变短，再变长。</b>从 20 多岁到 50 多岁一路缩短，60 岁以后又逐渐变长。</li>
+  <li><b>25–34 岁是女性睡得更长，</b>45 岁以后反过来，50–54 岁时女性少睡 25 分钟。</li>
+  <li><b>高龄者睡得长，不等于睡得好。</b>数字里有午睡，而且后面会看到，70 岁以上有三分之一的人经常夜里醒来好几次。</li>
+</ul>
+
+<h2 id="rank">你在同龄人里排在哪里</h2>
+<p>平均值看不出个人差异，所以再看平日里睡 6 小时、7 小时的人各有多少。</p>
+{{ ui.figure("sleep-age-dist") }}
+<div class="table-responsive">
+  <table class="table table-sm table-bordered align-middle text-center">
+    <thead class="table-light"><tr><th style="min-width:6em">年龄</th><th>不到 6 小时</th><th>不到 7 小时</th><th>8 小时以上</th><th>9 小时以上</th></tr></thead>
+    <tbody>
+      <tr><td>15–19 岁</td><td>10%</td><td>32%</td><td>37%</td><td>15%</td></tr>
+      <tr><td>20–24 岁</td><td>7%</td><td>20%</td><td>52%</td><td>28%</td></tr>
+      <tr><td>25–29 岁</td><td>7%</td><td>25%</td><td>47%</td><td>23%</td></tr>
+      <tr><td>30–34 岁</td><td>8%</td><td>27%</td><td>45%</td><td>23%</td></tr>
+      <tr><td>35–39 岁</td><td>10%</td><td>31%</td><td>42%</td><td>18%</td></tr>
+      <tr><td>40–44 岁</td><td>11%</td><td>33%</td><td>34%</td><td>14%</td></tr>
+      <tr><td>45–49 岁</td><td>14%</td><td>39%</td><td>30%</td><td>11%</td></tr>
+      <tr><td>50–54 岁</td><td>16%</td><td>42%</td><td>26%</td><td>10%</td></tr>
+      <tr><td>55–59 岁</td><td>14%</td><td>42%</td><td>26%</td><td>10%</td></tr>
+      <tr><td>60–64 岁</td><td>12%</td><td>36%</td><td>31%</td><td>10%</td></tr>
+      <tr><td>65 岁以上</td><td>5%</td><td>18%</td><td>57%</td><td>29%</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>
+  举个例子：50 岁的人平日睡 6 个半小时，听起来很少，但同龄人里有 42% 都不到 7 小时。如果只睡 5 个半小时，就属于最少的 16%。
+</p>
+<p>
+  不过，和同龄人差不多，不代表已经睡够。美国国家睡眠基金会建议 18–64 岁睡 7–9 小时，14–17 岁睡 8–10 小时。
+  对照上表，15–19 岁的人平日有 63% 不到 8 小时。
+</p>
+<a class="tool-cta" href="/sleep-need">→ 估算你自己需要睡多久</a>
+
+<h2 id="clock">几点睡、几点起</h2>
+{{ ui.figure("sleep-age-clock") }}
+<div class="table-responsive">
+  <table class="table table-sm table-bordered align-middle text-center text-nowrap">
+    <thead class="table-light"><tr><th style="min-width:6em">年龄</th><th>平日<br>就寝</th><th>平日<br>起床</th><th>周六<br>就寝</th><th>周日<br>起床</th><th>周日<br>晚起<br><span class="fw-normal small">（分钟）</span></th></tr></thead>
+    <tbody>
+      <tr><td>10–14 岁</td><td>22:19</td><td>6:40</td><td>22:25</td><td>7:49</td><td>69</td></tr>
+      <tr><td>15–19 岁</td><td>23:42</td><td>7:03</td><td>23:48</td><td>8:41</td><td>98</td></tr>
+      <tr><td>20–24 岁</td><td>0:10</td><td>8:02</td><td>0:09</td><td>9:06</td><td>64</td></tr>
+      <tr><td>25–29 岁</td><td>23:49</td><td>7:23</td><td>23:56</td><td>8:32</td><td>69</td></tr>
+      <tr><td>30–34 岁</td><td>23:37</td><td>7:09</td><td>23:29</td><td>8:05</td><td>56</td></tr>
+      <tr><td>35–39 岁</td><td>23:24</td><td>6:52</td><td>23:22</td><td>7:49</td><td>57</td></tr>
+      <tr><td>40–44 岁</td><td>23:21</td><td>6:36</td><td>23:14</td><td>7:28</td><td>52</td></tr>
+      <tr><td>45–49 岁</td><td>23:23</td><td>6:28</td><td>23:24</td><td>7:20</td><td>52</td></tr>
+      <tr><td>50–54 岁</td><td>23:17</td><td>6:18</td><td>23:22</td><td>7:08</td><td>50</td></tr>
+      <tr><td>55–59 岁</td><td>23:12</td><td>6:13</td><td>23:13</td><td>6:53</td><td>40</td></tr>
+      <tr><td>60–64 岁</td><td>22:59</td><td>6:11</td><td>22:57</td><td>6:41</td><td>30</td></tr>
+      <tr><td>65–69 岁</td><td>22:43</td><td>6:10</td><td>22:44</td><td>6:31</td><td>21</td></tr>
+      <tr><td>70–74 岁</td><td>22:32</td><td>6:15</td><td>22:29</td><td>6:26</td><td>11</td></tr>
+      <tr><td>75–79 岁</td><td>22:14</td><td>6:19</td><td>22:10</td><td>6:24</td><td>5</td></tr>
+      <tr><td>80–84 岁</td><td>21:58</td><td>6:22</td><td>22:04</td><td>6:29</td><td>7</td></tr>
+      <tr><td>85 岁以上</td><td>21:41</td><td>6:44</td><td>21:40</td><td>6:45</td><td>1</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>
+  可以看到，周六晚上并没有明显晚睡，多数年龄段和平日只差几分钟。周末多出来的睡眠，主要来自早上晚起。
+  15–19 岁的人周日平均晚起 98 分钟，20–59 岁晚起 40–69 分钟，75 岁以后几乎没有差别。
+</p>
+<p>
+  周日睡到很晚，当晚就容易睡不着，周一早上更难起。如果你每个周末都要多睡一个多小时，很可能是平日睡得不够，
+  先把平日的就寝时间提前 15–30 分钟，不要等到周末再一次补回来。具体做法见<a href="/guide/sleep-debt-nap">睡眠债怎么补</a>。
+</p>
+
+<h2 id="phone">用手机越久，睡得越少吗</h2>
+<p>
+  这项调查还记录了当天用手机、电脑等设备的总时长。直接比较并不公平，因为不用手机的人有一半以上超过 65 岁，而老年人本来就睡得长。
+  我们按同样的年龄构成重新计算，结果是：
+</p>
+<div class="table-responsive">
+  <table class="table table-sm table-bordered align-middle text-center">
+    <thead class="table-light"><tr><th>当天使用时间</th><th>原始平均</th><th>调整年龄后</th></tr></thead>
+    <tbody>
+      <tr><td>没有使用</td><td>8:23</td><td>8:16</td></tr>
+      <tr><td>不到 1 小时</td><td>7:49</td><td>7:56</td></tr>
+      <tr><td>1–3 小时</td><td>7:45</td><td>7:49</td></tr>
+      <tr><td>3–6 小时</td><td>7:41</td><td>7:42</td></tr>
+      <tr><td>6–12 小时</td><td>7:43</td><td>7:42</td></tr>
+      <tr><td>12 小时以上</td><td>7:20</td><td>7:24</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>
+  调整之后，用得越久睡得越少的趋势仍然在，但从不到 1 小时到 6–12 小时，只差 14 分钟。差得明显的是两头：完全不用的人和用 12 小时以上的人。
+  不过，两件事同时出现，不能证明就是手机造成的。表里没有区分工作和娱乐，工作一整天都对着电脑的人也算在内。
+</p>
+
+<h2 id="why">为什么很多人还是觉得没睡够</h2>
+<p>
+  日志里，平日睡不到 6 小时的人不到一成。可是在日本厚生劳动省 2024 年的健康调查里，请大家回答最近一个月平均睡多久，选“不到 6 小时”的却接近四成：
+</p>
+<div class="table-responsive">
+  <table class="table table-sm table-bordered align-middle text-center">
+    <thead class="table-light"><tr><th style="min-width:6em">年龄</th><th>自己估计<br><span class="fw-normal small">2024 年问卷</span></th><th>时间日志<br><span class="fw-normal small">2021 年平日</span></th></tr></thead>
+    <tbody>
+      <tr><td>20–29 岁</td><td>31%</td><td>7%</td></tr>
+      <tr><td>30–39 岁</td><td>37%</td><td>9%</td></tr>
+      <tr><td>40–49 岁</td><td>43%</td><td>13%</td></tr>
+      <tr><td>50–59 岁</td><td>49%</td><td>15%</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>
+  两项调查的年份和问法都不同，不能简单说谁对谁错。可能的原因包括：日志把午睡、打盹都算进去，躺下后还没睡着的时间也容易被记成睡眠；而回答问卷时，人往往先想到睡得差的那几天。
+  所以，<b>拿自己和前面的表比较时，请把午睡和躺在床上的时间也算进去。</b>
+</p>
+<p>那么，是什么让人睡不够？同一项健康调查 2025 年的结果是：</p>
+<div class="table-responsive">
+  <table class="table table-sm table-bordered align-middle text-center">
+    <thead class="table-light"><tr><th style="min-width:6em">年龄</th><th>觉得睡眠时间不够</th><th>夜里醒来好几次</th><th>睡前玩手机、游戏</th><th>工作影响睡眠</th></tr></thead>
+    <tbody>
+      <tr><td>20–29 岁</td><td>35%</td><td>5%</td><td>46%</td><td>25%</td></tr>
+      <tr><td>30–39 岁</td><td>35%</td><td>20%</td><td>41%</td><td>33%</td></tr>
+      <tr><td>40–49 岁</td><td>33%</td><td>21%</td><td>33%</td><td>33%</td></tr>
+      <tr><td>50–59 岁</td><td>34%</td><td>25%</td><td>24%</td><td>34%</td></tr>
+      <tr><td>60–69 岁</td><td>23%</td><td>30%</td><td>17%</td><td>16%</td></tr>
+      <tr><td>70 岁以上</td><td>16%</td><td>33%</td><td>4%</td><td>4%</td></tr>
+    </tbody>
+  </table>
+</div>
+<p class="small text-muted">前两列是一周出现 3 次以上的人；后两列是认为它妨碍睡眠的人。可以多选。</p>
+<ul>
+  <li><b>20–39 岁：</b>最大的妨碍是睡前的手机和游戏，先试着固定一个放下手机的时间。</li>
+  <li><b>40–59 岁：</b>工作的影响和手机差不多，甚至更大。30 多岁的女性还有三成提到育儿。</li>
+  <li><b>60 岁以上：</b>问题从“睡不够”变成“睡不连续”。这时提早上床往往没有帮助，日本的睡眠指南建议老年人躺在床上的时间不要超过 8 小时。</li>
+</ul>
+<p>如果每周有好几天睡不好，又持续了一个月以上，或者家人发现你睡觉时会停止呼吸，请去看医生，不要只靠调整作息。</p>
+
+<h2 id="trend">45 年来，睡眠变短了吗</h2>
+<div class="table-responsive">
+  <table class="table table-sm table-bordered align-middle text-center">
+    <thead class="table-light"><tr><th style="min-width:6em">年龄</th><th>1976</th><th>1991</th><th>2006</th><th>2016</th><th>2021</th></tr></thead>
+    <tbody>
+      <tr><td>20–24 岁</td><td>8:02</td><td>7:42</td><td>7:51</td><td>7:58</td><td>8:22</td></tr>
+      <tr><td>30–39 岁</td><td>7:53</td><td>7:27</td><td>7:27</td><td>7:34</td><td>7:57</td></tr>
+      <tr><td>40–49 岁</td><td>7:49</td><td>7:22</td><td>7:07</td><td>7:12</td><td>7:33</td></tr>
+      <tr><td>50–59 岁</td><td>7:57</td><td>7:33</td><td>7:16</td><td>7:03</td><td>7:19</td></tr>
+      <tr><td>60–64 岁</td><td>8:18</td><td>7:53</td><td>7:37</td><td>7:20</td><td>7:23</td></tr>
+      <tr><td>70 岁以上</td><td>9:32</td><td>8:53</td><td>8:38</td><td>8:23</td><td>8:23</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>
+  从 1976 年到 2016 年，年龄越大的人减少得越多：20–24 岁只少了 4 分钟，50 多岁少了 54 分钟，70 岁以上少了 69 分钟。2021 年多数年龄段又变长，20–49 岁多了 20 分钟以上，60 岁以上则几乎没变。
+</p>
+<p>
+  2021 年正值新冠疫情期间，外出和通勤都比平时少。同一份调查里，平日在家办公的人比不在家办公的人多睡 18 分钟。这个回升能不能持续，要等 2026 年的调查结果公布才知道。
+</p>
+{% if not is_hant %}
+<h2 id="china">和中国的数据比</h2>
+<p>
+  国家统计局 2024 年的第三次全国时间利用调查显示，中国居民“睡觉休息”平均每天 9 小时 46 分钟，比日本的 7 小时 54 分长得多。
+  但中国的数字包括闭眼短时休息，调查对象从 6 岁开始，日本则从 10 岁开始，所以差距里有一部分来自统计口径，不能理解为中国人每晚多睡将近两小时。
+  公报没有单独公布各年龄段的睡觉时间，因此本文的年龄对照只能用日本数据。
+</p>
+{% endif %}
+<h2 id="limits">数据说明和局限</h2>
+<ul>
+  <li><b>来源：</b>睡眠时间、分布和作息时刻都来自 2021 年 10 月 16–24 日的调查，睡眠分布只有 15 岁以上的平日数据。</li>
+  <li><b>本站计算的部分：</b>分布的百分比、男女合计、周日与平日的差、按年龄调整后的手机使用比较。调整时以全体受访者代表的人口为标准，分 14 个年龄段加权。</li>
+  <li><b>核对：</b>用各年龄段的人口加权算回总平均，与公布的 7 小时 54 分一致。</li>
+  <li><b>就寝时刻：</b>平均值会受夜班和很晚才睡的人影响。周日起床和周六就寝来自不同的人，不是跟踪同一批人。</li>
+  <li><b>2025 年的健康调查样本较小：</b>20 多岁只有 337 人，几个百分点的差别没有意义。</li>
+  <li><b>这是日本人的数据。</b>{% if is_hant %}台湾的上班、上学时间和午睡习惯都不同，只能当作参考。{% else %}上班、上学时间和午睡习惯不同，其他地方的人只能作参考。{% endif %}</li>
+</ul>
+
+{% endblock %}

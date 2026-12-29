@@ -1,0 +1,211 @@
+{% extends "ja/article.html" %}
+{% import "ja/_macros.html" as ui with context %}
+{# 図と表の数値は scripts/build_sleep_age.py で生成。出典は社会生活基本調査 #}
+{% block article_body %}
+
+<h2 id="answer">まず結論</h2>
+<div class="callout">
+  <ul>
+    <li><b>いちばん短いのは50代後半：</b>55〜59歳の平均は7時間17分。男性は7時間27分、女性は7時間7分です。</li>
+    <li><b>45歳を過ぎると女性のほうが短い：</b>84歳まで、どの年齢層でも男性より約20分短くなっています。</li>
+    <li><b>平日に7時間眠っていない人：</b>25〜29歳では約4人に1人、50〜54歳では4割を超えます。</li>
+    <li><b>平日と日曜の差が最も大きいのは15〜19歳：</b>平日7時間32分に対し、日曜は9時間9分。97分の差があります。</li>
+  </ul>
+</div>
+<p>
+  この記事では、総務省の社会生活基本調査（2021年）を使って、年齢別の睡眠時間と分布、寝る時刻と起きる時刻をまとめました。
+  10歳以上の約19万人が、連続する2日間の行動を15分単位で記録した調査です。睡眠には昼寝や仮眠も含まれます。
+</p>
+
+<h2 id="average">年齢別の平均睡眠時間</h2>
+{{ ui.figure("sleep-age-mean") }}
+<div class="table-responsive">
+  <table class="table table-sm table-bordered align-middle text-center">
+    <thead class="table-light"><tr><th style="min-width:6em">年齢</th><th>男性<br><span class="fw-normal small">週平均</span></th><th>女性<br><span class="fw-normal small">週平均</span></th><th>平日</th><th>土曜</th><th>日曜</th></tr></thead>
+    <tbody>
+      <tr><td>10〜14歳</td><td>8:45</td><td>8:45</td><td>8:27</td><td>9:15</td><td>9:43</td></tr>
+      <tr><td>15〜19歳</td><td>7:56</td><td>7:57</td><td>7:32</td><td>8:43</td><td>9:09</td></tr>
+      <tr><td>20〜24歳</td><td>8:24</td><td>8:20</td><td>8:07</td><td>8:47</td><td>9:12</td></tr>
+      <tr><td>25〜29歳</td><td>8:00</td><td>8:15</td><td>7:51</td><td>8:36</td><td>9:00</td></tr>
+      <tr><td>30〜34歳</td><td>8:00</td><td>8:07</td><td>7:48</td><td>8:31</td><td>8:53</td></tr>
+      <tr><td>35〜39歳</td><td>7:52</td><td>7:51</td><td>7:35</td><td>8:16</td><td>8:46</td></tr>
+      <tr><td>40〜44歳</td><td>7:42</td><td>7:35</td><td>7:23</td><td>8:08</td><td>8:27</td></tr>
+      <tr><td>45〜49歳</td><td>7:37</td><td>7:18</td><td>7:13</td><td>7:49</td><td>8:19</td></tr>
+      <tr><td>50〜54歳</td><td>7:33</td><td>7:08</td><td>7:06</td><td>7:45</td><td>8:06</td></tr>
+      <tr><td>55〜59歳</td><td>7:27</td><td>7:07</td><td>7:06</td><td>7:32</td><td>7:53</td></tr>
+      <tr><td>60〜64歳</td><td>7:32</td><td>7:14</td><td>7:15</td><td>7:35</td><td>7:52</td></tr>
+      <tr><td>65〜69歳</td><td>7:46</td><td>7:24</td><td>7:30</td><td>7:42</td><td>7:55</td></tr>
+      <tr><td>70〜74歳</td><td>8:06</td><td>7:43</td><td>7:50</td><td>7:59</td><td>8:06</td></tr>
+      <tr><td>75〜79歳</td><td>8:25</td><td>8:02</td><td>8:10</td><td>8:15</td><td>8:22</td></tr>
+      <tr><td>80〜84歳</td><td>8:48</td><td>8:28</td><td>8:36</td><td>8:33</td><td>8:41</td></tr>
+      <tr><td>85歳以上</td><td>9:25</td><td>9:17</td><td>9:17</td><td>9:25</td><td>9:30</td></tr>
+    </tbody>
+  </table>
+</div>
+<p class="small text-muted">単位は「時間:分」。平日・土曜・日曜は男女計です。</p>
+<ul>
+  <li><b>短くなってから、また長くなる。</b>20代から50代にかけて短くなり、60歳を過ぎると少しずつ長くなります。</li>
+  <li><b>25〜34歳は女性のほうが長い。</b>45歳以降は逆転し、50〜54歳では女性が25分短くなります。</li>
+  <li><b>高齢者の睡眠が長くても、よく眠れているとは限りません。</b>昼寝も含まれるうえ、70歳以上の3人に1人は、夜中に何度も起きる日が週3回以上あります。</li>
+</ul>
+
+<h2 id="rank">同年代の中で、自分はどのあたり？</h2>
+<p>平均だけでは個人差がわかりません。平日の睡眠が6時間、7時間に届かない人の割合を見てみます。</p>
+{{ ui.figure("sleep-age-dist") }}
+<div class="table-responsive">
+  <table class="table table-sm table-bordered align-middle text-center">
+    <thead class="table-light"><tr><th style="min-width:6em">年齢</th><th>6時間未満</th><th>7時間未満</th><th>8時間以上</th><th>9時間以上</th></tr></thead>
+    <tbody>
+      <tr><td>15〜19歳</td><td>10%</td><td>32%</td><td>37%</td><td>15%</td></tr>
+      <tr><td>20〜24歳</td><td>7%</td><td>20%</td><td>52%</td><td>28%</td></tr>
+      <tr><td>25〜29歳</td><td>7%</td><td>25%</td><td>47%</td><td>23%</td></tr>
+      <tr><td>30〜34歳</td><td>8%</td><td>27%</td><td>45%</td><td>23%</td></tr>
+      <tr><td>35〜39歳</td><td>10%</td><td>31%</td><td>42%</td><td>18%</td></tr>
+      <tr><td>40〜44歳</td><td>11%</td><td>33%</td><td>34%</td><td>14%</td></tr>
+      <tr><td>45〜49歳</td><td>14%</td><td>39%</td><td>30%</td><td>11%</td></tr>
+      <tr><td>50〜54歳</td><td>16%</td><td>42%</td><td>26%</td><td>10%</td></tr>
+      <tr><td>55〜59歳</td><td>14%</td><td>42%</td><td>26%</td><td>10%</td></tr>
+      <tr><td>60〜64歳</td><td>12%</td><td>36%</td><td>31%</td><td>10%</td></tr>
+      <tr><td>65歳以上</td><td>5%</td><td>18%</td><td>57%</td><td>29%</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>
+  たとえば50歳で平日の睡眠が6時間半なら、短いと感じるかもしれませんが、同年代の42%が7時間未満です。5時間半なら、最も短い16%に入ります。
+</p>
+<p>
+  ただし、同年代と同じくらいでも、足りているとは限りません。厚生労働省の「健康づくりのための睡眠ガイド2023」は、成人は6時間以上を目安に必要な睡眠を確保し、
+  中学・高校生は8〜10時間を参考にするよう、すすめています。15〜19歳では、平日に8時間眠っていない人が63%います。
+</p>
+
+<h2 id="clock">何時に寝て、何時に起きている？</h2>
+{{ ui.figure("sleep-age-clock") }}
+<div class="table-responsive">
+  <table class="table table-sm table-bordered align-middle text-center text-nowrap">
+    <thead class="table-light"><tr><th style="min-width:6em">年齢</th><th>平日<br>就寝</th><th>平日<br>起床</th><th>土曜<br>就寝</th><th>日曜<br>起床</th><th>日曜<br>寝坊<br><span class="fw-normal small">（分）</span></th></tr></thead>
+    <tbody>
+      <tr><td>10〜14歳</td><td>22:19</td><td>6:40</td><td>22:25</td><td>7:49</td><td>69</td></tr>
+      <tr><td>15〜19歳</td><td>23:42</td><td>7:03</td><td>23:48</td><td>8:41</td><td>98</td></tr>
+      <tr><td>20〜24歳</td><td>0:10</td><td>8:02</td><td>0:09</td><td>9:06</td><td>64</td></tr>
+      <tr><td>25〜29歳</td><td>23:49</td><td>7:23</td><td>23:56</td><td>8:32</td><td>69</td></tr>
+      <tr><td>30〜34歳</td><td>23:37</td><td>7:09</td><td>23:29</td><td>8:05</td><td>56</td></tr>
+      <tr><td>35〜39歳</td><td>23:24</td><td>6:52</td><td>23:22</td><td>7:49</td><td>57</td></tr>
+      <tr><td>40〜44歳</td><td>23:21</td><td>6:36</td><td>23:14</td><td>7:28</td><td>52</td></tr>
+      <tr><td>45〜49歳</td><td>23:23</td><td>6:28</td><td>23:24</td><td>7:20</td><td>52</td></tr>
+      <tr><td>50〜54歳</td><td>23:17</td><td>6:18</td><td>23:22</td><td>7:08</td><td>50</td></tr>
+      <tr><td>55〜59歳</td><td>23:12</td><td>6:13</td><td>23:13</td><td>6:53</td><td>40</td></tr>
+      <tr><td>60〜64歳</td><td>22:59</td><td>6:11</td><td>22:57</td><td>6:41</td><td>30</td></tr>
+      <tr><td>65〜69歳</td><td>22:43</td><td>6:10</td><td>22:44</td><td>6:31</td><td>21</td></tr>
+      <tr><td>70〜74歳</td><td>22:32</td><td>6:15</td><td>22:29</td><td>6:26</td><td>11</td></tr>
+      <tr><td>75〜79歳</td><td>22:14</td><td>6:19</td><td>22:10</td><td>6:24</td><td>5</td></tr>
+      <tr><td>80〜84歳</td><td>21:58</td><td>6:22</td><td>22:04</td><td>6:29</td><td>7</td></tr>
+      <tr><td>85歳以上</td><td>21:41</td><td>6:44</td><td>21:40</td><td>6:45</td><td>1</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>
+  土曜の夜も、寝る時刻は平日とほとんど変わりません。週末に睡眠が増えるのは、おもに朝遅くまで寝ているからです。
+  日曜の起床は、15〜19歳で平均98分、20〜59歳で40〜69分遅くなります。75歳以上ではほとんど差がありません。
+</p>
+<p>
+  日曜に遅くまで寝ていると、その夜は寝つきにくく、月曜の朝がつらくなります。毎週末1時間以上長く寝ているなら、平日の睡眠が足りていないサインかもしれません。
+  まずは平日の就寝を15〜30分早めてみてください。起きる時刻から逆算した就寝時刻は<a href="/guide/sleep-cycle-90-minutes">睡眠サイクルの記事</a>にまとめています。
+</p>
+<a class="tool-cta" href="/sleep">→ 起きたい時刻から、寝る時刻を計算する</a>
+
+<h2 id="phone">スマホを長く使う人ほど、睡眠は短い？</h2>
+<p>
+  調査では、スマートフォンやパソコンなどをその日に使った時間も聞いています。使わない人には高齢者が多く、高齢者はもともと睡眠が長いので、そのまま比べると差が大きく見えます。
+  そこで、年齢構成をそろえて計算し直しました。
+</p>
+<div class="table-responsive">
+  <table class="table table-sm table-bordered align-middle text-center">
+    <thead class="table-light"><tr><th>その日の使用時間</th><th>もとの平均</th><th>年齢をそろえた平均</th></tr></thead>
+    <tbody>
+      <tr><td>使わなかった</td><td>8:23</td><td>8:16</td></tr>
+      <tr><td>1時間未満</td><td>7:49</td><td>7:56</td></tr>
+      <tr><td>1〜3時間</td><td>7:45</td><td>7:49</td></tr>
+      <tr><td>3〜6時間</td><td>7:41</td><td>7:42</td></tr>
+      <tr><td>6〜12時間</td><td>7:43</td><td>7:42</td></tr>
+      <tr><td>12時間以上</td><td>7:20</td><td>7:24</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>
+  年齢をそろえても、長く使う人ほど睡眠が短い傾向は残ります。ただ、1時間未満と6〜12時間の差は14分です。差が目立つのは、まったく使わない人と12時間以上使う人でした。
+  これは同時に起きているというだけで、スマホが原因だとは言えません。仕事と娯楽は区別されていないので、一日中パソコンで働く人も含まれます。
+</p>
+
+<h2 id="why">それでも「寝不足」と感じるのはなぜ？</h2>
+<p>
+  この記録では、平日の睡眠が6時間未満の人は1割弱です。ところが、2024年の国民健康・栄養調査で「ここ1か月の平均睡眠時間」を聞くと、6時間未満と答えた人は4割近くにのぼります。
+</p>
+<div class="table-responsive">
+  <table class="table table-sm table-bordered align-middle text-center">
+    <thead class="table-light"><tr><th style="min-width:6em">年齢</th><th>自己申告<br><span class="fw-normal small">2024年の質問票</span></th><th>生活時間の記録<br><span class="fw-normal small">2021年・平日</span></th></tr></thead>
+    <tbody>
+      <tr><td>20代</td><td>31%</td><td>7%</td></tr>
+      <tr><td>30代</td><td>37%</td><td>9%</td></tr>
+      <tr><td>40代</td><td>43%</td><td>13%</td></tr>
+      <tr><td>50代</td><td>49%</td><td>15%</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>
+  調査の年も聞き方も違うため、どちらが正しいとは言えません。考えられる理由は、記録のほうには昼寝が含まれること、布団に入ってから眠るまでの時間も睡眠と書かれやすいこと、
+  質問票ではよく眠れなかった日を思い出しやすいことなどです。<b>この記事の表と比べるときは、昼寝や布団の中にいた時間も足してください。</b>
+</p>
+<p>では、何が睡眠を妨げているのでしょうか。2025年の同じ調査の結果です。</p>
+<div class="table-responsive">
+  <table class="table table-sm table-bordered align-middle text-center">
+    <thead class="table-light"><tr><th style="min-width:6em">年齢</th><th>睡眠時間が足りない</th><th>夜中に何度も起きる</th><th>寝る前のスマホ・ゲーム</th><th>仕事</th></tr></thead>
+    <tbody>
+      <tr><td>20代</td><td>35%</td><td>5%</td><td>46%</td><td>25%</td></tr>
+      <tr><td>30代</td><td>35%</td><td>20%</td><td>41%</td><td>33%</td></tr>
+      <tr><td>40代</td><td>33%</td><td>21%</td><td>33%</td><td>33%</td></tr>
+      <tr><td>50代</td><td>34%</td><td>25%</td><td>24%</td><td>34%</td></tr>
+      <tr><td>60代</td><td>23%</td><td>30%</td><td>17%</td><td>16%</td></tr>
+      <tr><td>70歳以上</td><td>16%</td><td>33%</td><td>4%</td><td>4%</td></tr>
+    </tbody>
+  </table>
+</div>
+<p class="small text-muted">左の2列は週3回以上あった人、右の2列は睡眠の妨げになっていると答えた人の割合。複数回答、男女計（当サイトで計算）。</p>
+<ul>
+  <li><b>20〜30代：</b>最大の妨げは寝る前のスマホやゲームです。スマホを置く時刻を決めるところから始めてみてください。</li>
+  <li><b>40〜50代：</b>仕事の影響がスマホと同じか、それ以上に大きくなります。30代の女性では、育児を挙げた人も3割いました。</li>
+  <li><b>60歳以上：</b>悩みは「足りない」から「途中で目が覚める」に変わります。早く布団に入っても解決しないことが多く、睡眠ガイドも、高齢者は床の上で8時間以上過ごさないようすすめています。</li>
+</ul>
+<p>週に何日も眠れない状態が1か月以上続くときや、睡眠中に息が止まっていると言われたときは、生活の工夫だけで済ませず、医療機関に相談してください。</p>
+
+<h2 id="trend">45年間で睡眠は短くなった？</h2>
+<div class="table-responsive">
+  <table class="table table-sm table-bordered align-middle text-center">
+    <thead class="table-light"><tr><th style="min-width:6em">年齢</th><th>1976年</th><th>1991年</th><th>2006年</th><th>2016年</th><th>2021年</th></tr></thead>
+    <tbody>
+      <tr><td>20〜24歳</td><td>8:02</td><td>7:42</td><td>7:51</td><td>7:58</td><td>8:22</td></tr>
+      <tr><td>30〜39歳</td><td>7:53</td><td>7:27</td><td>7:27</td><td>7:34</td><td>7:57</td></tr>
+      <tr><td>40〜49歳</td><td>7:49</td><td>7:22</td><td>7:07</td><td>7:12</td><td>7:33</td></tr>
+      <tr><td>50〜59歳</td><td>7:57</td><td>7:33</td><td>7:16</td><td>7:03</td><td>7:19</td></tr>
+      <tr><td>60〜64歳</td><td>8:18</td><td>7:53</td><td>7:37</td><td>7:20</td><td>7:23</td></tr>
+      <tr><td>70歳以上</td><td>9:32</td><td>8:53</td><td>8:38</td><td>8:23</td><td>8:23</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>
+  1976年から2016年までは、年齢が高いほど大きく減っています。20〜24歳は4分の減少にとどまりますが、50代は54分、70歳以上は69分短くなりました。2021年は多くの年齢層で長くなり、20〜40代では20分以上増えています。60歳以上はほぼ横ばいです。
+</p>
+<p>
+  2021年は新型コロナの流行中で、外出や通勤がふだんより少ない時期でした。同じ調査では、平日にテレワークをした人は、しなかった人より睡眠が18分長くなっています。
+  この増加が続いているかどうかは、2026年の調査結果を待つ必要があります。
+</p>
+
+<h2 id="limits">データの説明と限界</h2>
+<ul>
+  <li><b>調査の時期：</b>睡眠時間、分布、就寝・起床時刻は、2021年10月16〜24日の調査によるものです。分布は15歳以上の平日だけです。</li>
+  <li><b>当サイトで計算したもの：</b>分布の割合、男女計、日曜と平日の差、年齢をそろえたスマホ使用時間別の比較。年齢の調整では、調査全体の人口を基準に14の年齢層で重み付けしました。</li>
+  <li><b>確かめた結果：</b>年齢別の値を人口で重み付けして全体の平均に戻すと、公表値の7時間54分と一致しました。</li>
+  <li><b>就寝・起床時刻：</b>平均は、夜勤の人やかなり遅く寝る人の影響を受けます。土曜の就寝と日曜の起床は、同じ人を追ったものではありません。</li>
+  <li><b>2025年の調査は人数が少なめ：</b>20代は337人なので、数ポイントの差に意味はありません。</li>
+</ul>
+
+{% endblock %}

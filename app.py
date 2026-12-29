@@ -954,7 +954,7 @@ for _key, _fig in TOOL_CHART_FIGURES.items():
 for _name in ("food_value_figures.json", "cheapest_diet_figures.json", "japan_menus_figures.json",
               "konbini_figures.json",
               "taiwan_lunch_figures.json", "cooking_loss_figures.json",
-              "steps_age_figures.json"):
+              "steps_age_figures.json", "sleep_age_figures.json"):
     for _key, _fig in json.loads((Path(app.root_path) / "data" / _name).read_text(encoding="utf-8")).items():
         FIGURES[_key] = {k: v for k, v in _fig.items() if k != "page"}
         PAGE_FIGURES.setdefault(_fig["page"], []).append(_key)

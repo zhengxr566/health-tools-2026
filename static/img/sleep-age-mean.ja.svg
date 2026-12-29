@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 440" width="760" height="440" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic','Meiryo',sans-serif" role="img">
+<title>年齢別・1日の平均睡眠時間</title>
+<desc>年齢別・1日の平均睡眠時間</desc>
+<rect width="760" height="440" fill="#ffffff"/>
+<text x="24" y="40" font-size="21" fill="#1f2937" text-anchor="start" font-weight="bold">年齢別・1日の平均睡眠時間</text>
+<text x="24" y="64" font-size="12.5" fill="#6b7280" text-anchor="start" font-weight="normal">日本の10歳以上、約19万人の生活時間記録（昼寝を含む・週平均）</text>
+<circle cx="30" cy="88" r="6" fill="#3b82c4"/>
+<text x="42" y="93" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">男性</text>
+<circle cx="106" cy="88" r="6" fill="#e8833a"/>
+<text x="118" y="93" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">女性</text>
+<line x1="72" y1="343.0" x2="740" y2="343.0" stroke="#e5e7eb"/>
+<text x="66" y="347.0" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal">7時間</text>
+<line x1="72" y1="299.5" x2="740" y2="299.5" stroke="#e5e7eb"/>
+<text x="66" y="303.5" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal">7時間30分</text>
+<line x1="72" y1="256.0" x2="740" y2="256.0" stroke="#e5e7eb"/>
+<text x="66" y="260.0" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal">8時間</text>
+<line x1="72" y1="212.5" x2="740" y2="212.5" stroke="#e5e7eb"/>
+<text x="66" y="216.5" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal">8時間30分</text>
+<line x1="72" y1="169.0" x2="740" y2="169.0" stroke="#e5e7eb"/>
+<text x="66" y="173.0" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal">9時間</text>
+<line x1="72" y1="125.5" x2="740" y2="125.5" stroke="#e5e7eb"/>
+<text x="66" y="129.5" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal">9時間30分</text>
+<polyline points="92,190.8 134,261.8 176,221.2 218,256.0 260,256.0 302,267.6 344,282.1 386,289.4 428,295.1 470,303.9 512,296.6 554,276.3 596,247.3 638,219.8 680,186.4 722,132.8" fill="none" stroke="#3b82c4" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="92" cy="190.8" r="4" fill="#3b82c4" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="134" cy="261.8" r="4" fill="#3b82c4" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="176" cy="221.2" r="4" fill="#3b82c4" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="218" cy="256.0" r="4" fill="#3b82c4" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="260" cy="256.0" r="4" fill="#3b82c4" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="302" cy="267.6" r="4" fill="#3b82c4" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="344" cy="282.1" r="4" fill="#3b82c4" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="386" cy="289.4" r="4" fill="#3b82c4" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="428" cy="295.1" r="4" fill="#3b82c4" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="470" cy="303.9" r="4" fill="#3b82c4" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="512" cy="296.6" r="4" fill="#3b82c4" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="554" cy="276.3" r="4" fill="#3b82c4" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="596" cy="247.3" r="4" fill="#3b82c4" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="638" cy="219.8" r="4" fill="#3b82c4" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="680" cy="186.4" r="4" fill="#3b82c4" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="722" cy="132.8" r="4" fill="#3b82c4" stroke="#ffffff" stroke-width="1.5"/>
+<polyline points="92,190.8 134,260.4 176,227.0 218,234.2 260,245.9 302,269.1 344,292.2 386,316.9 428,331.4 470,332.9 512,322.7 554,308.2 596,280.6 638,253.1 680,215.4 722,144.3" fill="none" stroke="#e8833a" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="92" cy="190.8" r="4" fill="#e8833a" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="134" cy="260.4" r="4" fill="#e8833a" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="176" cy="227.0" r="4" fill="#e8833a" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="218" cy="234.2" r="4" fill="#e8833a" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="260" cy="245.9" r="4" fill="#e8833a" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="302" cy="269.1" r="4" fill="#e8833a" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="344" cy="292.2" r="4" fill="#e8833a" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="386" cy="316.9" r="4" fill="#e8833a" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="428" cy="331.4" r="4" fill="#e8833a" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="470" cy="332.9" r="4" fill="#e8833a" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="512" cy="322.7" r="4" fill="#e8833a" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="554" cy="308.2" r="4" fill="#e8833a" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="596" cy="280.6" r="4" fill="#e8833a" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="638" cy="253.1" r="4" fill="#e8833a" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="680" cy="215.4" r="4" fill="#e8833a" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="722" cy="144.3" r="4" fill="#e8833a" stroke="#ffffff" stroke-width="1.5"/>
+<text x="470" y="289.9" font-size="12.5" fill="#3b82c4" text-anchor="middle" font-weight="bold">7:27</text>
+<text x="470" y="354.9" font-size="12.5" fill="#b45a14" text-anchor="middle" font-weight="bold">7:07</text>
+<text x="92" y="392" font-size="11" fill="#1f2937" text-anchor="middle" font-weight="normal">10–14</text>
+<text x="134" y="392" font-size="11" fill="#1f2937" text-anchor="middle" font-weight="normal">15–19</text>
+<text x="176" y="392" font-size="11" fill="#1f2937" text-anchor="middle" font-weight="normal">20–24</text>
+<text x="218" y="392" font-size="11" fill="#1f2937" text-anchor="middle" font-weight="normal">25–29</text>
+<text x="260" y="392" font-size="11" fill="#1f2937" text-anchor="middle" font-weight="normal">30–34</text>
+<text x="302" y="392" font-size="11" fill="#1f2937" text-anchor="middle" font-weight="normal">35–39</text>
+<text x="344" y="392" font-size="11" fill="#1f2937" text-anchor="middle" font-weight="normal">40–44</text>
+<text x="386" y="392" font-size="11" fill="#1f2937" text-anchor="middle" font-weight="normal">45–49</text>
+<text x="428" y="392" font-size="11" fill="#1f2937" text-anchor="middle" font-weight="normal">50–54</text>
+<text x="470" y="392" font-size="11" fill="#1f2937" text-anchor="middle" font-weight="normal">55–59</text>
+<text x="512" y="392" font-size="11" fill="#1f2937" text-anchor="middle" font-weight="normal">60–64</text>
+<text x="554" y="392" font-size="11" fill="#1f2937" text-anchor="middle" font-weight="normal">65–69</text>
+<text x="596" y="392" font-size="11" fill="#1f2937" text-anchor="middle" font-weight="normal">70–74</text>
+<text x="638" y="392" font-size="11" fill="#1f2937" text-anchor="middle" font-weight="normal">75–79</text>
+<text x="680" y="392" font-size="11" fill="#1f2937" text-anchor="middle" font-weight="normal">80–84</text>
+<text x="722" y="392" font-size="11" fill="#1f2937" text-anchor="middle" font-weight="normal">85+</text>
+<text x="740" y="412" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal">年齢（歳）</text>
+<text x="744" y="426" text-anchor="end" font-size="12" fill="#9ca3af">calmyhealth.com</text>
+</svg>
