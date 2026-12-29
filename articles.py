@@ -48,7 +48,7 @@ ARTICLES = [
             "Tudor-Locke C, et al. Walking cadence (steps/min) and intensity in 21–40 year olds: CADENCE-adults. IJBNPA, 2019.（每分钟约 100 步对应中等强度）",
         ],
         "related_tools": ["/steps-distance", "/steps-time", "/steps", "/step-goal"],
-        "related_articles": ["daily-steps-health", "sleep-cycle-90-minutes"],
+        "related_articles": ["average-steps-by-age", "daily-steps-health", "sleep-cycle-90-minutes"],
     },
     {
         "slug": "daily-steps-health",
@@ -86,7 +86,7 @@ ARTICLES = [
             "World Health Organization. WHO guidelines on physical activity and sedentary behaviour, 2020.",
         ],
         "related_tools": ["/step-goal", "/steps", "/activity-level", "/steps-distance"],
-        "related_articles": ["10000-steps-km", "sleep-cycle-90-minutes"],
+        "related_articles": ["average-steps-by-age", "10000-steps-km", "sleep-cycle-90-minutes"],
     },
     {
         "slug": "sleep-cycle-90-minutes",
@@ -1067,6 +1067,41 @@ ARTICLES = [
                  '计算方法和作图程序：scripts/build_cooking_loss.py。'],
      'related_tools': ['/nutrition-check', '/food-value', '/calorie'],
      'related_articles': ['food-nutrient-map', 'daily-nutrition-check', 'food-nutrition-cost', 'taiwan-school-lunch']},
+    {'slug': 'average-steps-by-age',
+     'title': '同龄人每天走多少步？各年龄段平均步数和排名对照表',
+     'h1': '同龄人每天走多少步？各年龄段的平均步数和分布',
+     'description': '根据日本约 1.7 万人的计步器数据：20–59 岁男性平均每天约 8,400–8,700 步，女性约 6,500–7,500 步，70 岁以后明显减少。'
+                    '附各年龄段的中位数和前 25% 对照表，看看你在同龄人里排在哪里。',
+     'category': '运动与步数',
+     'published': '2026-12-29',
+     'updated': '2026-12-29',
+     'read_minutes': 7,
+     'toc': [('answer', '先说结论'),
+             ('average', '各年龄段平均走多少步'),
+             ('rank', '你在同龄人里排在哪里'),
+             ('target', '和建议的步数差多少'),
+             ('trend', '大家走得越来越多了吗'),
+             ('world', '其他地方的人走多少'),
+             ('limits', '估算方法和局限'),
+             ('faq', '常见问题')],
+     'faq': [('30 岁的人平均每天走多少步？',
+              '日本 30–39 岁男性平均约 8,700 步，女性约 6,500 步。中位数估计为男性 7,700 步、女性 5,900 步，也就是说有一半的人比这个数字少。'),
+             ('70 岁以上的老人每天走多少步？',
+              '日本 70 岁以上男性平均约 6,100 步，女性约 5,100 步。日本的指南建议老年人每天约 6,000 步以上，据估算男性约四成、女性约三成可以走到。'),
+             ('每天走一万步的人多吗？',
+              '不多。据本站估算，20–59 岁男性约三分之一、女性约五分之一能走到一万步，70 岁以上则只有一到两成。'),
+             ('每天走 6,000 步算少吗？',
+              '对 20–59 岁的人来说，女性大致在同龄人的中间，男性处在中下。对 70 岁以上的人来说，6,000 步已经超过一半以上的同龄人。'),
+             ('手机的步数和计步器一样吗？',
+              '不一定。手机没带在身上时不会计步，所以常常比全天佩戴的计步器少。和本文的表格比较时，请选全天带着手机的日子。')],
+     'sources': ['日本厚生劳动省《令和 7 年（2025）国民健康・营养调查结果概要》（https://www.mhlw.go.jp/content/10900000/001774559.pdf）。',
+                 '日本厚生劳动省《令和 6 年（2024）国民健康・营养调查报告》第 44 表，以及 2017、2018、2019、2022、2023 年各年报告的步数表（https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/kenkou/eiyou/r6-houkoku_00001.html）；合并平均值、分布和图表由本站加工计算。',
+                 '日本厚生劳动省《健康身体活动与运动指南 2023》。',
+                 'Althoff T, et al. Large-scale physical activity data reveal worldwide activity inequality. Nature. 2017;547:336-339（各地平均步数见补充资料）。',
+                 '中国营养学会《中国居民膳食指南（2022）》。',
+                 '计算方法和作图程序：scripts/build_steps_age.py。'],
+     'related_tools': ['/step-goal', '/steps', '/steps-distance'],
+     'related_articles': ['daily-steps-health', '10000-steps-km', 'heart-rate-zones']},
 ]
 
 ARTICLES_BY_SLUG = {a["slug"]: a for a in ARTICLES}
@@ -1075,6 +1110,13 @@ ARTICLES_BY_SLUG = {a["slug"]: a for a in ARTICLES}
 # 繁体版（/zh-hant/）专用的元数据覆盖：用于按台湾标准改写的文章。
 # 用简体书写即可，输出时会自动转繁体。只需写和简体版不同的字段。
 HANT_OVERRIDES = {
+    "average-steps-by-age": {
+        'sources': ['日本厚生劳动省《令和 7 年（2025）国民健康・营养调查结果概要》（https://www.mhlw.go.jp/content/10900000/001774559.pdf）。',
+                 '日本厚生劳动省《令和 6 年（2024）国民健康・营养调查报告》第 44 表，以及 2017、2018、2019、2022、2023 年各年报告的步数表（https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/kenkou/eiyou/r6-houkoku_00001.html）；合并平均值、分布和图表由本站加工计算。',
+                 '日本厚生劳动省《健康身体活动与运动指南 2023》。',
+                 'Althoff T, et al. Large-scale physical activity data reveal worldwide activity inequality. Nature. 2017;547:336-339（各地平均步数见补充资料）。',
+                 '计算方法和作图程序：scripts/build_steps_age.py。'],
+    },
     "vegetable-cooking-nutrient-loss": {
         'title': '蔬菜煮过之后营养还剩多少？83 组数据算出水煮和油炒的差别',
         'faq': [('蔬菜煮多久营养会流失？',
