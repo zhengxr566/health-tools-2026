@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 500" width="760" height="500" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic','Meiryo',sans-serif" role="img">
+<title>同じ「1份」で比べた食品の量</title>
+<desc>同じ「1份」で比べた食品の量</desc>
+<rect width="760" height="500" fill="#ffffff"/>
+<text x="24" y="40" font-size="21" fill="#1f2937" text-anchor="start" font-weight="bold">同じ「1份」で比べた食品の量</text>
+<text x="24" y="64" font-size="12.5" fill="#6b7280" text-anchor="start" font-weight="normal">成人・1日平均。日本の数値を台湾の「份」（サービング）に換算</text>
+<rect x="24" y="82" width="13" height="13" rx="3" fill="#e8833a"/>
+<text x="43" y="93" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">台湾</text>
+<rect x="90" y="82" width="13" height="13" rx="3" fill="#3b82c4"/>
+<text x="109" y="93" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">日本</text>
+<text x="24" y="137" font-size="14" fill="#1f2937" text-anchor="start" font-weight="normal">穀類・いも類</text>
+<rect x="170" y="116" width="524.2" height="15" rx="2" fill="#e8833a"/>
+<text x="700.2" y="128" font-size="12" fill="#b45a14" text-anchor="start" font-weight="bold">11.6</text>
+<rect x="170" y="133" width="484.8" height="15" rx="2" fill="#3b82c4"/>
+<text x="660.8" y="145" font-size="12" fill="#24598c" text-anchor="start" font-weight="bold">10.8</text>
+<text x="24" y="183" font-size="14" fill="#1f2937" text-anchor="start" font-weight="normal">豆・魚・卵・肉</text>
+<rect x="170" y="162" width="378.8" height="15" rx="2" fill="#e8833a"/>
+<text x="554.8" y="174" font-size="12" fill="#b45a14" text-anchor="start" font-weight="bold">8.4</text>
+<rect x="170" y="179" width="266.1" height="15" rx="2" fill="#3b82c4"/>
+<text x="442.1" y="191" font-size="12" fill="#24598c" text-anchor="start" font-weight="bold">5.9</text>
+<text x="24" y="229" font-size="14" fill="#1f2937" text-anchor="start" font-weight="normal">油脂</text>
+<rect x="170" y="208" width="206.2" height="15" rx="2" fill="#e8833a"/>
+<text x="382.2" y="220" font-size="12" fill="#b45a14" text-anchor="start" font-weight="bold">4.6</text>
+<rect x="170" y="225" width="120.6" height="15" rx="2" fill="#3b82c4"/>
+<text x="296.6" y="237" font-size="12" fill="#24598c" text-anchor="start" font-weight="bold">2.7</text>
+<text x="24" y="275" font-size="14" fill="#1f2937" text-anchor="start" font-weight="normal">野菜</text>
+<rect x="170" y="254" width="112.4" height="15" rx="2" fill="#e8833a"/>
+<text x="288.4" y="266" font-size="12" fill="#b45a14" text-anchor="start" font-weight="bold">2.5</text>
+<rect x="170" y="271" width="118.8" height="15" rx="2" fill="#3b82c4"/>
+<text x="294.8" y="283" font-size="12" fill="#24598c" text-anchor="start" font-weight="bold">2.6</text>
+<text x="24" y="321" font-size="14" fill="#1f2937" text-anchor="start" font-weight="normal">果物</text>
+<rect x="170" y="300" width="55.8" height="15" rx="2" fill="#e8833a"/>
+<text x="231.8" y="312" font-size="12" fill="#b45a14" text-anchor="start" font-weight="bold">1.2</text>
+<rect x="170" y="317" width="39.8" height="15" rx="2" fill="#3b82c4"/>
+<text x="215.8" y="329" font-size="12" fill="#24598c" text-anchor="start" font-weight="bold">0.9</text>
+<text x="24" y="367" font-size="14" fill="#1f2937" text-anchor="start" font-weight="normal">種実類</text>
+<rect x="170" y="346" width="29.5" height="15" rx="2" fill="#e8833a"/>
+<text x="205.5" y="358" font-size="12" fill="#b45a14" text-anchor="start" font-weight="bold">0.7</text>
+<rect x="170" y="363" width="9.9" height="15" rx="2" fill="#3b82c4"/>
+<text x="185.9" y="375" font-size="12" fill="#24598c" text-anchor="start" font-weight="bold">0.2</text>
+<text x="24" y="413" font-size="14" fill="#1f2937" text-anchor="start" font-weight="normal">乳製品</text>
+<rect x="170" y="392" width="24.1" height="15" rx="2" fill="#e8833a"/>
+<text x="200.1" y="404" font-size="12" fill="#b45a14" text-anchor="start" font-weight="bold">0.5</text>
+<rect x="170" y="409" width="25.3" height="15" rx="2" fill="#3b82c4"/>
+<text x="201.3" y="421" font-size="12" fill="#24598c" text-anchor="start" font-weight="bold">0.6</text>
+<text x="24" y="462" font-size="11" fill="#6b7280" text-anchor="start" font-weight="normal">日本は2024年。油脂にはマヨネーズを含む</text>
+<text x="744" y="486" text-anchor="end" font-size="12" fill="#9ca3af">calmyhealth.com</text>
+</svg>
