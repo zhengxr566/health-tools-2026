@@ -1,0 +1,240 @@
+{% extends "article.html" %}
+{% import "_macros.html" as ui with context %}
+{# 图和表格数字由 scripts/build_child_growth.py 生成；数据来自日本《学校保健统计调查》 #}
+{% block article_body %}
+
+<h2 id="answer">先说结论</h2>
+<div class="callout">
+  <ul>
+    <li><b>同龄孩子本来就差很多：</b>12 岁男生里，矮的 139 厘米，高的 169 厘米，都不算少见。</li>
+    <li><b>10–11 岁女生比男生高：</b>平均高 1.3–1.4 厘米，12 岁起男生反超。</li>
+    <li><b>长得最快的时候：</b>女生在 9–11 岁，男生在 11–13 岁，平均一年长约 7 厘米。</li>
+    <li><b>比“现在多高”更重要的是“有没有在长”：</b>身高特别矮，或者一直在长却突然变慢，都应该去看儿科。</li>
+  </ul>
+</div>
+<p>
+  日本每年春天都会抽取全国的幼儿园和中小学生测量身高、体重。2025 年这次量了约 65 万人，而且公布了每 1 厘米、每 1 公斤有多少人。
+  我们用这份分布算出了各年龄的百分位，可以看出孩子在同龄人里大概排在哪里。{% if is_hant %}文中也附上台湾国小、国中学生的平均值。{% else %}文中也附上国内的身高评价标准。{% endif %}
+</p>
+
+<h2 id="height">身高对照表</h2>
+{{ ui.figure("child-growth-band") }}
+<h3>男生身高（cm）</h3>
+<div class="table-responsive">
+  <table class="table table-sm table-bordered align-middle text-center text-nowrap">
+    <thead class="table-light"><tr><th>年龄</th><th>平均</th><th>第 3</th><th>第 25</th><th>第 75</th><th>第 97</th></tr></thead>
+    <tbody>
+      <tr><td>5 岁</td><td><b>110.4</b></td><td>101.6</td><td>107.2</td><td>113.6</td><td>119.6</td></tr>
+      <tr><td>6 岁</td><td><b>116.6</b></td><td>107.6</td><td>113.2</td><td>119.9</td><td>126.3</td></tr>
+      <tr><td>7 岁</td><td><b>122.7</b></td><td>113.0</td><td>119.1</td><td>126.1</td><td>132.8</td></tr>
+      <tr><td>8 岁</td><td><b>128.3</b></td><td>118.3</td><td>124.5</td><td>131.9</td><td>138.9</td></tr>
+      <tr><td>9 岁</td><td><b>134.0</b></td><td>123.3</td><td>130.0</td><td>137.8</td><td>145.3</td></tr>
+      <tr><td>10 岁</td><td><b>139.5</b></td><td>128.3</td><td>135.1</td><td>143.5</td><td>152.2</td></tr>
+      <tr><td>11 岁</td><td><b>146.1</b></td><td>133.3</td><td>140.8</td><td>150.8</td><td>161.0</td></tr>
+      <tr><td>12 岁</td><td><b>153.8</b></td><td>139.0</td><td>148.1</td><td>159.5</td><td>169.0</td></tr>
+      <tr><td>13 岁</td><td><b>161.1</b></td><td>146.1</td><td>156.4</td><td>166.2</td><td>174.3</td></tr>
+      <tr><td>14 岁</td><td><b>166.1</b></td><td>153.3</td><td>161.9</td><td>170.4</td><td>178.0</td></tr>
+      <tr><td>15 岁</td><td><b>168.6</b></td><td>157.5</td><td>164.6</td><td>172.5</td><td>179.9</td></tr>
+      <tr><td>16 岁</td><td><b>169.9</b></td><td>158.9</td><td>165.9</td><td>173.8</td><td>181.1</td></tr>
+      <tr><td>17 岁</td><td><b>170.6</b></td><td>159.5</td><td>166.6</td><td>174.6</td><td>182.1</td></tr>
+    </tbody>
+  </table>
+</div>
+<h3>女生身高（cm）</h3>
+<div class="table-responsive">
+  <table class="table table-sm table-bordered align-middle text-center text-nowrap">
+    <thead class="table-light"><tr><th>年龄</th><th>平均</th><th>第 3</th><th>第 25</th><th>第 75</th><th>第 97</th></tr></thead>
+    <tbody>
+      <tr><td>5 岁</td><td><b>109.5</b></td><td>100.8</td><td>106.3</td><td>112.7</td><td>118.9</td></tr>
+      <tr><td>6 岁</td><td><b>115.6</b></td><td>106.5</td><td>112.2</td><td>118.9</td><td>125.3</td></tr>
+      <tr><td>7 岁</td><td><b>121.6</b></td><td>112.1</td><td>118.1</td><td>125.1</td><td>131.6</td></tr>
+      <tr><td>8 岁</td><td><b>127.5</b></td><td>117.2</td><td>123.7</td><td>131.2</td><td>138.9</td></tr>
+      <tr><td>9 岁</td><td><b>133.8</b></td><td>122.4</td><td>129.6</td><td>138.0</td><td>146.5</td></tr>
+      <tr><td>10 岁</td><td><b>140.9</b></td><td>128.5</td><td>136.0</td><td>145.6</td><td>153.9</td></tr>
+      <tr><td>11 岁</td><td><b>147.4</b></td><td>134.1</td><td>142.9</td><td>152.1</td><td>159.3</td></tr>
+      <tr><td>12 岁</td><td><b>152.4</b></td><td>140.9</td><td>148.6</td><td>156.2</td><td>163.1</td></tr>
+      <tr><td>13 岁</td><td><b>155.0</b></td><td>144.9</td><td>151.4</td><td>158.6</td><td>165.3</td></tr>
+      <tr><td>14 岁</td><td><b>156.4</b></td><td>146.4</td><td>152.8</td><td>159.9</td><td>166.6</td></tr>
+      <tr><td>15 岁</td><td><b>157.0</b></td><td>147.0</td><td>153.3</td><td>160.6</td><td>167.3</td></tr>
+      <tr><td>16 岁</td><td><b>157.5</b></td><td>147.6</td><td>153.9</td><td>161.1</td><td>168.0</td></tr>
+      <tr><td>17 岁</td><td><b>157.9</b></td><td>147.8</td><td>154.2</td><td>161.6</td><td>168.3</td></tr>
+    </tbody>
+  </table>
+</div>
+<p class="small text-muted">“第 3”表示 100 个同龄同性别的孩子里，约有 3 个比这个数字矮；“第 97”表示约有 3 个比它高。</p>
+<p>
+  举个例子：10 岁男生身高 131 厘米，比平均矮 8.5 厘米，听起来差很多。但在表里，他介于第 3 和第 25 之间，100 个同龄男生里大约有 8 个比他更矮。
+</p>
+<p>
+  <b>查表前先注意年龄。</b>表里的“10 岁”是 4 月 1 日时已满 10 岁、未满 11 岁的孩子，4–6 月测量时平均约 10 岁半多。
+  如果孩子刚过 10 岁生日，应该看 9 岁和 10 岁两行的中间。这个年纪半年能差 3 厘米，看错一行就可能白担心。
+</p>
+
+<h2 id="weight">体重对照表</h2>
+<div class="table-responsive">
+  <table class="table table-sm table-bordered align-middle text-center text-nowrap">
+    <thead class="table-light"><tr><th rowspan="2" class="align-middle">年龄</th><th colspan="3">男生</th><th colspan="3">女生</th></tr><tr><th>平均</th><th>中间</th><th>第 3–97</th><th>平均</th><th>中间</th><th>第 3–97</th></tr></thead>
+    <tbody>
+      <tr><td>5 岁</td><td>19.0</td><td>18.7</td><td>15.0–24.5</td><td>18.7</td><td>18.4</td><td>14.7–24.3</td></tr>
+      <tr><td>6 岁</td><td>21.4</td><td>20.9</td><td>16.6–29.4</td><td>21.0</td><td>20.5</td><td>16.2–28.6</td></tr>
+      <tr><td>7 岁</td><td>24.2</td><td>23.5</td><td>18.5–34.4</td><td>23.6</td><td>23.0</td><td>17.9–32.8</td></tr>
+      <tr><td>8 岁</td><td>27.4</td><td>26.3</td><td>20.4–40.4</td><td>26.8</td><td>25.8</td><td>19.8–38.7</td></tr>
+      <tr><td>9 岁</td><td>31.2</td><td>29.7</td><td>22.5–47.3</td><td>30.4</td><td>29.2</td><td>21.8–44.9</td></tr>
+      <tr><td>10 岁</td><td>35.1</td><td>33.4</td><td>24.7–53.9</td><td>34.9</td><td>33.7</td><td>24.6–51.7</td></tr>
+      <tr><td>11 岁</td><td>39.6</td><td>37.9</td><td>27.2–60.9</td><td>39.8</td><td>38.9</td><td>27.4–57.5</td></tr>
+      <tr><td>12 岁</td><td>45.2</td><td>43.6</td><td>30.6–68.4</td><td>44.4</td><td>43.4</td><td>31.5–62.2</td></tr>
+      <tr><td>13 岁</td><td>50.4</td><td>49.0</td><td>34.8–74.7</td><td>47.5</td><td>46.5</td><td>35.4–64.7</td></tr>
+      <tr><td>14 岁</td><td>55.0</td><td>53.5</td><td>39.6–79.6</td><td>49.7</td><td>48.8</td><td>37.8–66.7</td></tr>
+      <tr><td>15 岁</td><td>59.1</td><td>57.3</td><td>43.5–85.4</td><td>51.0</td><td>50.0</td><td>39.0–68.2</td></tr>
+      <tr><td>16 岁</td><td>60.3</td><td>58.7</td><td>45.4–83.3</td><td>51.9</td><td>50.9</td><td>40.0–69.3</td></tr>
+      <tr><td>17 岁</td><td>62.2</td><td>60.5</td><td>46.6–87.1</td><td>52.5</td><td>51.5</td><td>40.5–70.4</td></tr>
+    </tbody>
+  </table>
+</div>
+<p class="small text-muted">单位为公斤。“中间”是把同龄孩子按体重排队后，正中间那个人的体重；“第 3–97”包含了 94% 的孩子。</p>
+<ul>
+  <li><b>平均体重不是理想体重。</b>少数很重的孩子会把平均值拉高，所以平均值总比正中间的孩子重，11 岁男生差 1.7 公斤。</li>
+  <li><b>体重要和身高一起看。</b>同样是 45 公斤，对 150 厘米和 135 厘米的孩子意义完全不同。</li>
+  <li><b>不要用成人的 BMI 标准。</b>身高、体重都在正中间的 10 岁男生，BMI 约为 17.2。按成人标准算“过轻”，其实很正常。</li>
+</ul>
+<p>
+  日本用另一种方法判断胖瘦：先按性别、年龄和身高算出标准体重，超过 20% 以上算肥胖倾向，低 20% 以上算偏瘦倾向。2025 年的结果是：
+</p>
+<ul>
+  <li><b>10–12 岁男生约 13% 有肥胖倾向，</b>女生约 10%。2019 年分别约为 11% 和 9%。</li>
+  <li><b>偏瘦最多的是 12 岁女生，</b>占 4.5%。15 岁男生也有 3.7%。</li>
+</ul>
+<p>孩子还在长高，体重偏重时，通常不需要像大人那样节食减重。先从含糖饮料、零食和活动量入手，要不要控制体重请让儿科医生判断。</p>
+
+<h2 id="speed">一年长多少，以后还会长多少</h2>
+<p>
+  把不同年龄的孩子放在一起比，看到的不是同一批人的成长。所以我们换了一种方式：找出 2019 年 17 岁的那批孩子，往回查他们 5 岁、6 岁……每一年的平均身高。
+</p>
+{{ ui.figure("child-growth-gain") }}
+<p>接着就能算出，从某个年龄到 17 岁，平均还会长多少：</p>
+<div class="table-responsive">
+  <table class="table table-sm table-bordered align-middle text-center">
+    <thead class="table-light"><tr><th>现在年龄</th><th>男生</th><th>女生</th></tr></thead>
+    <tbody>
+      <tr><td>6 岁</td><td>53.9 cm</td><td>42.1 cm</td></tr>
+      <tr><td>7 岁</td><td>48.0 cm</td><td>36.2 cm</td></tr>
+      <tr><td>8 岁</td><td>42.4 cm</td><td>30.5 cm</td></tr>
+      <tr><td>9 岁</td><td>37.1 cm</td><td>24.4 cm</td></tr>
+      <tr><td>10 岁</td><td>31.7 cm</td><td>17.8 cm</td></tr>
+      <tr><td>11 岁</td><td>25.6 cm</td><td>11.1 cm</td></tr>
+      <tr><td>12 岁</td><td>18.1 cm</td><td>6.1 cm</td></tr>
+      <tr><td>13 岁</td><td>10.8 cm</td><td>3.0 cm</td></tr>
+      <tr><td>14 岁</td><td>5.4 cm</td><td>1.4 cm</td></tr>
+      <tr><td>15 岁</td><td>2.4 cm</td><td>0.8 cm</td></tr>
+      <tr><td>16 岁</td><td>0.7 cm</td><td>0.3 cm</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>
+  所以女生 12 岁时，平均只剩约 6 厘米；男生 12 岁时还有约 18 厘米。女生在小学高年级突然长高、男生到十三四岁才赶上来，都是常见的情况。
+</p>
+<p>
+  <b>这个数字不能直接加在自己孩子身上。</b>发育早的孩子，现在比同学高，之后剩下的也比较少；发育晚的正好相反。日本小儿内分泌学会的说明是，男生变声、女生来月经之后，身高就只会再长一点点。
+</p>
+
+{% if is_hant %}
+<h2 id="local">和台湾学生比</h2>
+<p>教育部国民及学前教育署每学年公布国小、国中学生的平均身高和体重。114 学年度的数字如下：</p>
+<div class="table-responsive">
+  <table class="table table-sm table-bordered align-middle text-center">
+    <thead class="table-light"><tr><th rowspan="2" class="align-middle">年龄</th><th colspan="2">身高</th><th colspan="2">体重</th></tr><tr><th>男生</th><th>女生</th><th>男生</th><th>女生</th></tr></thead>
+    <tbody>
+      <tr><td>6 岁</td><td>117.0</td><td>116.0</td><td>21.8</td><td>21.0</td></tr>
+      <tr><td>7 岁</td><td>121.5</td><td>120.6</td><td>24.0</td><td>23.1</td></tr>
+      <tr><td>8 岁</td><td>127.5</td><td>126.6</td><td>27.6</td><td>26.3</td></tr>
+      <tr><td>9 岁</td><td>133.3</td><td>132.8</td><td>31.8</td><td>30.1</td></tr>
+      <tr><td>10 岁</td><td>138.8</td><td>139.4</td><td>36.1</td><td>34.5</td></tr>
+      <tr><td>11 岁</td><td>144.8</td><td>146.3</td><td>40.9</td><td>39.6</td></tr>
+      <tr><td>12 岁</td><td>152.1</td><td>152.2</td><td>46.8</td><td>44.6</td></tr>
+      <tr><td>13 岁</td><td>160.0</td><td>156.0</td><td>53.2</td><td>48.5</td></tr>
+      <tr><td>14 岁</td><td>166.0</td><td>157.8</td><td>58.3</td><td>50.9</td></tr>
+      <tr><td>15 岁</td><td>169.5</td><td>158.9</td><td>62.5</td><td>52.6</td></tr>
+    </tbody>
+  </table>
+</div>
+<p class="small text-muted">身高单位为厘米，体重单位为公斤。</p>
+<ul>
+  <li><b>身高很接近。</b>15 岁男生台湾平均 169.5 厘米，日本 168.6 厘米；女生是 158.9 和 157.0 厘米。</li>
+  <li><b>体重是台湾比较重。</b>15 岁男生平均 62.5 公斤，比日本多 3.4 公斤；女生 52.6 公斤，多 1.6 公斤。</li>
+</ul>
+<p>
+  两边的测量月份和年龄的计算方式不一定相同，差 1、2 厘米不能说明谁长得比较好。台湾的资料只有平均值，没有百分位；要看孩子的位置，请用国民健康署的儿童生长曲线图。
+</p>
+{% else %}
+<h2 id="local">国内的身高标准</h2>
+<p>国内有专门的行业标准《7 岁～18 岁儿童青少年身高发育等级评价》（WS/T 612—2018），把身高分成五等。下表摘出中位数和上下两条界线：</p>
+<div class="table-responsive">
+  <table class="table table-sm table-bordered align-middle text-center text-nowrap">
+    <thead class="table-light"><tr><th rowspan="2" class="align-middle">年龄</th><th colspan="3">男生</th><th colspan="3">女生</th></tr><tr><th>−2SD</th><th>中位数</th><th>+2SD</th><th>−2SD</th><th>中位数</th><th>+2SD</th></tr></thead>
+    <tbody>
+      <tr><td>7 岁</td><td>113.5</td><td>125.5</td><td>137.5</td><td>112.3</td><td>124.1</td><td>136.0</td></tr>
+      <tr><td>8 岁</td><td>118.4</td><td>130.7</td><td>143.1</td><td>116.8</td><td>129.3</td><td>141.8</td></tr>
+      <tr><td>9 岁</td><td>122.7</td><td>135.8</td><td>148.9</td><td>121.3</td><td>134.9</td><td>148.5</td></tr>
+      <tr><td>10 岁</td><td>126.8</td><td>140.8</td><td>154.7</td><td>126.4</td><td>141.2</td><td>156.0</td></tr>
+      <tr><td>11 岁</td><td>130.4</td><td>146.0</td><td>161.6</td><td>132.1</td><td>147.4</td><td>162.6</td></tr>
+      <tr><td>12 岁</td><td>134.5</td><td>152.2</td><td>169.9</td><td>138.1</td><td>152.4</td><td>166.7</td></tr>
+      <tr><td>13 岁</td><td>143.0</td><td>160.2</td><td>177.4</td><td>143.8</td><td>156.1</td><td>168.4</td></tr>
+      <tr><td>14 岁</td><td>150.2</td><td>165.6</td><td>181.1</td><td>146.2</td><td>157.8</td><td>169.4</td></tr>
+      <tr><td>15 岁</td><td>155.3</td><td>169.0</td><td>182.8</td><td>147.0</td><td>158.5</td><td>169.9</td></tr>
+      <tr><td>16 岁</td><td>157.7</td><td>170.6</td><td>183.4</td><td>147.6</td><td>158.9</td><td>170.3</td></tr>
+      <tr><td>17 岁</td><td>158.8</td><td>171.4</td><td>184.0</td><td>147.8</td><td>159.2</td><td>170.5</td></tr>
+      <tr><td>18 岁</td><td>158.8</td><td>171.4</td><td>184.0</td><td>148.5</td><td>160.0</td><td>171.5</td></tr>
+    </tbody>
+  </table>
+</div>
+<p class="small text-muted">单位为厘米。SD 是标准差。低于 −2SD 为“下等”，高于 +2SD 为“上等”，−1SD 到 +1SD 之间为“中等”。</p>
+<ul>
+  <li><b>7 岁时差得比较多：</b>国内的中位数比日本的平均值高 2.5–2.8 厘米。</li>
+  <li><b>17 岁时差别变小：</b>男生 171.4 对 170.6 厘米，女生 159.2 对 157.9 厘米。</li>
+</ul>
+<p>
+  国内的孩子请优先用国内标准。日本的数据可以补充两件事：每年大约长多少，以及 3%–97% 之间更细的位置。
+  两边的测量年份和年龄的计算方式不同，差 1、2 厘米不必在意。
+</p>
+{% endif %}
+
+<h2 id="trend">现在的孩子比以前高多少</h2>
+{{ ui.figure("child-growth-trend") }}
+<p>
+  1900 年，日本 12 岁男生平均 133.9 厘米，和现在 9 岁的男生差不多。125 年里，12 岁男生高了近 20 厘米，17 岁男生高了 12.7 厘米。
+  12 岁的增加更多，说明现在的孩子不只是长得更高，也长得更早。
+</p>
+<p>
+  不过，最终身高早就不再增加了。17 岁男生在 1994 年达到 170.9 厘米，2025 年是 170.6 厘米；女生从 158.1 变成 157.9 厘米。
+  同一段时间，12 岁男生仍然从 152.0 长到 153.8 厘米。小学时比父母当年高，不代表成年后也会更高。
+</p>
+
+<h2 id="doctor">什么时候该去看医生</h2>
+<p>日本小儿内分泌学会建议，有下面任何一种情况，早点找儿科医生：</p>
+<ul>
+  <li><b>身高低于 −2SD。</b>每 100 个孩子约有 2–3 个，和上面表格的“第 3”很接近。</li>
+  <li><b>身高还在正常范围，但长得慢了。</b>比如原来在中间，这一两年却几乎没长，在同龄人里的位置一直往下掉。</li>
+  <li><b>长得太快。</b>比同龄人早很多开始猛长，可能是性早熟，也需要检查。</li>
+</ul>
+<p>
+  个子矮多半是遗传或体质，不是生病。但其中有些原因可以治疗，而且要趁还在长的时候。最有用的准备是把学校历年体检的身高、体重记下来，带给医生看。只量一次，看不出长得快还是慢。
+</p>
+<p>
+  <b>“增高”保健品不值得买。</b>同一个学会在 2025 年更新的说明里指出，没有任何成分经科学证明能让健康的孩子长得更高。
+  缺钙、缺锌或缺维生素 D 的孩子，补足后可能恢复正常生长；不缺的孩子多吃没有用，过量还可能伤身体。学会认为真正有用的还是老三样：适度运动、均衡饮食、睡够。
+</p>
+<p>
+  睡眠方面，14–17 岁建议每天睡 8–10 小时，更小的孩子需要更多。实际睡多少，可以看<a href="/guide/average-sleep-by-age">《同龄人每天睡多久》</a>。
+</p>
+<a class="tool-cta" href="/sleep-need">→ 查一查孩子这个年龄需要睡多久</a>
+
+<h2 id="limits">数据说明和局限</h2>
+<ul>
+  <li><b>来源：</b>日本文部科学省《令和 7 年度（2025）学校保健统计调查》，2025 年 4–6 月测量了 647,623 名在校的 5–17 岁学生。</li>
+  <li><b>本站计算的部分：</b>百分位、每年增长、到 17 岁还会长多少。百分位由公布的分布表插值得出，不是官方数字。</li>
+  <li><b>核对：</b>用分布表算回平均值，和官方公布的平均值相差都在 0.1 以内。</li>
+  <li><b>百分位描述的是现状，不是健康标准。</b>体重尤其如此：胖的孩子变多，第 97 百分位也会跟着变高。医院用的生长曲线另有标准，请以医生的判断为准。</li>
+  <li><b>2020–2023 年度没有拿来比较：</b>受疫情影响，测量时期和其他年份不同。“每年增长”因此用了 2019 年 17 岁的那批孩子。</li>
+</ul>
+
+{% endblock %}
