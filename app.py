@@ -3883,11 +3883,11 @@ def privacy():
 def contact():
     meta = meta_for(
         f"联系 - {SITE_NAME}",
-        "联系 CalmyHealth：反馈计算错误或说明不准确的地方、建议新增工具，或咨询合作事宜。邮箱 calmyhealth@hotmail.com，支持中文、日语和英语。",
+        "联系 CalmyHealth：反馈计算错误或说明不准确的地方、建议新增工具，或咨询合作事宜。邮箱 rayzlabs@hotmail.com，支持中文、日语和英语。",
         "/contact",
     )
 
-    contact_email = "hello@calmyhealth.com"  # 这里换成你的邮箱
+    contact_email = "rayzlabs@hotmail.com"  # 这里换成你的邮箱
 
     return render_template(
         "contact.html",
