@@ -80,15 +80,14 @@
       <div class="collapse navbar-collapse" id="topNav">
         <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
           <li class="nav-item"><a class="nav-link {% if request.path == '/' %}active{% endif %}" href="/">ホーム</a></li>
-          {% for c in ja_categories %}
-          <li class="nav-item"><a class="nav-link" href="/#{{ c.slug }}">{{ c.name }}</a></li>
-          {% endfor %}
+          <li class="nav-item"><a class="nav-link {% if on_data_article %}active{% endif %}" href="/guide#data">データで見る健康</a></li>
+          <li class="nav-item"><a class="nav-link {% if request.path.startswith('/guide') and not on_data_article %}active{% endif %}" href="/guide">健康ガイド</a></li>
+          <li class="nav-item"><a class="nav-link" href="/#tools">計算ツール</a></li>
         </ul>
         <div class="topbar-links-meta ms-lg-3">
           {# 跳出日语版的链接写完整网址，不会被改写成 /ja/ #}
           <a class="nav-link lang-switch" href="{{ lang_urls.hans }}" lang="zh-CN" title="切换到简体中文">简体</a>
           <a class="nav-link lang-switch" href="{{ lang_urls.hant }}" lang="zh-Hant" title="切換到繁體中文">繁體</a>
-          <a class="nav-link {% if request.path.startswith('/guide') %}active{% endif %}" href="/guide">健康ガイド</a>
           <a class="nav-link {% if request.path.startswith('/about') %}active{% endif %}" href="/about">運営者情報</a>
           <a class="nav-link {% if request.path.startswith('/privacy') %}active{% endif %}" href="/privacy">プライバシー</a>
           <a class="nav-link {% if request.path.startswith('/contact') %}active{% endif %}" href="/contact">お問い合わせ</a>
@@ -98,6 +97,13 @@
   </nav>
 
   {% macro ja_nav(prefix) %}
+    <div class="sidebar-section-title">データで見る健康</div>
+    <div class="sidebar-group">
+      {% for a in data_articles[:6] %}
+      <a class="sidebar-link sidebar-link-tool {% if request.path == '/guide/' ~ a.slug %}active{% endif %}" href="/guide/{{ a.slug }}">{{ a.short }}</a>
+      {% endfor %}
+      <a class="sidebar-link sidebar-link-tool" href="/guide#data">全{{ data_articles|length }}本を見る →</a>
+    </div>
     {% for c in ja_categories %}
     <div class="sidebar-section-title">{{ c.name }}</div>
     <div class="sidebar-group">
@@ -116,7 +122,7 @@
     <div class="layout-row" id="layoutRow">
       <div class="sidebar-panel-wrap" id="sidebarWrap">
         <aside class="sidebar-panel" id="sidebarPanel">
-          <div class="sidebar-title">ツール一覧</div>
+          <div class="sidebar-title">目次</div>
           {{ ja_nav('d') }}
         </aside>
         <div class="sidebar-resizer" id="sidebarResizer"></div>
@@ -131,7 +137,7 @@
                 <div class="accordion-item border-0 shadow-sm rounded-4 overflow-hidden">
                   <h2 class="accordion-header" id="mobileNavHeading">
                     <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#mobileNavCollapse" aria-expanded="false" aria-controls="mobileNavCollapse">
-                      ツール一覧
+                      目次
                     </button>
                   </h2>
                   <div id="mobileNavCollapse" class="accordion-collapse collapse" aria-labelledby="mobileNavHeading" data-bs-parent="#mobileNavAccordion">
@@ -182,7 +188,7 @@
               <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
                 <div>
                   <div class="fw-semibold">CalmyHealth</div>
-                  <div class="small text-muted">健康計算ツール・結果はあくまで目安です</div>
+                  <div class="small text-muted">健康データの解説と計算ツール・結果はあくまで目安です</div>
                 </div>
                 <div class="small footer-links">
                   <a href="/guide">健康ガイド</a>

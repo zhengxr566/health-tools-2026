@@ -20,6 +20,7 @@ from markupsafe import Markup
 
 from flask import abort
 
+from data_articles import DATA_ARTICLES, data_articles
 from articles import ARTICLES, ARTICLES_BY_SLUG, AUTHOR as ARTICLE_AUTHOR, HANT_OVERRIDES
 from category_content import CATEGORY_GUIDES
 from seo_meta import SEO_OVERRIDES
@@ -955,6 +956,8 @@ def inject_global_nav():
             [a for a in JA_ARTICLES if request.path in a.get("related_tools", [])] if is_ja() else
             [local_article(a) for a in ARTICLES if request.path in a.get("related_tools", [])]
         ),
+        "data_articles": local_data_articles(),
+        "on_data_article": request.path.removeprefix("/guide/") in DATA_ARTICLES,
         "figures": local_figures(),
         "fig_src": fig_src,
         "og_image": og_image_url(request.path),
@@ -2922,6 +2925,13 @@ def _jsonld(data) -> str:
 app.jinja_env.filters["json_text"] = lambda data: Markup(_jsonld(data))
 
 
+def local_data_articles() -> list[dict]:
+    """“数据解读”文章（见 data_articles.py），首页、/guide、导航和侧栏共用。"""
+    if is_ja():
+        return data_articles("ja", lambda slug: JA_ARTICLES_BY_SLUG[slug])
+    return data_articles(current_lang(), lambda slug: local_article(ARTICLES_BY_SLUG[slug]))
+
+
 def local_article(a: dict) -> dict:
     """繁体版时套用 HANT_OVERRIDES（按台湾标准改写的标题、描述、目录、FAQ 和补充来源）。"""
     if not is_hant():
@@ -2985,7 +2995,8 @@ def article_jsonld(a: dict) -> str:
 def guide_index():
     if is_ja():
         meta = meta_for(JA_META["/guide"][0], JA_META["/guide"][1], "/guide")
-        return render_template("guide_index.html", meta=meta, articles=JA_ARTICLES)
+        articles = [a for a in JA_ARTICLES if a["slug"] not in DATA_ARTICLES]
+        return render_template("guide_index.html", meta=meta, articles=articles)
     meta = meta_for(
         f"健康指南：体重、热量、营养、运动与睡眠常见问题 - {SITE_NAME}",
         "CalmyHealth 健康指南：用研究和公式讲清楚 BMI、体脂、热量缺口、蛋白质、饮水、步数、跑步、心率和睡眠等常见问题，每篇附参考来源和可直接计算的工具。",
@@ -2994,7 +3005,8 @@ def guide_index():
     order = ["体重与体型", "代谢与热量", "营养摄入", "运动与步数", "睡眠"]
     names = order + sorted({a["category"] for a in ARTICLES} - set(order))
     groups = [
-        {"name": n, "articles": [local_article(a) for a in ARTICLES if a["category"] == n]}
+        {"name": n, "articles": [local_article(a) for a in ARTICLES
+                                  if a["category"] == n and a["slug"] not in DATA_ARTICLES]}
         for n in names
     ]
     groups = [g for g in groups if g["articles"]]
@@ -3304,28 +3316,22 @@ def chronotype_result(score: int) -> dict:
 
 @app.get("/")
 def index():
-    featured_tools = top_tools(10)
     # 首页
     meta = meta_for(
-        "CalmyHealth｜健康计算器与减脂工具导航",
-        "CalmyHealth 提供 BMI、TDEE、BMR、体脂率、步数距离、跑步配速、睡眠等在线计算器和健康指南文章，适合日常健康管理和减脂参考。",
+        "CalmyHealth｜健康数据解读与在线计算工具",
+        "用公开调查、学校菜单和商品数据整理的健康文章：同龄人走多少步、睡多久，孩子身高体重排在哪里，吃得均衡要花多少钱。另有 BMI、TDEE、体脂率、蛋白质等在线计算工具。",
         "/",
     )
     return render_template(
         "index.html",
         meta=meta,
         categories=grouped_tools(),
-        featured_tools=featured_tools,
         guide_articles=[
             local_article(ARTICLES_BY_SLUG[s]) for s in (
                 "bmi-normal-range", "bmr-vs-tdee", "protein-intake-per-day",
                 "10000-steps-km", "running-pace-chart", "sleep-cycle-90-minutes",
             ) if s in ARTICLES_BY_SLUG
         ],
-        recent_articles=sorted(
-            (local_article(a) for a in ARTICLES),
-            key=lambda a: a.get("updated", ""), reverse=True,
-        )[:5],
         tools=TOOLS,
         page_kind="home",
     )

@@ -2,19 +2,28 @@
 {% block content %}
 
 <div class="bg-white rounded-4 shadow-sm p-4 mb-4">
-  <h1 class="h3 mb-2">健康计算工具：体重、热量、营养、运动与睡眠</h1>
+  <h1 class="h3 mb-2">用公开数据看日常健康</h1>
   <p class="text-muted">
-    CalmyHealth 提供 BMI、基础代谢（BMR）、每日总消耗（TDEE）、体脂率、蛋白质与营养摄入、步数换算、睡眠周期等常用健康计算工具，
-    以及配套的健康指南文章。每个工具都会说明用了哪个公式、结果怎么看、有哪些局限，并列出参考来源。
+    同龄人每天走多少步、睡多久？孩子的身高排在哪里？学校午餐营养够吗？吃得均衡一天要花多少钱？
+    CalmyHealth 从政府调查、学校和医院公开的菜单、商店的商品信息里把数字找出来，自己计算、画图，再写成文章。
   </p>
-  <p class="text-muted mb-0 small">
-    简体中文版采用中国成人体重判定标准和《中国居民膳食营养素参考摄入量（2023 版）》；繁体中文版采用台湾国民健康署标准；
-    日语版采用日本肥满学会和《日本人の食事摂取基準》。计算结果仅供日常参考，不能代替医生的诊断。
+  <p class="text-muted mb-0">
+    网站由个人制作和维护，另有 {{ tools|length }} 个<a href="/tools">健康计算工具</a>，可以按自己的身高、体重和年龄算出个人的数值。
+    内容仅供日常参考，不能代替医生的诊断。
   </p>
 </div>
 
+<section class="bg-white rounded-4 shadow-sm p-4 mb-4" id="data">
+  <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-1">
+    <h2 class="h5 mb-0">数据解读</h2>
+    <a class="small text-decoration-none" href="/guide#data">全部 {{ data_articles|length }} 篇 →</a>
+  </div>
+  <p class="small text-muted mb-3">每篇都写明数据来自哪里、有多少人或多少份菜单，以及怎么算出来的。</p>
+  {% include "_data_cards.html" %}
+</section>
+
 <div class="bg-white rounded-4 shadow-sm p-4 mb-4">
-  <h2 class="h5 mb-3">按目标开始</h2>
+  <h2 class="h5 mb-3">计算工具：按目标开始</h2>
   <div class="row g-3">
     <div class="col-12 col-md-6">
       <div class="goal-card h-100">
@@ -52,7 +61,7 @@
   <p class="small text-muted">最常被问到的几个“正常范围”和“每天多少”。每一项都可以点进对应工具，按自己的身高、体重和年龄算出个人的数值。</p>
   <div class="table-responsive">
     <table class="table table-sm align-middle mb-2">
-      <thead class="table-light"><tr><th>项目</th><th>参考值</th><th>依据</th><th>工具</th></tr></thead>
+      <thead class="table-light"><tr><th>指标</th><th>参考值</th><th>依据</th><th>工具</th></tr></thead>
       <tbody>
         {% if is_hant %}
         <tr><td>BMI 正常范围</td><td>18.5 ≤ BMI &lt; 24（24–27 过重，≥ 27 肥胖）</td><td class="small text-muted">国民健康署</td><td><a href="/bmi">BMI</a></td></tr>
@@ -75,32 +84,10 @@
   <p class="small text-muted mb-0">以上是一般健康成年人的参考值；孕期、儿童、老人和有慢性病的人请以医生的建议为准。</p>
 </div>
 
-<div class="bg-white rounded-4 shadow-sm p-4 mb-4">
-  <h2 class="h5 mb-3">这些工具是怎么做的</h2>
-  <p class="text-muted"><b>公式：</b>同一个指标往往有好几个公式。我们优先用验证研究多、误差范围清楚的那一个，例如基础代谢用 Mifflin-St Jeor 公式（多数人误差在 ±10% 左右），体脂率用只需要软尺的美国海军围度法，并在每个工具页写明公式、适用人群和局限。</p>
-  <p class="text-muted"><b>按地区判断：</b>同一个计算结果，在不同地区的标准下结论可能不同。比如 BMI 24.5，按中国标准是“超重”，按台湾标准是“过重”，按日本肥满学会的标准仍是“普通体重”（18.5–25）。所以简体中文版、繁体中文版和日语版分别采用中国、台湾和日本的官方标准，而不是一套数字翻译成三种语言。</p>
-  <p class="text-muted mb-0"><b>更新和纠错：</b>参考的指南或标准改版时，我们会修订对应的工具和文章，并在文章上标注更新日期。如果发现计算结果或说明有错误，欢迎通过<a href="/contact">联系页面</a>告诉我们；网站的运营方式和编辑方针见<a href="/about">关于本站</a>。</p>
-</div>
-
-{% if featured_tools %}
-<div class="bg-white rounded-4 shadow-sm p-4 mb-4">
-  <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
-    <h2 class="h5 mb-0">热门工具</h2>
-    <a class="small text-decoration-none" href="/tools">查看全部工具 →</a>
-  </div>
-
-  <div class="tool-link-grid">
-    {% for t in featured_tools %}
-      <a class="tool-link-chip" href="{{ t.path }}">{{ t.name }}</a>
-    {% endfor %}
-  </div>
-</div>
-{% endif %}
-
 {% if guide_articles %}
 <div class="bg-white rounded-4 shadow-sm p-4 mb-4">
   <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
-    <h2 class="h5 mb-0">健康指南</h2>
+    <h2 class="h5 mb-0">常见问题指南</h2>
     <a class="small text-decoration-none" href="/guide">查看全部文章 →</a>
   </div>
   <div class="row g-3">
@@ -116,20 +103,13 @@
 </div>
 {% endif %}
 
-{% if recent_articles %}
 <div class="bg-white rounded-4 shadow-sm p-4 mb-4">
-  <h2 class="h5 mb-3">最近更新</h2>
-  <ul class="list-unstyled mb-0">
-    {% for a in recent_articles %}
-    <li class="{% if not loop.last %}mb-3 pb-3 border-bottom{% endif %}">
-      <a class="fw-semibold text-decoration-none" href="/guide/{{ a.slug }}">{{ a.h1 }}</a>
-      <span class="small text-muted ms-1">{{ a.updated }}</span>
-      <div class="small text-muted mt-1">{{ a.description }}</div>
-    </li>
-    {% endfor %}
-  </ul>
+  <h2 class="h5 mb-3">文章和工具是怎么做的</h2>
+  <p class="text-muted"><b>数据：</b>只用能公开查到的来源，例如政府统计调查、食品成分表、学校和医院公布的菜单、商店官网的商品信息。文章里的平均值、百分位和排名是本站用这些原始数字算的，计算方法和数据的不足之处写在每篇文章里。</p>
+  <p class="text-muted"><b>公式：</b>同一个指标往往有好几个公式。我们优先用验证研究多、误差范围清楚的那一个，例如基础代谢用 Mifflin-St Jeor 公式（多数人误差在 ±10% 左右），体脂率用只需要软尺的美国海军围度法，并在每个工具页写明公式、适用人群和局限。</p>
+  <p class="text-muted"><b>按地区判断：</b>同一个计算结果，在不同地区的标准下结论可能不同。比如 BMI 24.5，按中国标准是“超重”，按台湾标准是“过重”，按日本肥满学会的标准仍是“普通体重”（18.5–25）。所以简体中文版、繁体中文版和日语版分别采用中国、台湾和日本的官方标准，而不是一套数字翻译成三种语言。</p>
+  <p class="text-muted mb-0"><b>更新和纠错：</b>参考的指南或标准改版时，我们会修订对应的工具和文章，并在文章上标注更新日期。如果发现计算结果或说明有错误，欢迎通过<a href="/contact">联系页面</a>告诉我们；网站的运营方式和编辑方针见<a href="/about">关于本站</a>。</p>
 </div>
-{% endif %}
 
 <div class="bg-white rounded-4 shadow-sm p-4">
   <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
@@ -167,30 +147,6 @@
 </div>
 
 <style>
-  .tool-link-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-    gap: 0.65rem;
-  }
-
-  .tool-link-chip {
-    display: block;
-    padding: 0.65rem 0.8rem;
-    border: 1px solid #e7edf5;
-    border-radius: 0.8rem;
-    background: #fafcff;
-    text-decoration: none;
-    color: #1f2937;
-    font-size: 0.95rem;
-    line-height: 1.35;
-  }
-
-  .tool-link-chip:hover {
-    background: #f3f8f5;
-    border-color: #cfe8d8;
-    color: #198754;
-  }
-
   .goal-card {
     padding: 0.9rem 1rem;
     border: 1px solid #e7edf5;

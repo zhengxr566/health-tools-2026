@@ -2,13 +2,26 @@
 {% block content %}
 
 <section class="tool-card mb-4">
-  <h1 class="h3 mb-2">無料の健康計算ツール</h1>
+  <h1 class="h3 mb-2">公開データで見る、毎日の健康</h1>
+  <p class="text-muted">
+    同年代の人は何歩歩き、何時間眠っている？ 子どもの身長は同い年の中でどのあたり？ コンビニの食事の塩分は？
+    政府の統計調査、学校や病院が公開している献立、商品の栄養表示から数字を集め、自分で計算して図と記事にまとめています。
+  </p>
   <p class="text-muted mb-0">
-    BMI・肥満度、体脂肪率、腹囲、基礎代謝、1日の消費カロリー、歩数のカロリー、睡眠サイクルを無料で計算できます。
-    日本肥満学会や厚生労働省の基準に合わせ、計算式と根拠、結果の見方もあわせて解説しています。
+    BMI、体脂肪率、基礎代謝、歩数のカロリーなどの<a href="#tools">無料の計算ツール</a>もあります。日本肥満学会や厚生労働省の基準に合わせています。
   </p>
 </section>
 
+<section class="tool-card mb-4" id="data">
+  <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-1">
+    <h2 class="h5 mb-0">データで見る健康</h2>
+    <a class="small text-decoration-none" href="/guide#data">全{{ data_articles|length }}本を見る →</a>
+  </div>
+  <p class="small text-muted mb-3">どの記事にも、データの出典と件数、計算の方法を書いています。</p>
+  {% include "_data_cards.html" %}
+</section>
+
+<div id="tools" style="scroll-margin-top:84px"></div>
 {% for c in ja_categories %}
 <section class="tool-card mb-4" id="{{ c.slug }}">
   <h2 class="h5 mb-1">{{ c.name }}</h2>
@@ -29,7 +42,7 @@
 <section class="tool-card mb-4">
   <h2 class="h5 mb-3">健康ガイド</h2>
   <ul class="list-unstyled mb-0">
-    {% for a in ja_articles %}
+    {% for a in ja_articles if a.slug not in data_articles|map(attribute='slug')|list %}
     <li class="mb-3">
       <a class="fw-semibold text-decoration-none" href="/guide/{{ a.slug }}">{{ a.h1 }}</a>
       <div class="small text-muted">{{ a.description }}</div>
@@ -41,7 +54,7 @@
 <section class="tool-card">
   <h2 class="h6">CalmyHealth について</h2>
   <p class="small text-muted mb-0">
-    CalmyHealth は個人で運営している健康計算ツールのサイトです。計算には公開されている推定式と公的な基準を使い、
+    CalmyHealth は個人で運営している、健康データの解説と計算ツールのサイトです。計算には公開されている推定式と公的な基準を使い、
     各ページに出典を記載しています。結果はあくまで目安としてご利用ください。運営者や編集方針は<a href="/about">運営者情報</a>をご覧ください。
   </p>
 </section>

@@ -86,21 +86,16 @@
           </li>
 
           <li class="nav-item">
-            <a class="nav-link {% if request.path.startswith('/category/weight') %}active{% endif %}" href="/category/weight">体重与体型</a>
+            <a class="nav-link {% if on_data_article %}active{% endif %}" href="/guide#data">数据解读</a>
           </li>
 
           <li class="nav-item">
-            <a class="nav-link {% if request.path.startswith('/category/metabolism') %}active{% endif %}" href="/category/metabolism">代谢与热量</a>
+            <a class="nav-link {% if request.path.startswith('/guide') and not on_data_article %}active{% endif %}" href="/guide">健康指南</a>
           </li>
 
           <li class="nav-item">
-            <a class="nav-link {% if request.path.startswith('/category/nutrition') %}active{% endif %}" href="/category/nutrition">营养摄入</a>
+            <a class="nav-link {% if request.path == '/tools' or request.path.startswith('/category') %}active{% endif %}" href="/tools">计算工具</a>
           </li>
-
-          <li class="nav-item">
-            <a class="nav-link {% if request.path.startswith('/category/activity') %}active{% endif %}" href="/category/activity">运动与习惯</a>
-          </li>
-
         </ul>
 
         <div class="topbar-links-meta ms-lg-3">
@@ -111,7 +106,6 @@
           <a class="nav-link lang-switch" href="{{ lang_urls.hant }}" lang="zh-Hant" title="切換到繁體中文">繁體</a>
           {% endif %}
           {% if lang_urls.ja %}<!--nohant--><a class="nav-link lang-switch" href="{{ lang_urls.ja }}" lang="ja" title="日本語で表示">日本語</a><!--/nohant-->{% endif %}
-          <a class="nav-link {% if request.path.startswith('/guide') %}active{% endif %}" href="/guide">健康指南</a>
           <a class="nav-link {% if request.path.startswith('/about') %}active{% endif %}" href="/about">关于</a>
           <a class="nav-link {% if request.path.startswith('/privacy') %}active{% endif %}" href="/privacy">隐私</a>
           <a class="nav-link {% if request.path.startswith('/contact') %}active{% endif %}" href="/contact">联系</a>
@@ -124,7 +118,17 @@
     <div class="layout-row" id="layoutRow">
       <div class="sidebar-panel-wrap" id="sidebarWrap">
         <aside class="sidebar-panel" id="sidebarPanel">
-          <div class="sidebar-title">工具目录</div>
+          <div class="sidebar-title">目录</div>
+
+          <div class="sidebar-section-title">数据解读</div>
+          <div class="sidebar-group">
+            {% for a in data_articles[:6] %}
+            <a class="sidebar-link sidebar-link-top {% if request.path == '/guide/' ~ a.slug %}active{% endif %}" href="/guide/{{ a.slug }}">{{ a.short }}</a>
+            {% endfor %}
+            <a class="sidebar-link sidebar-link-top" href="/guide#data">全部 {{ data_articles|length }} 篇 →</a>
+          </div>
+
+          <div class="sidebar-section-title">计算工具</div>
 
           <a class="sidebar-link {% if request.path == '/tools' %}active{% endif %}" href="/tools">
             全部工具导航
@@ -134,7 +138,7 @@
           {% if top_tools %}
           <div class="sidebar-section-title">热门工具</div>
           <div class="sidebar-group">
-            {% for tool in top_tools %}
+            {% for tool in top_tools[:5] %}
               <a
                 class="sidebar-link sidebar-link-top {% if request.path == tool.path %}active{% endif %}"
                 href="{{ tool.path }}"
@@ -215,7 +219,7 @@
                 <div class="accordion-item border-0 shadow-sm rounded-4 overflow-hidden">
                   <h2 class="accordion-header" id="mobileNavHeading">
                     <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#mobileNavCollapse" aria-expanded="false" aria-controls="mobileNavCollapse">
-                      工具目录
+                      目录
                     </button>
                   </h2>
                   <div id="mobileNavCollapse" class="accordion-collapse collapse" aria-labelledby="mobileNavHeading" data-bs-parent="#mobileNavAccordion">
@@ -226,7 +230,7 @@
             </div>
 
             <script>
-              // 手机版“工具目录”第一次展开时，从侧栏复制导航（不在正文 HTML 里重复输出一份）
+              // 手机版“目录”第一次展开时，从侧栏复制导航（不在正文 HTML 里重复输出一份）
               (function () {
                 var box = document.getElementById("mobileNavCollapse");
                 if (!box) return;
@@ -266,11 +270,12 @@
               <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
                 <div>
                   <div class="fw-semibold">CalmyHealth</div>
-                  <div class="small text-muted">健康数据工具 · 仅供参考</div>
+                  <div class="small text-muted">健康数据解读与计算工具 · 仅供参考</div>
                 </div>
                 <div class="small footer-links">
-                  <a href="/tools">工具导航</a>
+                  <a href="/guide#data">数据解读</a>
                   <a href="/guide">健康指南</a>
+                  <a href="/tools">计算工具</a>
                   <a href="/about">关于</a>
                   <a href="/privacy">隐私</a>
                   <a href="/contact">联系</a>

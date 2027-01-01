@@ -1,0 +1,31 @@
+{# 数据解读文章：前 4 篇带图，其余只列结论。用于简体 / 繁体 / 日语首页 #}
+{% set basis_label = "データ：" if is_ja else "数据：" %}
+<div class="row g-3">
+  {% for a in data_articles[:4] %}
+  {% set f = figures[a.fig] %}
+  <div class="col-12 col-md-6">
+    <a class="data-card d-block h-100" href="/guide/{{ a.slug }}">
+      <img src="{{ fig_src(a.fig) }}" alt="{{ f.alt }}" width="{{ f.w }}" height="{{ f.h }}"{% if loop.index > 2 %} loading="lazy"{% endif %}>
+      <h3 class="h6 mt-3 mb-2">{{ a.h1 }}</h3>
+      <p class="small mb-2">{{ a.finding }}</p>
+      <div class="small text-muted">{{ basis_label }}{{ a.basis }}</div>
+    </a>
+  </div>
+  {% endfor %}
+</div>
+<ul class="list-unstyled ps-0 mt-4 mb-0">
+  {% for a in data_articles[4:] %}
+  <li class="border-top py-3{% if loop.last %} pb-0{% endif %}">
+    <a class="fw-semibold text-decoration-none" href="/guide/{{ a.slug }}">{{ a.h1 }}</a>
+    <div class="small mt-1">{{ a.finding }}</div>
+    <div class="small text-muted mt-1">{{ basis_label }}{{ a.basis }}</div>
+  </li>
+  {% endfor %}
+</ul>
+<style>
+  .data-card { padding: .9rem 1rem; border: 1px solid #e7edf5; border-radius: .8rem; text-decoration: none; color: #1f2937; }
+  .data-card img { display: block; width: 100%; height: auto; }
+  .data-card:hover { border-color: #cfe8d8; }
+  .data-card:hover h3 { color: #198754; }
+  #data { scroll-margin-top: 84px; }
+</style>
