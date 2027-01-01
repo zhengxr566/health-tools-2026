@@ -8,6 +8,8 @@
   <title>{{ page_title }}</title>
   <meta name="description" content="{{ page_description }}">
   <link rel="canonical" href="{{ meta.canonical }}">
+  {# Bing 站长工具的验证代码，删掉会失去验证 #}
+  {% if request.path == "/" %}<meta name="msvalidate.01" content="2C635DE9A5A1FD747A109AD6CB9B34BA">{% endif %}
   {% if page_noindex %}<meta name="robots" content="noindex, follow">{% else %}<meta name="robots" content="max-image-preview:large">{% endif %}
   {% if lang_urls and not page_noindex %}
   <link rel="alternate" hreflang="zh-Hans" href="{{ lang_urls.hans }}">
