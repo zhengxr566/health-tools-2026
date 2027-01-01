@@ -126,6 +126,10 @@ MERGED_PATHS = {
     "/salt": "/guide/sugar-salt-limit#salt-table",
     "/guide/boost-metabolism": "/guide/bmr-vs-tdee#raise",
 }
+# 只在日语版合并的页面（中文版仍保留）
+JA_MERGED_PATHS = {
+    "/guide/10000-steps-km": "/steps-distance",
+}
 
 @app.before_request
 def redirect_old_domain():
@@ -141,8 +145,9 @@ def redirect_old_domain():
     if request.path in GONE_PATHS:
         return gone_page()
     # 已合并的工具页 301 到合并后的页面（保留 /zh-hant、/ja 前缀）
-    if request.path in MERGED_PATHS:
-        return redirect(f"{request.script_root}{MERGED_PATHS[request.path]}", code=301)
+    merged = MERGED_PATHS.get(request.path) or (JA_MERGED_PATHS.get(request.path) if is_ja() else None)
+    if merged:
+        return redirect(f"{request.script_root}{merged}", code=301)
     # /bmi/ 这类末尾带斜杠的网址统一 301 到 /bmi
     if request.path != "/" and request.path.endswith("/") and request.method in ("GET", "HEAD"):
         qs = f"?{request.query_string.decode()}" if request.query_string else ""

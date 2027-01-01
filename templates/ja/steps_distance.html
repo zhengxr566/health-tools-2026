@@ -3,9 +3,9 @@
 {% block content %}
 
 <div class="tool-card tool-card-form">
-  <h1 class="h4 mb-1">歩数・距離換算｜1万歩は何キロ？</h1>
-  <p class="text-muted mb-3">歩数と身長から、歩幅を推定して歩いた距離（km）を計算します。1万歩はおよそ6〜8kmです。</p>
-      <div class="alert alert-success small mb-3" role="note"><b>早わかり：</b>1万歩はおよそ<b>6〜8km</b>。身長160cmの女性で約6.6km、身長170cmの男性で約7.1kmです（歩幅は身長×約0.41）。</div>
+  <h1 class="h4 mb-1">1万歩は何キロ？歩数から距離を計算</h1>
+  <div class="alert alert-success small my-3" role="note"><b>早わかり：</b>1万歩は、身長158cmの女性で<b>約6.5km</b>、171cmの男性で<b>約7.1km</b>。普通の速さで約1時間40分かかります。2万歩なら女性約13km、男性約14kmです。</div>
+  <p class="text-muted mb-3">歩数と身長を入れると、歩幅を推定して歩いた距離（km）を計算します。</p>
   <form method="post" class="row g-3">
     <div class="col-12 col-md-4">
       <label class="form-label">歩数</label>
@@ -45,76 +45,120 @@
 </div>
 {% endif %}
 
+{% set F, M = 0.413, 0.415 %}
 <div class="tool-card">
-  {{ ui.figure("steps-distance-chart") }}
-
-  <h2 class="h6">身長別・歩数と距離の早見表</h2>
-  <p class="text-muted small">歩幅＝身長×約0.414（男女の平均）として計算しています。</p>
+  <h2 class="h6" id="height">1万歩・2万歩の距離（女性・男性、身長別）</h2>
   <div class="table-responsive">
     <table class="table table-sm table-bordered text-center align-middle">
-      <thead class="table-light"><tr><th>歩数</th>{% for h in [155, 165, 175] %}<th>身長 {{ h }} cm</th>{% endfor %}</tr></thead>
+      <thead class="table-light">
+        <tr><th rowspan="2">身長<br>（cm）</th><th colspan="2">1万歩（km）</th><th colspan="2">2万歩（km）</th></tr>
+        <tr><th>女性</th><th>男性</th><th>女性</th><th>男性</th></tr>
+      </thead>
       <tbody>
-        {% for n in [1000, 2000, 3000, 5000, 8000, 10000, 15000, 20000, 30000, 40000] %}
-        <tr><td>{{ '{:,}'.format(n) }} 歩</td>{% for h in [155, 165, 175] %}<td>約 {{ '%.1f' | format(n * h * 0.414 / 100000) }} km</td>{% endfor %}</tr>
+        {% for h in [145, 150, 155, 160, 165, 170, 175, 180, 185] %}
+        <tr><td>{{ h }}</td>{% for n in [10000, 20000] %}{% for r in [F, M] %}<td>{{ '%.1f' | format(n * h * r / 100000) }}</td>{% endfor %}{% endfor %}</tr>
         {% endfor %}
-        <tr class="table-light"><td>1kmあたり</td>{% for h in [155, 165, 175] %}<td>約 {{ '{:,}'.format((100000 / (h * 0.414)) | round(-1) | int) }} 歩</td>{% endfor %}</tr>
       </tbody>
     </table>
   </div>
-  <h2 class="h6 mt-4">計算方法</h2>
+  <p class="text-muted">
+    身長が同じなら、男女の差は1万歩で約0.03kmしかありません。女性の距離が短めになるのは、主に身長の差によるものです。身長が10cm違うと、1万歩の距離は約0.4km変わります。
+  </p>
+  {{ ui.figure("steps-distance-chart") }}
+
+  <h2 class="h6 mt-4" id="steps">1,000歩から100万歩までの距離と時間</h2>
+  <p class="text-muted small">女性は身長158cm、男性は171cm（<a href="/guide/child-height-weight-by-age">17歳の全国平均</a>に近い身長）、時間は1分間に100歩で計算しています。</p>
+  <div class="table-responsive">
+    <table class="table table-sm table-bordered text-center align-middle">
+      <thead class="table-light"><tr><th>歩数</th><th>女性<br>（km）</th><th>男性<br>（km）</th><th>時間</th></tr></thead>
+      <tbody>
+        {% for n in [1000, 2000, 2200, 3000, 4000, 4400, 5000, 6000, 7000, 8000, 10000, 12000, 15000, 18000, 20000, 25000, 30000, 40000, 50000] %}
+        {% set m = (n / 100) | int %}
+        <tr{% if n == 10000 %} class="table-success fw-semibold"{% endif %}><td>{{ '{:,}'.format(n) }}</td><td>{{ '%.1f' | format(n * 158 * F / 100000) }}</td><td>{{ '%.1f' | format(n * 171 * M / 100000) }}</td><td>{% if m >= 60 %}{{ m // 60 }}時間{% if m % 60 %}{{ m % 60 }}分{% endif %}{% else %}{{ m }}分{% endif %}</td></tr>
+        {% endfor %}
+        <tr><td>100万</td><td>約{{ (1000000 * 158 * F / 100000) | round(-1) | int }}</td><td>約{{ (1000000 * 171 * M / 100000) | round(-1) | int }}</td><td>1日1万歩で<br>100日</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="text-muted">歩く速さごとの時間は<a href="/steps-time">歩数・時間換算</a>で計算できます。</p>
+
+  <h2 class="h6 mt-4" id="km">1kmは何歩？距離から歩数を調べる</h2>
+  <div class="table-responsive">
+    <table class="table table-sm table-bordered text-center align-middle">
+      <thead class="table-light"><tr><th>距離</th><th>女性（158cm）</th><th>男性（171cm）</th></tr></thead>
+      <tbody>
+        {% for d in [0.5, 1, 1.3, 1.4, 1.5, 2, 3, 4, 5, 6, 10] %}
+        <tr><td>{{ d }} km</td><td>約 {{ '{:,}'.format((d * 100000 / (158 * F)) | round(-1) | int) }} 歩</td><td>約 {{ '{:,}'.format((d * 100000 / (171 * M)) | round(-1) | int) }} 歩</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <p class="text-muted">
+    たとえば駅から自宅までが1.5kmなら、女性で片道約2,300歩、往復で約4,600歩です。地図アプリで散歩コースの距離を調べておけば、歩数計がなくても何歩歩いたかがわかります。
+  </p>
+
+  <h2 class="h6 mt-4" id="stride">計算方法：歩幅は身長の約41％</h2>
   <ul class="text-muted">
-    <li>歩幅（cm）＝ 身長 × 0.415（男性）／ 0.413（女性）</li>
+    <li>歩幅（cm）＝ 身長 × 0.413（女性）／ 0.415（男性）</li>
     <li>距離（km）＝ 歩数 × 歩幅（cm）÷ 100,000</li>
   </ul>
   <p class="text-muted">
-    これは普通に歩いたときの目安です。速歩きでは歩幅が広く、買い物や室内の移動では狭くなります。
-    自分の歩幅を知りたいときは、距離がわかっている道を100歩歩き、その距離を100で割ってみましょう。
-    くわしくは<a href="/guide/10000-steps-km">1万歩は何キロ？</a>で解説しています。
+    例：身長165cmの女性が8,000歩歩いた場合、歩幅は 165 × 0.413 ＝ 約68.1cm、距離は 8,000 × 68.145 ÷ 100,000 ＝ <b>約5.5km</b>です。
   </p>
-
-  <h2 class="h6 mt-4">計算例：身長165cmの女性が8,000歩歩いた場合</h2>
-  <ol class="text-muted">
-    <li>歩幅を求めます。165cm × 0.413 ＝ 68.145cm、表示上は<b>約68.1cm</b>です。</li>
-    <li>歩数をかけます。8,000歩 × 68.145cm ＝ 545,160cm ＝ 5,451.6m</li>
-    <li>kmに直して小数第1位に丸めると、<b>約5.5km</b>です。</li>
-    <li>1kmあたりの歩数は 100,000 ÷ 68.1 ＝ 約1,468歩で、画面では10歩単位に丸めて約1,470歩と表示されます。</li>
-  </ol>
-  <p class="text-muted">同じ8,000歩でも、身長175cmの男性なら歩幅は約72.6cm、距離は約5.8kmになります。背が高いほど1歩が大きいため、同じ歩数でも距離は長くなります。</p>
-
-  <h2 class="h6 mt-4">なぜ身長から歩幅がわかるのか</h2>
   <p class="text-muted">
-    歩幅は脚の長さにほぼ比例し、脚の長さは身長と強く関係しています。そのため、身長に一定の割合をかけると、ふつうの速さで歩いたときの歩幅をおおまかに推定できます。
-    この計算機は、歩幅を身長の約41％（男性0.415、女性0.413）とする簡易式を使っています。男女の係数の差はわずかで、身長170cmなら歩幅の差は約0.3cm、1万歩でも約34mにとどまります。
+    実際の歩幅は人によって違います。自分の歩幅を知りたいときは、距離がわかっている道を100歩歩き、その距離を100で割ってください。
+    歩幅が5cm違うと、1万歩で距離は500m変わります。
   </p>
 
-  <h2 class="h6 mt-4">結果がずれやすいケース</h2>
+  <h2 class="h6 mt-4" id="error">スマホの距離と合わないときは</h2>
   <ul class="text-muted">
-    <li><b>歩く速さ：</b>速歩きでは歩幅が広がり、ゆっくり歩くと狭くなります。散歩と通勤では、同じ歩数でも距離が変わります。</li>
-    <li><b>年齢や体の状態：</b>高齢の方や、膝・腰に痛みがある方は歩幅が狭くなりやすく、計算結果より短い距離になることがあります。</li>
-    <li><b>場所：</b>家の中や職場、混雑した駅では小股になりがちです。1日の歩数のうち屋内の歩数が多い人ほど、実際の距離は短くなります。</li>
-    <li><b>歩数そのものの誤差：</b>スマートフォンをかばんに入れているときや、ゆっくり歩いたときは、歩数が少なめに数えられることがあります。</li>
+    <li><b>歩く速さ：</b>速歩きでは歩幅が広がり、ゆっくり歩くと狭くなります。</li>
+    <li><b>年齢や体の状態：</b>高齢の方や、膝・腰に痛みがある方は歩幅が狭くなりやすく、計算より短い距離になることがあります。</li>
+    <li><b>場所：</b>家の中や職場、混雑した駅では小股になります。屋内の歩数が多い日ほど、実際の距離は短くなります。</li>
+    <li><b>歩数の数え方：</b>スマートフォンをかばんに入れているときや、ゆっくり歩いたときは、歩数が少なめに出ることがあります。機器によって歩幅の設定も違うので、同じ機器で日々の変化を見るのがおすすめです。</li>
   </ul>
-  <p class="text-muted">歩幅が5cm違うと、1万歩で距離は500m変わります。正確に知りたい場合は、先に紹介した100歩の方法で自分の歩幅を測り、歩数 × 歩幅で計算してください。</p>
 
-  <h2 class="h6 mt-4">距離を目安に歩くときの考え方</h2>
+  <h2 class="h6 mt-4" id="kcal">1万歩の消費カロリー</h2>
+  <p class="text-muted">1分間に約100歩（約3メッツ）で歩いた場合の目安です。</p>
+  <div class="table-responsive">
+    <table class="table table-sm table-bordered text-center align-middle">
+      <thead class="table-light"><tr><th>体重</th><th>総消費量</th><th>歩いたことで増えた分</th></tr></thead>
+      <tbody>
+        <tr><td>50 kg</td><td>約 250 kcal</td><td>約 170 kcal</td></tr>
+        <tr><td>60 kg</td><td>約 300 kcal</td><td>約 200 kcal</td></tr>
+        <tr><td>70 kg</td><td>約 350 kcal</td><td>約 230 kcal</td></tr>
+        <tr><td>80 kg</td><td>約 400 kcal</td><td>約 270 kcal</td></tr>
+      </tbody>
+    </table>
+  </div>
   <p class="text-muted">
-    歩数計がないときは、距離から歩数を逆算すると便利です。たとえば身長165cmの人なら、駅から自宅までの1.5kmは片道約2,200歩、往復で約4,400歩になります。
-    地図アプリで散歩コースの距離を調べておけば、「このコースを1周すれば何歩」とつかめます。
-  </p>
-  <p class="text-muted">
-    ただし、健康のための目安は距離ではなく歩数や時間で示されています。距離を延ばすことにこだわって無理に速く歩く必要はありません。
-    まずは今の歩数に1日1,000歩（約10分）を足すことから始め、慣れてきたら少し速く歩く時間を増やしましょう。
+    総消費量には、座っていても使われるエネルギーが含まれます。減量の計画には「歩いたことで増えた分」を使ってください。ほかの歩数は<a href="/steps">歩数の消費カロリー</a>で計算できます。
   </p>
 
-  <h2 class="h6 mt-4">よくある質問</h2>
-  <p class="text-muted mb-1"><b>Q. 1万歩は何キロですか？</b></p>
-  <p class="text-muted">身長155cmの人で約6.4km、175cmの人で約7.2kmが目安です。多くの人は6〜8kmの範囲に入ります。</p>
-  <p class="text-muted mb-1"><b>Q. 1kmは何歩くらいですか？</b></p>
-  <p class="text-muted">身長165cmの人で約1,460歩です。背が低いほど歩数は多く、高いほど少なくなります。</p>
+  <h2 class="h6 mt-4" id="goal">1日に何歩歩けばいい？</h2>
+  <p class="text-muted">
+    厚生労働省「健康づくりのための身体活動・運動ガイド2023」の目安は、成人が1日約8,000歩以上、高齢者が約6,000歩以上です。8,000歩は女性で約5.2km、男性で約5.7kmにあたります。
+    実際の平均は、20〜50代の男性で約8,400〜8,700歩、女性で約6,500〜7,500歩です。自分の歩数が同年代のどのあたりかは<a href="/guide/average-steps-by-age">年代別の平均歩数</a>で調べられます。
+  </p>
+  <p class="text-muted">歩数が少ない人は、いきなり1万歩を目指さず、今より1日1,000歩（約10分）多く歩くことから始めるのが現実的です。</p>
+
+  <h2 class="h6 mt-4" id="faq">よくある質問</h2>
+  <p class="text-muted mb-1"><b>Q. 2万歩は何キロですか？</b></p>
+  <p class="text-muted">身長158cmの女性で約13.1km、171cmの男性で約14.2kmです。普通の速さで約3時間20分かかります。</p>
+  <p class="text-muted mb-1"><b>Q. 4万歩は何キロですか？</b></p>
+  <p class="text-muted">女性で約26.1km、男性で約28.4kmです。休まず歩いても約6時間40分かかる距離で、足を痛めやすいので、ふだん歩いていない人にはおすすめしません。</p>
+  <p class="text-muted mb-1"><b>Q. 1万歩を1回でまとめて歩く必要はありますか？</b></p>
+  <p class="text-muted">ありません。通勤、買い物、家事などの歩数を合わせて考えて大丈夫です。</p>
   <p class="text-muted mb-1"><b>Q. ジョギングやランニングにも使えますか？</b></p>
-  <p class="text-muted">おすすめしません。走るときの歩幅は歩くときよりかなり広く、速さによっても大きく変わるため、この簡易式では距離が短めに出ます。ランニングの距離はGPSや距離のわかるコースで測り、<a href="/running-pace">ランニングペース計算</a>をご利用ください。</p>
-  <p class="text-muted mb-1"><b>Q. 1日に何歩歩けばいいですか？</b></p>
-  <p class="text-muted">厚生労働省「健康づくりのための身体活動・運動ガイド2023」では、成人は1日約8,000歩以上、高齢者は約6,000歩以上が目安です。かかる時間は<a href="/steps-time">歩数・時間換算</a>、消費カロリーは<a href="/steps">歩数の消費カロリー</a>で計算できます。</p>
+  <p class="text-muted">おすすめしません。走るときの歩幅は歩くときよりかなり広く、この計算では距離が短めに出ます。ランニングの距離はGPSや距離のわかるコースで測り、<a href="/running-pace">ランニングペース計算</a>をご利用ください。</p>
+
+  <h2 class="h6 mt-4">参考文献</h2>
+  <ul class="small text-muted">
+    <li>厚生労働省『健康づくりのための身体活動・運動ガイド2023』</li>
+    <li>文部科学省『学校保健統計調査』2025年度（17歳の平均身長）</li>
+    <li>Ainsworth BE, et al. 2011 Compendium of Physical Activities. Med Sci Sports Exerc, 2011.</li>
+    <li>Tudor-Locke C, et al. How fast is fast enough? Walking cadence (steps/min) as a practical estimate of intensity in adults: a narrative review. Br J Sports Med, 2018.</li>
+  </ul>
   {{ ui.disclaimer() }}
 </div>
 
