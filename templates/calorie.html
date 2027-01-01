@@ -39,7 +39,7 @@
             <option value="1.725" {% if activity_in == '1.725' %}selected{% endif %}>较高活动（超过 10,000 步，或每周运动 6–7 次）</option>
             <option value="1.9" {% if activity_in == '1.9' %}selected{% endif %}>非常高（体力劳动 / 每天高强度训练）</option>
           </select>
-          <div class="form-text">拿不准时选低一档，执行 2–4 周后再根据体重变化调整。</div>
+          <div class="form-text">拿不准时先看<a href="#activity">活动水平怎么选</a>，或选低一档，执行 2–4 周后再根据体重变化调整。</div>
         </div>
         <div class="col-12">
           <button class="btn btn-success w-100">计算 TDEE</button>
@@ -209,6 +209,40 @@
       </p>
     </div>
 {% endif %}
+
+    <div class="tool-card" id="activity">
+      <h2 class="h6">活动水平怎么选？按步数、运动和久坐打分</h2>
+      <p class="text-muted">
+        只看“每周运动几次”容易选高：每周健身 3 次、其余时间整天坐着的人，活动量可能还不如每天走路通勤一万步的人。
+        可以把三项加起来看，分数规则是本站的简化模型，不是官方标准：
+      </p>
+      <div class="table-responsive">
+        <table class="table table-sm table-bordered align-middle text-center">
+          <thead class="table-light"><tr><th>日均步数</th><th>每周运动天数</th><th>每天久坐</th></tr></thead>
+          <tbody>
+            <tr><td>不到 5,000：0 分</td><td>0–1 天：0 分</td><td>10 小时以上：−1 分</td></tr>
+            <tr><td>5,000–7,999：1 分</td><td>2–3 天：1 分</td><td>6–10 小时：0 分</td></tr>
+            <tr><td>8,000–10,999：2 分</td><td>4–5 天：2 分</td><td>6 小时以内：+1 分</td></tr>
+            <tr><td>11,000 以上：3 分</td><td>6 天以上：3 分</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="table-responsive">
+        <table class="table table-sm table-bordered align-middle text-center mb-2">
+          <thead class="table-light"><tr><th>合计</th><th>活动水平</th><th>系数</th></tr></thead>
+          <tbody>
+            <tr><td>1 分及以下</td><td>久坐</td><td>1.2</td></tr>
+            <tr><td>2–3 分</td><td>轻度活动</td><td>1.375</td></tr>
+            <tr><td>4–5 分</td><td>中度活动</td><td>1.55</td></tr>
+            <tr><td>6–7 分</td><td>较高活动</td><td>1.725</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="text-muted mb-0">
+        例如日均 6,000 步（1 分）、每周运动 3 天（1 分）、每天坐 10 小时（−1 分），合计 1 分，选“久坐”更接近实际。
+        系数 1.9 留给体力劳动或高强度训练的人。
+      </p>
+    </div>
 
     <div class="tool-card">
       <h2 class="h6">TDEE 计算器准吗？</h2>

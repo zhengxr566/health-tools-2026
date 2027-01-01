@@ -131,10 +131,10 @@
 
         {% if result %}
         <div class="step-link-grid mt-3">
-          <a class="btn btn-outline-primary btn-sm" href="/sleep-debt">去算睡眠债</a>
+          <a class="btn btn-outline-primary btn-sm" href="#age">各年龄该睡多久</a>
           <a class="btn btn-outline-primary btn-sm" href="/sleep">去算睡眠周期</a>
-          <a class="btn btn-outline-primary btn-sm" href="/sleep-efficiency">去算睡眠效率</a>
-          <a class="btn btn-outline-primary btn-sm" href="/sleep-need">去算睡眠需求</a>
+          <a class="btn btn-outline-primary btn-sm" href="#efficiency">睡眠效率怎么算</a>
+          <a class="btn btn-outline-primary btn-sm" href="/guide/sleep-debt-nap">睡眠债怎么补</a>
         </div>
         {% endif %}
       </div>
@@ -186,9 +186,66 @@
         </div>
         <p class="text-muted mb-0">
           下方对照表固定列出 6–9 小时、每半小时一档的起床时间，并高亮 7.5、8、8.5 小时三档，方便你按目标时长倒推闹钟。
-          儿童和青少年需要的时长更多，可以用 <a href="/sleep-need">睡眠需求计算器</a> 按年龄查看。
+          儿童和青少年需要的时长更多，见下面的<a href="#age">各年龄建议睡眠时长</a>。
         </p>
       </div>
+
+      <div class="tool-card" id="age">
+        <h2 class="h6">各年龄建议睡多久？</h2>
+        <p class="text-muted mb-2">时长按每 24 小时计算，婴幼儿含白天小睡：</p>
+        <div class="table-responsive">
+          <table class="table table-sm align-middle mb-3">
+            <thead class="table-light"><tr><th>年龄</th><th>建议时长</th><th>依据</th></tr></thead>
+            <tbody>
+              <tr><td>0–3 个月</td><td>14–17 小时</td><td>NSF</td></tr>
+              <tr><td>4–12 个月</td><td>12–16 小时</td><td>AASM；NSF 对 4–11 个月为 12–15 小时</td></tr>
+              <tr><td>1–2 岁</td><td>11–14 小时</td><td>NSF 与 AASM 一致</td></tr>
+              <tr><td>3–5 岁</td><td>10–13 小时</td><td>NSF 与 AASM 一致</td></tr>
+              <tr><td>6–12 岁</td><td>9–12 小时</td><td>AASM；NSF 对 6–13 岁为 9–11 小时</td></tr>
+              <tr><td>13–17 岁</td><td>8–10 小时</td><td>AASM；NSF 对 14–17 岁相同</td></tr>
+              <tr><td>18–64 岁</td><td>7–9 小时</td><td>NSF；AASM/SRS 建议成年人至少 7 小时</td></tr>
+              <tr><td>65 岁以上</td><td>7–8 小时</td><td>NSF</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="small text-muted">NSF 为美国国家睡眠基金会，AASM 为美国睡眠医学会，SRS 为睡眠研究学会。</p>
+        <p class="text-muted">
+          例如 15 岁的中学生早上 6:30 必须起床，睡满 9 小时要在 21:30 前睡着，至少睡 8 小时也要在 22:30 前睡着。
+          这些是群体建议，落到个人身上，更直接的信号是白天的状态。下面几种情况持续出现，通常说明睡得不够：
+        </p>
+        <ul class="text-muted ps-3 mb-0">
+          <li class="mb-2">不靠闹钟很难醒，或者需要反复按掉闹钟</li>
+          <li class="mb-2">上午就犯困，开会、看书、坐车时容易睡着</li>
+          <li class="mb-2">周末或假期比工作日多睡 2 小时以上</li>
+          <li class="mb-0">已经睡够建议时长，白天仍然很困、打鼾明显或醒后头痛时，问题可能不在时长，建议就医检查</li>
+        </ul>
+      </div>{% if is_hant %}
+
+      <div class="tool-card">
+        <h2 class="h6">台湾的孩子和青少年睡够了吗？</h2>
+        <p class="text-muted">
+          国民健康署在宣导中引用的是美国国家睡眠基金会（NSF）的建议：学龄前儿童（3–5 岁）10–13 小时、国小学童（6–13 岁）9–11 小时、青少年（14–17 岁）8–10 小时，
+          和上表的分组大致相同。国健署也给了更好执行的说法：<b>幼儿园孩子晚上 9 点前、学龄孩子 10 点前就寝</b>。
+          对照上表，9 点睡、7 点起正好 10 小时，是学龄前的下限；10 点睡、7 点起是 9 小时，也只是学龄儿童的下限，再晚就不够了。
+        </p>
+        <p class="text-muted">
+          实际情况落差很大。国健署 106 年（2017 年）“儿童青少年视力监测调查”发现：
+        </p>
+        <ul class="text-muted ps-3">
+          <li class="mb-2">幼儿园和国小学童睡眠 8 小时以下的约占 15%；</li>
+          <li class="mb-2"><b>国中生和高中生睡眠 8 小时以下的高达 89.5%</b>，其中 22.7% 睡不到 6 小时；</li>
+          <li class="mb-0">睡眠不足 9 小时的学童，近视的比例也明显较高。</li>
+        </ul>
+        <p class="text-muted">
+          也就是说，上表中 13–17 岁的 8–10 小时，多数台湾国高中生连下限都没达到。补习、作业和手机是常见原因，
+          而青春期的生物钟本来就偏晚，越晚睡、早上越难起。教育部《教育部主管高级中等学校学生在校作息时间规划注意事项》（2022 年修正）规定，
+          高中生在第一节课开始前到校即可，第一节以前也不得考试；家长和学生可以善用这个弹性，把早上的时间留给睡眠。
+        </p>
+        <p class="text-muted mb-0">
+          另一端是长者。依内政部户籍统计，2025 年底 65 岁以上人口占 20.06%，台湾已进入超高龄社会。65 岁以上的建议是 7–8 小时，
+          长辈常见的“早早上床、半夜醒来、清晨四五点就醒”，往往是在床时间很长、真正睡着的时间不够，可以按下面的<a href="#efficiency">睡眠效率</a>算一算，长期失眠应就医，不要自行长期服用安眠药。
+        </p>
+      </div>{% endif %}
 
       <div class="tool-card">
         <h2 class="h6">在床时间不等于睡着的时间</h2>
@@ -197,10 +254,63 @@
           躺下后刷 20 分钟手机、半夜醒来 30 分钟，这些都会被算进去。
         </p>
         <p class="text-muted mb-0">
-          想知道扣掉这些时间后真正睡了多久，可以用 <a href="/sleep-efficiency">睡眠效率计算器</a>，
-          它会用在床时间减去入睡耗时和夜间清醒时长。手环、手表给出的睡眠时长也是估算值，和自己感觉不一致时，看一周的平均趋势比纠结单晚数字更有意义。
+          想知道真正睡了多久，可以用在床时间减去入睡耗时和夜间清醒时长，计算方法见下面的<a href="#efficiency">睡眠效率</a>。手环、手表给出的睡眠时长也是估算值，和自己感觉不一致时，看一周的平均趋势比纠结单晚数字更有意义。
         </p>
       </div>
+
+      <div class="tool-card" id="efficiency">
+        <h2 class="h6">睡眠效率：躺床的时间有多少真正睡着了</h2>
+        <div class="bg-light rounded-3 p-3 small mb-3">睡眠效率 =（在床时间 − 入睡耗时 − 夜间清醒时长）÷ 在床时间 × 100%</div>
+        <p class="text-muted">
+          例如 23:00 上床、07:00 起床，约 20 分钟才睡着，半夜醒来加起来约 30 分钟：在床 480 分钟，实际睡着 430 分钟（7 小时 10 分），
+          睡眠效率 = 430 ÷ 480 ≈ <b>89.6%</b>。
+        </p>
+        <div class="table-responsive">
+          <table class="table table-sm align-middle mb-3">
+            <thead class="table-light"><tr><th>睡眠效率</th><th>水平</th><th>怎么理解</th></tr></thead>
+            <tbody>
+              <tr><td>90% 及以上</td><td>较高</td><td>躺床时间基本都在睡觉</td></tr>
+              <tr><td>85%–90%</td><td>一般较常见</td><td>在多数成年人常见水平内</td></tr>
+              <tr><td>低于 85%</td><td>偏低</td><td>入睡慢或夜醒多，值得找原因</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="text-muted">
+          85% 这条线来自 NSF 2017 年的睡眠质量建议。效率偏低时，可以先试这几步：固定起床时间；困了再上床；
+          躺了很久睡不着，就先起来做点安静的事，有困意再回去；不在床上刷手机、工作。
+          这些做法来自失眠认知行为治疗（CBT-I），美国睡眠医学会 2021 年的临床指南对慢性失眠的 CBT-I 给出了强推荐。
+        </p>
+        <p class="text-muted mb-0">
+          如果每周有 3 晚以上入睡困难或夜醒、持续 3 个月以上，并且影响白天，已接近慢性失眠的常用判断标准，建议咨询医生。
+          手环多半靠动作和心率推断睡眠，安静躺着也可能被记成睡着，显示的效率常比实际偏高。
+        </p>
+      </div>{% if is_hant %}
+
+      <div class="tool-card">
+        <h2 class="h6">在台湾：效率偏低时，先调作息还是先吃安眠药？</h2>
+        <p class="text-muted">
+          睡眠效率偏低最常见的原因就是失眠。卫福部食品药物管理署引用台湾睡眠医学学会 2019 年的调查，全台慢性失眠症盛行率约 <b>10.7%</b>。
+          用药也很普遍：健保署统计 2021–2025 年的资料，每年约有 <b>190 万人</b>使用安眠药，其中 65 岁以上约占 4 成，健保署因此加强安眠药多重用药的管理。
+        </p>
+        <p class="text-muted mb-2"><b>长辈常见的例子：</b>阿嬷晚上 9 点就上床、清晨 5 点起床，躺下约 40 分钟才睡着，半夜醒来加起来约 1 小时：</p>
+        <ul class="text-muted ps-3 mb-3">
+          <li class="mb-2">在床 480 分钟，实际睡眠 480 − 40 − 60 = 380 分钟（约 6 小时 20 分），效率约 79%，属于偏低。</li>
+          <li class="mb-0">如果改成困了再上床、10 点才躺下，起床时间不变，在床 420 分钟；假设实际睡眠同样约 380 分钟，效率就提高到约 90%。</li>
+        </ul>
+        <p class="text-muted">
+          这个例子说明：在床时间太长，本身就会让效率变低，也让人觉得“整晚都没睡”。很多长辈早早上床是因为没事做，
+          把上床时间往后挪一点、白天多到户外走动，往往比加一颗安眠药更治本。但不要自行大幅压缩在床时间，较大的调整请在医师指导下进行。
+        </p>
+        <p class="text-muted">
+          如果已在服用安眠药，食药署的提醒是：依药袋上的剂量和时间服用，不要自行增减；服药后避免开车或做需要专注的工作，
+          不要混用多种镇静安眠药，也不要和酒一起服用。
+        </p>
+        <p class="text-muted mb-0">
+          <b>看诊怎么挂：</b>长期入睡困难或夜醒，可以先看家庭医学科或身心科（精神科），并询问是否适合失眠认知行为治疗；
+          若主要问题是打鼾、睡觉时呼吸暂停、白天很困，可以到设有睡眠中心的医院评估，必要时安排整夜睡眠检查。
+          看诊前连续记录 1–2 周的上床、起床、入睡耗时和夜醒时间，医师更容易判断问题出在哪里。
+        </p>
+      </div>{% endif %}
 
       <div class="tool-card">
         <h2 class="h6">为什么这个工具有用？</h2>
@@ -214,7 +324,7 @@
           <ul class="text-muted mb-0 ps-3">
             <li class="mb-2">想快速确认昨晚到底睡了多久</li>
             <li class="mb-2">想看距离推荐睡眠时长还差多少</li>
-            <li class="mb-2">想配合睡眠债工具一起看长期趋势</li>
+            <li class="mb-2">想连续记录几天，看看自己欠了多少觉</li>
             <li class="mb-0">想比较不同起床时间带来的睡眠时长差别</li>
           </ul>
         </div>
@@ -239,7 +349,7 @@
         <p class="text-muted mb-0">
           所以长期加班的人，最能保住睡眠的地方往往是下班后到上床前这段：把洗澡、准备隔天物品提早做完，睡前一小时少看手机。
           如果加班已经接近上面的过劳门槛，又出现胸闷、心悸、白天严重嗜睡，请就医，也可以向各地的职业伤病防治中心咨询。
-          连续几天都低于 7 小时的话，可以接着用 <a href="/sleep-debt">睡眠债计算器</a> 算算欠了多少。
+          连续几天都低于 7 小时的话，可以接着看<a href="/guide/sleep-debt-nap#debt">睡眠债怎么算</a>。
         </p>
       </div>{% endif %}
 
@@ -268,7 +378,7 @@
 
         <h3 class="h6 mt-3 mb-1">午睡时间要不要加进去？</h3>
         <p class="text-muted">
-          建议分开看。成年人 7–9 小时的建议主要指夜间睡眠，短午睡不能完全替代夜里少睡的部分。午睡安排可以参考 <a href="/nap-time">午睡时间计算器</a>。
+          建议分开看。成年人 7–9 小时的建议主要指夜间睡眠，短午睡不能完全替代夜里少睡的部分。午睡安排可以参考<a href="/guide/sleep-debt-nap#nap">午睡多久最好</a>。
         </p>
 
         <h3 class="h6 mt-3 mb-1">工作日睡 6 小时、周末睡 10 小时，平均够吗？</h3>
@@ -280,7 +390,15 @@
         <h2 class="h6">参考资料</h2>
         <ul class="small text-muted ps-3">
           <li class="mb-1">Watson NF, et al. Recommended Amount of Sleep for a Healthy Adult (AASM/SRS). Sleep, 2015.</li>
-          <li class="mb-0">Hirshkowitz M, et al. National Sleep Foundation's sleep time duration recommendations. Sleep Health, 2015.</li>{% if is_hant %}
+          <li class="mb-0">Hirshkowitz M, et al. National Sleep Foundation's sleep time duration recommendations. Sleep Health, 2015.</li>
+        <li class="mb-1">Paruthi S, et al. Recommended Amount of Sleep for Pediatric Populations: A Consensus Statement of the American Academy of Sleep Medicine. J Clin Sleep Med, 2016.</li>
+        <li class="mb-1">Ohayon M, et al. National Sleep Foundation's sleep quality recommendations: first report. Sleep Health, 2017.</li>
+        <li class="mb-1">Edinger JD, et al. Behavioral and psychological treatments for chronic insomnia disorder in adults: an American Academy of Sleep Medicine clinical practice guideline. J Clin Sleep Med, 2021.</li>{% if is_hant %}
+        <li class="mb-1">卫生福利部国民健康署：“孩子睡眠不足 近视风险增9倍”新闻稿（2018-09-26；106 年儿童青少年视力监测调查、就寝时间建议）。</li>
+        <li class="mb-1">教育部：教育部主管高级中等学校学生在校作息时间规划注意事项（2022 年 3 月 7 日修正）。</li>
+        <li class="mb-1">内政部户籍统计：2025 年底 65 岁以上人口占 20.06%。</li>
+        <li class="mb-1">卫生福利部食品药物管理署：“夜夜好眠”（引用台湾睡眠医学学会 2019 年调查，慢性失眠症盛行率 10.7%；安眠药使用提醒）。</li>
+        <li class="mb-1">卫生福利部中央健康保险署：安眠药多重用药管理新闻稿（2026-06-08；每年约 190 万人使用安眠药）。</li>{% endif %}{% if is_hant %}
           <li class="mb-1">劳动部统计（公视新闻 2025-03-16 报导）：2024 年受雇者年总工时 2,030.4 小时。</li>
           <li class="mb-1">《劳动基准法》第 32 条（延长工作时间上限），2024 年 7 月 31 日修正。</li>
           <li class="mb-0">劳动部：配合法定工时缩短修正过劳认定参考指引之长期工作过重评估（加班 100 小时、80 小时、45 小时），2016-01-05。</li>{% endif %}
@@ -309,10 +427,8 @@
         <div class="tool-side-content">
           <h2 class="h6">相关睡眠工具</h2>
           <ul class="text-muted ps-3 mb-4">
-            <li class="mb-2"><a href="/sleep-debt">睡眠债计算器</a>：估算累计少睡多少、补觉要几天</li>
+            <li class="mb-2"><a href="/guide/sleep-debt-nap">睡眠债与午睡</a>：算出少睡了多少、补觉要几天</li>
             <li class="mb-2"><a href="/sleep">睡眠周期计算器</a>：推算更舒服的入睡 / 起床时间</li>
-            <li class="mb-2"><a href="/sleep-efficiency">睡眠效率计算器</a>：扣除入睡耗时和夜醒，看实际睡了多久</li>
-            <li class="mb-2"><a href="/sleep-need">睡眠需求计算器</a>：按年龄查看建议睡眠时长</li>
             <li class="mb-0"><a href="/caffeine-intake#cutoff">咖啡因截止时间</a>：估算几点后不宜喝咖啡</li>
           </ul>
 
@@ -324,8 +440,8 @@
           <h2 class="h6 mt-4">下一步可以看什么？</h2>
           <p class="text-muted mb-0">
             如果你经常睡不够，可以继续查看
-            <a href="/sleep-debt">睡眠债</a> 和
-            <a href="/sleep-need">睡眠需求</a>。
+            <a href="/guide/sleep-debt-nap">睡眠债怎么补</a> 和
+            <a href="/guide/average-sleep-by-age">同龄人每天睡多久</a>。
           </p>
         </div>
       </div>
@@ -363,9 +479,7 @@
 
   const tools = [
     { name: "睡眠时长计算器", path: "/sleep-duration" },
-    { name: "睡眠债计算器", path: "/sleep-debt" },
     { name: "睡眠周期计算器", path: "/sleep" },
-    { name: "睡眠需求计算器", path: "/sleep-need" },
     { name: "咖啡因截止时间", path: "/caffeine-intake#cutoff" },
     { name: "BMI 计算器", path: "/bmi" },
     { name: "每日热量需求 TDEE", path: "/calorie" }

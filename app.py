@@ -109,12 +109,21 @@ GONE_PATHS = {
     "/safe-days-calculator",
 }
 
-# 功能重复、已合并的工具页 → 合并后的页面
+# 功能重复、已合并的工具页和文章 → 合并后的页面
 MERGED_PATHS = {
     "/sleep-wake-time": "/sleep",
     "/sleep-bedtime": "/sleep?mode=wake_at",
-    "/sleep-recovery": "/sleep-debt",
+    "/sleep-recovery": "/guide/sleep-debt-nap#recover",
     "/caffeine-cutoff": "/caffeine-intake#cutoff",
+    # 2027-01 合并：搜索和访问都很少、内容与目标页面重复的工具和文章
+    "/activity-level": "/calorie#activity",
+    "/sleep-need": "/sleep-duration#age",
+    "/sleep-efficiency": "/sleep-duration#efficiency",
+    "/nap-time": "/guide/sleep-debt-nap#nap",
+    "/sleep-debt": "/guide/sleep-debt-nap",
+    "/step-goal": "/steps#goal",
+    "/salt": "/guide/sugar-salt-limit#salt-table",
+    "/guide/boost-metabolism": "/guide/bmr-vs-tdee#raise",
 }
 
 @app.before_request
@@ -274,11 +283,7 @@ CATEGORY_META = {
             },
             "sleep_time": {
                 "name": "睡眠时间",
-                "description": "入睡、起床、时长与午睡",
-            },
-            "sleep_quality": {
-                "name": "睡眠质量",
-                "description": "睡眠债、补觉、效率与作息",
+                "description": "入睡、起床与睡眠时长",
             },
         },
     },
@@ -493,16 +498,6 @@ TOOLS = [
         "subgroup": "daily_intake",
         "featured": True,
     },
-    # 3.1.6. 盐摄入
-    {
-        "endpoint": "salt",
-        "name": "盐摄入估算器",
-        "path": "/salt",
-        "desc": "估算每日盐摄入是否偏高",
-        "category": "nutrition",
-        "subgroup": "daily_intake",
-        "featured": False,
-    },
     # 3.1.7 糖摄入
     {
         "endpoint": "sugar_intake",
@@ -588,26 +583,6 @@ TOOLS = [
         "subgroup": "exercise",
         "featured": True,
     },
-    # 4.1.4 每日步数目标
-    {
-        "endpoint": "step_goal",
-        "name": "每日步数目标计算器",
-        "path": "/step-goal",
-        "desc": "按目标估算每天建议走多少步",
-        "category": "activity",
-        "subgroup": "exercise",
-        "featured": False,
-    },
-    # 4.1.5 活动量等级
-    {
-        "endpoint": "activity_level",
-        "name": "活动量等级计算器",
-        "path": "/activity-level",
-        "desc": "判断你属于哪种日常活动水平",
-        "category": "activity",
-        "subgroup": "exercise",
-        "featured": True,
-    },
     # 4.1.6 跑步消耗计算器
     {
         "endpoint": "running_kcal",
@@ -649,16 +624,6 @@ TOOLS = [
         "subgroup": "sleep_time",
         "featured": False,
     },
-    # 4.2.2 睡眠需求
-    {
-        "endpoint": "sleep_need",
-        "name": "睡眠需求计算器",
-        "path": "/sleep-need",
-        "desc": "按年龄查看建议睡眠时长",
-        "category": "activity",
-        "subgroup": "sleep_time",
-        "featured": True,
-    },
     # 4.2.3 睡眠时长
     {
         "endpoint": "sleep_duration",
@@ -669,38 +634,7 @@ TOOLS = [
         "subgroup": "sleep_time",
         "featured": False,
     },
-    # 4.2.5 午睡时间
-    {
-        "endpoint": "nap_time",
-        "name": "午睡时间计算器",
-        "path": "/nap-time",
-        "desc": "估算午睡多久更不容易醒来头昏",
-        "category": "activity",
-        "subgroup": "sleep_time",
-        "featured": False,
-    },
 
-    # ========= 4.3. 睡眠质量 ======= 
-    # 4.3.1 睡眠债
-    {
-        "endpoint": "sleep_debt",
-        "name": "睡眠债计算器",
-        "path": "/sleep-debt",
-        "desc": "估算一周累计少睡了多少小时",
-        "category": "activity",
-        "subgroup": "sleep_quality",
-        "featured": True,
-    },
-    # 4.3.2 睡眠效率
-    {
-        "endpoint": "sleep_efficiency",
-        "name": "睡眠效率计算器",
-        "path": "/sleep-efficiency",
-        "desc": "估算躺床时间里有多少真正睡着了",
-        "category": "activity",
-        "subgroup": "sleep_quality",
-        "featured": True,
-    },
     # 5. 孕期工具
     # ========= 5.1. 基础孕期 ======= 
     # ========= 5.2. 孕期健康 ======= 
@@ -1861,62 +1795,7 @@ def fiber_need(kcal: float, sex: str) -> dict:
         "progress": progress,
         "rule_text": "按每 1000 kcal 约 14 g 膳食纤维的站内简化规则估算",
     }
-# 3.1.6. 盐摄入
-def salt_estimate(
-    home_meals: int,
-    takeout_meals: int,
-    soup_bowls: int,
-    processed_servings: int,
-    snack_servings: int,
-) -> dict:
-    """
-    Very simplified site estimator for daily salt intake.
 
-    Estimated salt sources (g/day):
-    - home meal: 1.5 g
-    - takeout / restaurant meal: 3.0 g
-    - soup / broth bowl: 1.5 g
-    - processed food serving: 1.2 g
-    - salty snack serving: 0.8 g
-    """
-
-    vals = [home_meals, takeout_meals, soup_bowls, processed_servings, snack_servings]
-    if any(v < 0 or v > 20 for v in vals):
-        raise ValueError("请输入合理的份数。")
-
-    total_salt = (
-        home_meals * 1.5
-        + takeout_meals * 3.0
-        + soup_bowls * 1.5
-        + processed_servings * 1.2
-        + snack_servings * 0.8
-    )
-
-    total_salt = round1(total_salt)
-
-    if total_salt <= 5:
-        level = "大致在常见控制范围内"
-        progress = 45
-    elif is_hant() and total_salt <= 5.8:
-        # 台湾 DRIs 第八版：钠上限 2,300 mg ≈ 盐 5.8 g
-        level = "接近台湾建议上限（钠 2,300 mg，约盐 5.8 g）"
-        progress = 60
-    elif is_hant() and total_salt <= 7:
-        level = "已超过台湾建议上限（钠 2,300 mg，约盐 5.8 g）"
-        progress = 72
-    elif total_salt <= 7:
-        level = "略高，值得注意"
-        progress = 70
-    else:
-        level = "偏高"
-        progress = 90
-
-    return {
-        "total_salt": total_salt,
-        "level": level,
-        "progress": progress,
-        "rule_text": "本工具采用站内简化估算模型，根据常见高盐食物场景粗略估算每日盐摄入。",
-    }
 # 3.1.7 糖摄入
 def sugar_intake_estimate(
     sugary_drinks: int,
@@ -2139,137 +2018,6 @@ def deficit_plan(tdee: float, mode: str) -> tuple[int, str]:
     target = max(1200, int(round(tdee + delta)))
     return target, label
 
-# 4.1.4 每日步数目标
-def step_goal_plan(current_steps: int, goal: str) -> dict:
-    """
-    Simple step goal estimator for daily planning.
-
-    goal:
-    - maintain: keep active
-    - fat_loss: moderate step increase
-    - active_upgrade: improve activity habit
-
-    Returns:
-    - target_steps
-    - extra_steps
-    - estimated_kcal (rough, based on average 0.04 kcal/step)
-    """
-
-    if current_steps < 0 or current_steps > 100000:
-        raise ValueError("请输入合理的当前日均步数。")
-
-    if goal == "fat_loss":
-        extra_steps = 3000
-        label = "减脂导向"
-        progress = 80
-    elif goal == "active_upgrade":
-        extra_steps = 2000
-        label = "提升活动量"
-        progress = 65
-    else:
-        extra_steps = 1000
-        label = "维持活跃"
-        progress = 50
-
-    # floor by goal
-    if goal == "fat_loss":
-        base_floor = 8000
-    elif goal == "active_upgrade":
-        base_floor = 7000
-    else:
-        base_floor = 6000
-
-    target_steps = max(base_floor, current_steps + extra_steps)
-
-    # rough estimate
-    kcal = round0(target_steps * 0.04)
-
-    return {
-        "label": label,
-        "target_steps": target_steps,
-        "extra_steps": target_steps - current_steps,
-        "estimated_kcal": kcal,
-        "progress": progress,
-    }
-# 4.1.5 活动量等级
-def activity_level_info(steps_per_day: int, exercise_days: int, sit_hours: float) -> dict:
-    """
-    Estimate daily activity level using a simple site rule.
-
-    Inputs:
-    - steps_per_day: average daily steps
-    - exercise_days: exercise sessions per week
-    - sit_hours: average sitting hours per day
-
-    Output:
-    - level
-    - tdee_factor_hint
-    """
-
-    if steps_per_day < 0 or steps_per_day > 100000:
-        raise ValueError("请输入合理的日均步数。")
-    if exercise_days < 0 or exercise_days > 14:
-        raise ValueError("请输入合理的每周运动天数。")
-    if sit_hours < 0 or sit_hours > 24:
-        raise ValueError("请输入合理的久坐时长。")
-
-    score = 0
-
-    if steps_per_day < 5000:
-        score += 0
-    elif steps_per_day < 8000:
-        score += 1
-    elif steps_per_day < 11000:
-        score += 2
-    else:
-        score += 3
-
-    if exercise_days <= 1:
-        score += 0
-    elif exercise_days <= 3:
-        score += 1
-    elif exercise_days <= 5:
-        score += 2
-    else:
-        score += 3
-
-    if sit_hours >= 10:
-        score -= 1
-    elif sit_hours <= 6:
-        score += 1
-
-    if score <= 1:
-        level = "久坐型"
-        desc = "你的整体日常活动量偏低，通常更接近久坐生活方式。"
-        factor = "1.2 左右"
-        progress = 25
-    elif score <= 3:
-        level = "轻度活动"
-        desc = "你有一定活动量，但整体仍属于轻度活动范围。"
-        factor = "1.375 左右"
-        progress = 45
-    elif score <= 5:
-        level = "中度活动"
-        desc = "你的日常步数和运动频率已经达到中等活动水平。"
-        factor = "1.55 左右"
-        progress = 65
-    elif score <= 7:
-        level = "较高活动"
-        desc = "你的日常活动量较高，通常已经明显高于普通久坐人群。"
-        factor = "1.725 左右"
-        progress = 82
-    else:
-        level = "高活动量"
-        desc = "你的活动频率和步数都较高，更接近高活动状态。"
-        factor = "1.9 左右"
-        progress = 92
-
-    return {
-        "level": level,
-        "desc": desc,
-        "factor": factor,
-        "progress": progress,
-    }
 # 4.1.6 跑步消耗计算器
 def running_kcal_estimate(weight_kg: float, minutes: float, pace: str) -> dict:
     """
@@ -3342,39 +3090,6 @@ def guide_article_ja(slug: str):
     )
 
 
-def sleep_debt_info(actual_hours: float, target_hours: float, days: int) -> dict:
-    """
-    Estimate cumulative sleep debt.
-    debt = max(0, target - actual) * days
-    """
-    if actual_hours <= 0 or actual_hours > 24:
-        raise ValueError("请输入合理的实际睡眠时长。")
-    if target_hours <= 0 or target_hours > 24:
-        raise ValueError("请输入合理的目标睡眠时长。")
-    if days <= 0 or days > 31:
-        raise ValueError("请输入合理的统计天数。")
-
-    daily_gap = max(0.0, target_hours - actual_hours)
-    total_debt = daily_gap * days
-    completion = 0 if target_hours == 0 else round((actual_hours / target_hours) * 100)
-    completion = max(0, min(100, completion))
-
-    if daily_gap == 0:
-        level = "基本达标"
-    elif daily_gap < 1:
-        level = "轻度睡眠不足"
-    elif daily_gap < 2:
-        level = "中度睡眠不足"
-    else:
-        level = "明显睡眠不足"
-
-    return {
-        "daily_gap": round1(daily_gap),
-        "total_debt": round1(total_debt),
-        "completion": completion,
-        "level": level,
-    }
-
 def sleep_recovery_info(debt_hours: float, recovery_ratio: float) -> dict:
     """
     Estimate recovery sleep time.
@@ -3468,188 +3183,6 @@ def build_duration_rows_from_bedtime(bed_hm):
         })
 
     return rows
-
-def nap_time_info(mode: str, time_hm: str) -> dict:
-    """
-    Nap calculator:
-    - short nap: about 20 min
-    - full cycle nap: about 90 min
-    Supports:
-    - nap_now: input current time, output suggested wake times
-    - wake_at: input desired wake time, output suggested nap start times
-    """
-
-    def parse_hm(s: str) -> tuple[int, int]:
-        s = s.strip()
-        if ":" not in s:
-            raise ValueError("请输入正确时间格式，例如 13:20。")
-        hh, mm = s.split(":", 1)
-        h = int(hh)
-        m = int(mm)
-        if h < 0 or h > 23 or m < 0 or m > 59:
-            raise ValueError("请输入正确时间。")
-        return h, m
-
-    def add_minutes(h: int, m: int, minutes: int) -> tuple[int, int]:
-        total = h * 60 + m + minutes
-        total %= 24 * 60
-        return total // 60, total % 60
-
-    def fmt(h: int, m: int) -> str:
-        return f"{h:02d}:{m:02d}"
-
-    h, m = parse_hm(time_hm)
-
-    short_nap = 20
-    full_cycle = 90
-
-    if mode == "nap_now":
-        short_h, short_m = add_minutes(h, m, short_nap)
-        full_h, full_m = add_minutes(h, m, full_cycle)
-        return {
-            "mode_label": "现在开始午睡",
-            "short_label": "短午睡（约 20 分钟）",
-            "short_time": fmt(short_h, short_m),
-            "full_label": "完整周期午睡（约 90 分钟）",
-            "full_time": fmt(full_h, full_m),
-        }
-
-    if mode == "wake_at":
-        short_h, short_m = add_minutes(h, m, -short_nap)
-        full_h, full_m = add_minutes(h, m, -full_cycle)
-        return {
-            "mode_label": "按目标起床时间倒推",
-            "short_label": "短午睡建议开始时间",
-            "short_time": fmt(short_h, short_m),
-            "full_label": "完整周期午睡建议开始时间",
-            "full_time": fmt(full_h, full_m),
-        }
-
-    raise ValueError("模式选择不正确。")
-
-def sleep_need_by_age(age: int) -> dict:
-    """
-    Simplified age-based sleep recommendation ranges.
-    Educational use only.
-    """
-
-    if age < 0 or age > 120:
-        raise ValueError("请输入合理年龄。")
-
-    if age < 1:
-        low, high = 12, 16
-        label = "婴儿（4–12 个月）"
-        note = "含白天小睡。新生儿（0–3 个月）通常需要 14–17 小时。"
-        progress = 95
-    elif age <= 2:
-        low, high = 11, 14
-        label = "幼儿（1–2 岁）"
-        note = "含白天小睡，这一阶段通常需要较长睡眠。"
-        progress = 92
-    elif age <= 5:
-        low, high = 10, 13
-        label = "学龄前儿童"
-        note = "学龄前儿童通常需要较长总睡眠时长。"
-        progress = 90
-    elif age <= 12:
-        low, high = 9, 12
-        label = "儿童"
-        note = "儿童阶段通常仍需要充足睡眠支持日常学习与恢复。"
-        progress = 80
-    elif age <= 17:
-        low, high = 8, 10
-        label = "青少年"
-        note = "青少年通常仍需要比成年人更长的睡眠时间。"
-        progress = 70
-    elif age <= 64:
-        low, high = 7, 9
-        label = "成年人"
-        note = "大多数成年人常见建议睡眠范围约为 7–9 小时。"
-        progress = 60
-    else:
-        low, high = 7, 8
-        label = "老年人"
-        note = "老年人通常仍需要规律而稳定的睡眠。"
-        progress = 55
-
-    midpoint = round1((low + high) / 2)
-
-    return {
-        "label": label,
-        "low": low,
-        "high": high,
-        "midpoint": midpoint,
-        "note": note,
-        "progress": progress,
-    }
-
-def sleep_efficiency_info(
-    bed_hm: str,
-    wake_hm: str,
-    sleep_latency_min: int,
-    awake_during_night_min: int
-) -> dict:
-    """
-    Sleep efficiency = actual sleep time / time in bed * 100
-
-    Inputs:
-    - bed_hm: time went to bed
-    - wake_hm: final wake-up time
-    - sleep_latency_min: how many minutes it took to fall asleep
-    - awake_during_night_min: total minutes awake during the night
-    """
-
-    def parse_hm(s: str) -> tuple[int, int]:
-        s = s.strip()
-        if ":" not in s:
-            raise ValueError("请输入正确时间格式，例如 23:00。")
-        hh, mm = s.split(":", 1)
-        h = int(hh)
-        m = int(mm)
-        if h < 0 or h > 23 or m < 0 or m > 59:
-            raise ValueError("请输入正确时间。")
-        return h, m
-
-    bed_h, bed_m = parse_hm(bed_hm)
-    wake_h, wake_m = parse_hm(wake_hm)
-
-    if sleep_latency_min < 0 or sleep_latency_min > 600:
-        raise ValueError("请输入合理的入睡耗时（分钟）。")
-    if awake_during_night_min < 0 or awake_during_night_min > 600:
-        raise ValueError("请输入合理的夜间清醒时长（分钟）。")
-
-    bed_total = bed_h * 60 + bed_m
-    wake_total = wake_h * 60 + wake_m
-
-    if wake_total <= bed_total:
-        wake_total += 24 * 60
-
-    time_in_bed_min = wake_total - bed_total
-    actual_sleep_min = time_in_bed_min - sleep_latency_min - awake_during_night_min
-
-    if actual_sleep_min < 0:
-        raise ValueError("输入数据不合理：实际睡眠时间不能小于 0。")
-
-    efficiency = round(actual_sleep_min / time_in_bed_min * 100, 1) if time_in_bed_min > 0 else 0.0
-
-    if efficiency >= 90:
-        level = "较高"
-    elif efficiency >= 85:
-        level = "一般较常见"
-    else:
-        level = "偏低"
-
-    sleep_hours = actual_sleep_min // 60
-    sleep_minutes = actual_sleep_min % 60
-
-    return {
-        "time_in_bed_min": time_in_bed_min,
-        "actual_sleep_min": actual_sleep_min,
-        "sleep_hours": int(sleep_hours),
-        "sleep_minutes": int(sleep_minutes),
-        "efficiency": efficiency,
-        "level": level,
-    }
 
 def caffeine_cutoff_info(sleep_hm: str, cutoff_hours: float = 6.0) -> dict:
     """
@@ -3828,7 +3361,7 @@ CATEGORY_SEO_DESC = {
     'weight': '体重与体型工具：BMI（中国 / 台湾标准）、理想体重、目标体重时间、体脂率（美国海军围度法）、FFMI、腰围身高比和腰臀比，输入身高体重和围度即可计算，附正常范围和测量方法。',
     'metabolism': '代谢与热量工具：基础代谢（BMR）、每日总消耗（TDEE）、维持体重热量和减脂热量缺口，按性别、年龄、身高、体重和活动量估算，并给出减脂、维持、增肌的目标热量。',
     'nutrition': '营养摄入工具：每天该吃多少蛋白质、碳水、脂肪、膳食纤维，以及饮水、盐、糖和咖啡因的参考量，按体重和目标计算克数，附三餐分配和 GI/GL 血糖负荷估算。',
-    'activity': '运动与习惯工具：步数换算距离、时间和热量，每日步数目标，跑步配速与消耗，心率区间，以及睡眠周期、入睡 / 起床时间、睡眠需求和睡眠债计算。',
+    'activity': '运动与习惯工具：步数换算距离、时间和热量，每日步数目标，跑步配速与消耗，心率区间，以及睡眠周期、入睡 / 起床时间和睡眠时长计算。',
 }
 
 
@@ -4454,52 +3987,6 @@ def sleep():
         time_hm_in=time_hm_in,
         times=times,
     )
-# ========= 4.3. 睡眠质量 ======= 
-## 4.3.1 睡眠债
-@app.route("/sleep-debt", methods=["GET", "POST"])
-def sleep_debt():
-    error = None
-    actual_in = "6.5"
-    target_in = "8"
-    days_in = "7"
-    result = None
-
-    if request.method == "POST":
-        actual_in = request.form.get("actual_hours", "6.5").strip()
-        target_in = request.form.get("target_hours", "8").strip()
-        days_in = request.form.get("days", "7").strip()
-
-        try:
-            actual_hours = float(actual_in)
-            target_hours = float(target_in)
-            days = int(days_in)
-
-            result = sleep_debt_info(actual_hours, target_hours, days)
-            # 原“补觉时间计算器”合并到这里：每天多睡 0.5 / 1 / 1.5 小时，大约几天能补回
-            result["recovery"] = [
-                {"extra": extra, "days": round1(result["total_debt"] / extra)}
-                for extra in (0.5, 1.0, 1.5)
-            ] if result["total_debt"] > 0 else []
-
-        except Exception as e:
-            error = str(e) if str(e) else "请输入有效数据。"
-
-    meta = {
-        "title": "睡眠债计算器｜欠了多少觉、补觉要几天 - CalmyHealth",
-        "description": "每天少睡1小时，一周就累计约7小时睡眠债。输入实际和目标睡眠时长，算出累计睡眠债，以及每天多睡0.5–1.5小时大约几天能补回。",
-        "canonical": canonical_url("/sleep-debt"),
-    }
-
-    return render_template(
-        "sleep_debt.html",
-        meta=meta,
-        error=error,
-        actual_in=actual_in,
-        target_in=target_in,
-        days_in=days_in,
-        result=result,
-        page_kind="tool",
-    )
 # ========= 4.2. 睡眠时间 ======= 
 # 4.2.3 睡眠时长
 @app.route("/sleep-duration", methods=["GET", "POST"])
@@ -4548,38 +4035,6 @@ def sleep_duration():
         bed_minute_in=bed_minute_in,
         wake_hour_in=wake_hour_in,
         wake_minute_in=wake_minute_in,
-        page_kind="tool",
-    )
-# 4.2.5 午睡时间
-@app.route("/nap-time", methods=["GET", "POST"])
-def nap_time():
-    error = None
-    mode_in = "nap_now"
-    time_in = "13:30"
-    result = None
-
-    if request.method == "POST":
-        mode_in = request.form.get("mode", "nap_now").strip()
-        time_in = request.form.get("time_hm", "13:30").strip()
-
-        try:
-            result = nap_time_info(mode_in, time_in)
-        except Exception as e:
-            error = str(e) if str(e) else "请输入有效数据。"
-
-    meta = {
-        "title": "午睡时间计算器（午睡多久不容易醒来头昏）- CalmyHealth",
-        "description": "输入现在时间或目标起床时间，计算短午睡和完整周期午睡的推荐时间点，帮助减少午睡后头昏、睡懵和睡过头。",
-        "canonical": canonical_url("/nap-time"),
-    }
-
-    return render_template(
-        "nap_time.html",
-        meta=meta,
-        error=error,
-        mode_in=mode_in,
-        time_in=time_in,
-        result=result,
         page_kind="tool",
     )
 # -----------------------
@@ -4653,36 +4108,6 @@ def bodyfat():
         hip_cm_in=hip_cm_in,
     )
 
-@app.route("/sleep-need", methods=["GET", "POST"])
-def sleep_need():
-    error = None
-    age_in = "30"
-    result = None
-
-    if request.method == "POST":
-        age_in = request.form.get("age", "30").strip()
-
-        try:
-            age = int(age_in)
-            result = sleep_need_by_age(age)
-        except Exception as e:
-            error = str(e) if str(e) else "请输入有效年龄。"
-
-    meta = {
-        "title": "睡眠需求计算器（按年龄需要睡多久）- CalmyHealth",
-        "description": "每天要睡几个小时？输入年龄，查看对应的建议睡眠时长：成年人 7–9 小时、青少年 8–10 小时、学龄儿童 9–12 小时（AASM / NSF），并了解睡不够的常见信号。",
-        "canonical": canonical_url("/sleep-need"),
-    }
-
-    return render_template(
-        "sleep_need.html",
-        meta=meta,
-        error=error,
-        age_in=age_in,
-        result=result,
-        page_kind="tool",
-    )
-
 # -----------------------
 # Tool: Ideal Weight
 # -----------------------
@@ -4719,54 +4144,6 @@ def ideal_weight():
         height_cm_in=height_cm_in,
         results=results,
     )
-
-@app.route("/sleep-efficiency", methods=["GET", "POST"])
-def sleep_efficiency():
-    error = None
-    bed_in = "23:00"
-    wake_in = "07:00"
-    latency_in = "20"
-    awake_in = "30"
-    result = None
-
-    if request.method == "POST":
-        bed_in = request.form.get("bed_hm", "23:00").strip()
-        wake_in = request.form.get("wake_hm", "07:00").strip()
-        latency_in = request.form.get("sleep_latency_min", "20").strip()
-        awake_in = request.form.get("awake_during_night_min", "30").strip()
-
-        try:
-            sleep_latency_min = int(latency_in)
-            awake_during_night_min = int(awake_in)
-
-            result = sleep_efficiency_info(
-                bed_in,
-                wake_in,
-                sleep_latency_min,
-                awake_during_night_min,
-            )
-
-        except Exception as e:
-            error = str(e) if str(e) else "请输入有效数据。"
-
-    meta = {
-        "title": "睡眠效率计算器（你躺床的时间有多少真正睡着了）- CalmyHealth",
-        "description": "输入上床时间、起床时间、入睡耗时和夜间清醒时长，计算睡眠效率，帮助判断你躺床时间中有多少真正用于睡眠。",
-        "canonical": canonical_url("/sleep-efficiency"),
-    }
-
-    return render_template(
-        "sleep_efficiency.html",
-        meta=meta,
-        error=error,
-        bed_in=bed_in,
-        wake_in=wake_in,
-        latency_in=latency_in,
-        awake_in=awake_in,
-        result=result,
-        page_kind="tool",
-    )
-
 
 # -----------------------
 # Tool: Waist Risk
@@ -5226,53 +4603,6 @@ def fiber():
         page_kind="tool",
     )
 
-# 3.1.6. 盐摄入 (Route)
-@app.route("/salt", methods=["GET", "POST"])
-def salt():
-    error = None
-    home_in = "2"
-    takeout_in = "1"
-    soup_in = "0"
-    processed_in = "1"
-    snack_in = "0"
-    result = None
-
-    if request.method == "POST":
-        home_in = request.form.get("home_meals", "2").strip()
-        takeout_in = request.form.get("takeout_meals", "1").strip()
-        soup_in = request.form.get("soup_bowls", "0").strip()
-        processed_in = request.form.get("processed_servings", "1").strip()
-        snack_in = request.form.get("snack_servings", "0").strip()
-
-        try:
-            result = salt_estimate(
-                int(home_in),
-                int(takeout_in),
-                int(soup_in),
-                int(processed_in),
-                int(snack_in),
-            )
-        except Exception as e:
-            error = str(e) if str(e) else "请输入有效数据。"
-
-    meta = {
-        "title": "盐摄入估算器（你每天吃盐会不会太多）- CalmyHealth",
-        "description": "根据家常菜、外卖、汤、加工食品和咸味零食的份数，粗略估算每天盐摄入是否偏高，并给出日常调整建议。",
-        "canonical": canonical_url("/salt"),
-    }
-
-    return render_template(
-        "salt.html",
-        meta=meta,
-        error=error,
-        home_in=home_in,
-        takeout_in=takeout_in,
-        soup_in=soup_in,
-        processed_in=processed_in,
-        snack_in=snack_in,
-        result=result,
-        page_kind="tool",
-    )
 # 3.1.7 糖摄入
 @app.route("/sugar-intake", methods=["GET", "POST"])
 def sugar_intake():
@@ -5500,84 +4830,6 @@ def steps_time():
         error=error,
         steps_in=steps_in,
         pace_in=pace_in,
-        result=result,
-        page_kind="tool",
-    )
-# 4.1.4 每日步数目标
-@app.route("/step-goal", methods=["GET", "POST"])
-def step_goal():
-    error = None
-    current_steps_in = "6000"
-    goal_in = "maintain"
-    result = None
-
-    if request.method == "POST":
-        current_steps_in = request.form.get("current_steps", "6000").strip()
-        goal_in = request.form.get("goal", "maintain").strip()
-
-        try:
-            current_steps_val = int(current_steps_in)
-            if goal_in not in ("maintain", "fat_loss", "active_upgrade"):
-                raise ValueError("目标选择不正确。")
-
-            result = step_goal_plan(current_steps_val, goal_in)
-
-        except Exception as e:
-            error = str(e) if str(e) else "请输入有效数据。"
-
-    # /step-goal
-    meta = {
-        "title": "每日步数目标计算器（你应该走多少步）- CalmyHealth",
-        "description": "每天走多少步合适？输入当前日均步数和目标，估算建议每日步数，适合提升活动量、减脂和习惯管理参考。",
-        "canonical": canonical_url("/step-goal"),
-    }
-
-    return render_template(
-        "step_goal.html",
-        meta=meta,
-        error=error,
-        current_steps_in=current_steps_in,
-        goal_in=goal_in,
-        result=result,
-        page_kind="tool",
-    )
-# 4.1.5 活动量等级
-@app.route("/activity-level", methods=["GET", "POST"])
-def activity_level():
-    error = None
-    steps_in = "7000"
-    exercise_days_in = "2"
-    sit_hours_in = "8"
-    result = None
-
-    if request.method == "POST":
-        steps_in = request.form.get("steps_per_day", "7000").strip()
-        exercise_days_in = request.form.get("exercise_days", "2").strip()
-        sit_hours_in = request.form.get("sit_hours", "8").strip()
-
-        try:
-            result = activity_level_info(
-                int(steps_in),
-                int(exercise_days_in),
-                float(sit_hours_in),
-            )
-        except Exception as e:
-            error = str(e) if str(e) else "请输入有效数据。"
-
-    # /activity-level
-    meta = {
-        "title": "活动水平计算器（久坐还是活跃）- CalmyHealth",
-        "description": "久坐、轻度还是中度活动？按每天步数、运动次数和工作类型判断你的活动水平，得到计算 TDEE 时该用的活动系数（1.2–1.9），避免高估每日热量消耗。",
-        "canonical": canonical_url("/activity-level"),
-    }
-
-    return render_template(
-        "activity_level.html",
-        meta=meta,
-        error=error,
-        steps_in=steps_in,
-        exercise_days_in=exercise_days_in,
-        sit_hours_in=sit_hours_in,
         result=result,
         page_kind="tool",
     )

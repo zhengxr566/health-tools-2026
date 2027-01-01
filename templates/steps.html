@@ -137,11 +137,41 @@
           并持续 2–4 周观察体重趋势、围度和执行难度。
         </p>
 
-        <h2 class="h6 mt-4">日均多少步比较合适？</h2>
+        <h2 class="h6 mt-4" id="goal">日均多少步比较合适？</h2>
         <p class="text-muted">
           并没有适合所有人的唯一标准。对久坐人群来说，从当前平均步数稍微增加，通常就已经是很好的开始。
           最重要的是你能否长期保持，而不是一次把目标定得过高。
         </p>
+        <p class="text-muted">
+          先看手机或手表最近 1–2 周的日均步数，再按目标往上加。下面是本站采用的简化规则，取“现在的步数 + 增加量”和“最低步数”中较大的一个：
+        </p>
+        <div class="table-responsive">
+          <table class="table table-sm table-bordered align-middle text-center">
+            <thead class="table-light"><tr><th>目标</th><th>增加量</th><th>最低步数</th><th>现在 4,500 步的人</th></tr></thead>
+            <tbody>
+              <tr><td>保持活跃</td><td>+1,000 步</td><td>6,000 步</td><td>6,000 步</td></tr>
+              <tr><td>提升活动量</td><td>+2,000 步</td><td>7,000 步</td><td>7,000 步</td></tr>
+              <tr><td>减脂</td><td>+3,000 步</td><td>8,000 步</td><td>8,000 步</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="text-muted">
+          不必一次加到位，每 1–2 周增加约 1,000 步比较稳妥；膝盖或脚踝疼痛时先减量，持续不适请咨询医生。
+          研究者常用下面这套分级，判断健康成年人的日常活动水平（Tudor-Locke 与 Bassett，2004）：
+        </p>
+        <div class="table-responsive">
+          <table class="table table-sm table-bordered align-middle text-center">
+            <thead class="table-light"><tr><th>日均步数</th><th>活动水平</th></tr></thead>
+            <tbody>
+              <tr><td>少于 5,000</td><td>久坐</td></tr>
+              <tr><td>5,000–7,499</td><td>活动偏少</td></tr>
+              <tr><td>7,500–9,999</td><td>有一定活动</td></tr>
+              <tr><td>10,000–12,499</td><td>活跃</td></tr>
+              <tr><td>12,500 及以上</td><td>非常活跃</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="text-muted mb-0">步数和健康收益的研究见<a href="/guide/daily-steps-health">一天走多少步才健康</a>。</p>
       </div>
 
       <div class="tool-card">
@@ -233,7 +263,7 @@
         <p class="text-muted mb-0">
           步行真正的价值不只在热量。台湾约有 47.3% 的成年人身体活动不足（国健署 2017 年国民健康访问调查），平日坐着的时间平均约 6 小时；
           把通勤、午餐买便当、饭后散步的步数累积起来，是最不需要另外排时间的活动方式。想知道多走的步数要花多少时间，可以用
-          <a href="/steps-time">步数转时间</a>；把目标拆成每天能做到的量，可以用 <a href="/step-goal">每日步数目标</a>。
+          <a href="/steps-time">步数转时间</a>；每天该走多少步，见上面的<a href="#goal">步数目标表</a>。
         </p>
       </div>{% endif %}
 
@@ -269,6 +299,7 @@
         <h3 class="h6 mt-3 mb-1">参考资料</h3>
         <ul class="small text-muted ps-3">
           <li class="mb-1">Ainsworth BE, et al. 2011 Compendium of Physical Activities: a second update of codes and MET values. Medicine &amp; Science in Sports &amp; Exercise, 2011.</li>
+          <li class="mb-1">Tudor-Locke C, Bassett DR Jr. How many steps/day are enough? Preliminary pedometer indices for public health. Sports Medicine, 2004.</li>
           <li class="mb-0">Tudor-Locke C, et al. How fast is fast enough? Walking cadence (steps/min) as a practical estimate of intensity in adults: a narrative review. British Journal of Sports Medicine, 2018.</li>{% if is_hant %}
           <li class="mb-1">卫生福利部国民健康署《食物代换表》（全穀杂粮类 1 份约 70 大卡、油脂与坚果种子类 1 份约 45 大卡）</li>
           <li class="mb-1">卫生福利部国民健康署，手摇饮热量卫教资料（700 毫升珍珠奶茶约 550 大卡）</li>
@@ -300,8 +331,7 @@
           <ul class="text-muted ps-3 mb-4">
             <li class="mb-2"><a href="/steps-time">步数转时间</a>：10000步要走多久</li>
             <li class="mb-2"><a href="/steps-distance">步数转距离</a>：10000步多少公里</li>
-            <li class="mb-2"><a href="/step-goal">每日步数目标</a>：规划每天走多少步</li>
-            <li class="mb-2"><a href="/activity-level">活动量等级</a>：判断日常活动水平</li>
+            <li class="mb-2"><a href="/guide/daily-steps-health">一天走多少步才健康</a>：步数与健康的研究</li>
             <li class="mb-2"><a href="/calorie">每日热量需求 TDEE</a>：结合活动量看热量</li>
             <li class="mb-0"><a href="/deficit">热量缺口 / 目标热量</a>：制定减脂目标</li>
           </ul>
@@ -333,8 +363,6 @@
     { name: "步数转热量计算器", path: "/steps" },
     { name: "步数转距离计算器", path: "/steps-distance" },
     { name: "步数转时间计算器", path: "/steps-time" },
-    { name: "每日步数目标计算器", path: "/step-goal" },
-    { name: "活动量等级计算器", path: "/activity-level" },
     { name: "每日热量需求 TDEE", path: "/calorie" },
     { name: "热量缺口/目标热量", path: "/deficit" },
     { name: "BMI 计算器", path: "/bmi" },
